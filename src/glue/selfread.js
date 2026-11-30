@@ -25,15 +25,11 @@ export function updateNote(at, note) {
   if (e) { e.note = String(note || '').slice(0, 600); save(); }
 }
 export function deleteReading(at) { state.readings = removeReading(list(), at); save(); emit('readings', { n: state.readings.length }); }
-// The Reader's few words before the first reading for herself: once.
-export const introSeen = () => !!once()['selfread.intro'];
-export const markIntro = () => { once()['selfread.intro'] = true; save(); };
 
 // for the screens (ui/selfread.js, ui/readings.js), which do not import glue
 provide('readings.keep', (e) => { keepReading(e); return Promise.resolve(); });
 provide('readings.note', (at, note) => { updateNote(at, note); return Promise.resolve(); });
 provide('readings.delete', (at) => { deleteReading(at); return Promise.resolve(); });
-provide('selfread.intro', () => { const seen = introSeen(); if (!seen) markIntro(); return Promise.resolve(seen); });
 
 wrap('reading.open', async (prev, o = {}) => {
   const r = await prev?.(o);

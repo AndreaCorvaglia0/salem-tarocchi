@@ -121,8 +121,9 @@ test('glue: a reading for me pays a little xp once a day, never coins; client re
   assert.equal(state.readings.length, 3);
   glue.deleteReading(e.at);
   assert.equal(state.readings.length, 2);
-  assert.equal(await call('selfread.intro'), false);
-  assert.equal(await call('selfread.intro'), true);
+  // no preamble any more (notes/natale.md, A): the Reader's intro is gone, and with it its service
+  const { has } = await import('../src/core/services.js');
+  assert.equal(has('selfread.intro'), false);
 });
 
 // BACKLOG 2.3: «Prova tu prima» in the reading for herself

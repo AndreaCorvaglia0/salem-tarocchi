@@ -1,5 +1,5 @@
-// «Una lettura per me»: she reads the cards for herself. The Reader's few words (the first time only), the
-// theme by the engine's either/or tree, an optional line in her own words, the spread, then the cards: drawn
+// «Una lettura per me»: she reads the cards for herself. It starts at once with the theme (no preamble since
+// notes/natale.md), the theme by the engine's either/or tree, an optional line in her own words, the spread, then the cards: drawn
 // here by instinct (draw.pick fan, from her voiced cards) or the real cards she drew at home (a picker of all
 // 78, upright or reversed). The engine composes the reading, shown card by card, calm, no quiz; a note of hers
 // and «Tieni nel diario». readingScreen() also shows a saved reading again (ui/readings.js).
@@ -137,23 +137,6 @@ export function readingNodes(entry) {
   ];
 }
 
-// ---- the Reader, the first time ------------------------------------------------------------------------
-const INTRO = [
-  'Vuoi leggere le carte per te. È più difficile che leggerle per un\'altra persona, perché quando la domanda è tua una risposta, in fondo, la speri già.',
-  'Quando qualcuno si siede davanti a me, lo guardo in faccia e vedo molte cose che le carte da sole non dicono. Da così lontano, invece, vedo molto meno.',
-  'Per questo stasera le carte ti parleranno a grandi linee, e il resto dovrai metterlo tu, con il tuo istinto.',
-  'Non avere fretta di capire tutto subito. Quello che senti mentre le guardi conta quanto quello che dicono.',
-];
-async function intro(scr) {
-  for (let i = 0; i < INTRO.length; i++) {
-    scr.body(h('div.sr-say.sr-in', h('b', 'La Lettrice'), INTRO[i]));
-    const b = B(i === INTRO.length - 1 ? 'Comincio' : 'Avanti', () => {}, 'go');
-    b.disabled = true;
-    scr.foot(b);
-    await new Promise((res) => { setTimeout(() => { b.disabled = false; }, 700); b.onclick = () => { snd('tap'); res(); }; });
-  }
-}
-
 // ---- the steps -----------------------------------------------------------------------------------------
 // The theme: one either/or question at a time; back goes to the question before. Resolves { ambito, forma, text } or null (back from the first).
 function theme(scr, start = { answers: [], text: '' }) {
@@ -262,8 +245,7 @@ export function openSelfRead() {
     const guard = (p) => p.then((v) => (closed ? new Promise(() => {}) : v)); // stop the flow once closed
     call('sound.mood', 'reading');
     (async () => {
-      const seen = await call('selfread.intro');
-      if (!seen) await guard(intro(scr));
+      // no preamble (notes/natale.md, A): the reading starts at the question
       let q = { answers: [], text: '' }, spread = null, how = null, cards = null, lit = false;
       for (let stage = 0; stage < 4;) {
         if (stage === 0) { const t = await guard(theme(scr, q)); if (!t) return finish(); q = t; stage = 1; }

@@ -3,14 +3,21 @@
 // threshold (ui/avvento.js, rules in glue/avvento.rules.js). Written in Andrea's voice, first person.
 // Each page: { d, title, img (public/avvento/<img>.webp) or draw (an illustration drawn in code: 'famiglio',
 // 'tema', 'lune'), inside (what is in the bag), parts: [{ h, p }] }.
-// The words are still placeholders: Andrea picks the real ones before printing the notes.
 
-export const PLACEHOLDER = 'stella';
+// The words on the real notes (Andrea, 30 Nov 2026: days 1-10). A day with no word yet ('') stays closed
+// even when its date comes (glue/avvento.rules.js: why 'noword'); fill it in before that day.
 export const WORDS = {
-  1: PLACEHOLDER, 2: PLACEHOLDER, 3: PLACEHOLDER, 4: PLACEHOLDER, 5: PLACEHOLDER, 6: PLACEHOLDER, 7: PLACEHOLDER,
-  8: PLACEHOLDER, 9: PLACEHOLDER, 10: PLACEHOLDER, 11: PLACEHOLDER, 12: PLACEHOLDER, 13: PLACEHOLDER, 14: PLACEHOLDER,
-  15: PLACEHOLDER, 16: PLACEHOLDER, 17: PLACEHOLDER, 18: PLACEHOLDER, 19: PLACEHOLDER, 20: PLACEHOLDER, 21: PLACEHOLDER,
-  22: PLACEHOLDER, 23: PLACEHOLDER, 24: PLACEHOLDER, 25: PLACEHOLDER,
+  1: 'desiderio',
+  2: 'calante',
+  3: 'legno',
+  4: 'ciliegio',
+  5: 'terra',
+  6: 'confine',
+  7: 'champa',
+  8: 'famiglio',
+  9: 'novilunio',
+  10: 'cascata',
+  11: '', 12: '', 13: '', 14: '', 15: '', 16: '', 17: '', 18: '', 19: '', 20: '', 21: '', 22: '', 23: '', 24: '', 25: '',
 };
 
 export const YEAR = 2026;

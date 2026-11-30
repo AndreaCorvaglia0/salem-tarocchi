@@ -18,7 +18,9 @@ import { openWitches, witchesMet } from './witches.js';
 import { openCode } from './savecode.js';
 import { openPeople, peopleShown } from './people.js';
 import { traditionLines } from '../glue/rite.rules.js';
-import { AIRS, TEXT as RITE_TEXT } from '../data/rite.js';
+import { AIRS, TEXT as RITE_TEXT, RITE_ON } from '../data/rite.js';
+import { adventVisible } from '../glue/avvento.js';
+import { openAdvent } from './avvento.js';
 
 const CSS = `
 .io-name{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -45,6 +47,7 @@ const CSS = `
 .io-bond .j{display:block;margin-top:2px;font-size:19px;line-height:24px}
 .io-r{margin-top:0}
 .io-reads{list-style:none;padding:0;margin:14px 0 0!important}
+.io-reads.io-advent{margin:2px 0 6px!important}
 .io-reads li{line-height:30px}
 .io-reads .n{color:${PENCIL};font-size:18px}
 @media (max-width:719px){.io-r{margin-top:34px}}
@@ -75,6 +78,8 @@ export function ioPages(ctx) {
   const lp = levelProgress();
   const L = [];
   L.push(h('div.io-name', h('h2', {}, name || 'Io')));
+  // the advent calendar (ui/avvento.js), while it shows at the threshold: at the top, under her name
+  if (adventVisible()) L.push(h('ul.io-reads.io-advent', h('li', h('button.gx-link', { type: 'button', onclick: async () => { ctx.book.el.style.visibility = 'hidden'; try { await openAdvent(); } finally { ctx.book.el.style.visibility = ''; ctx.rerender(); } } }, h('span.ar', { 'aria-hidden': 'true' }, '→'), h('span.t', {}, 'Il calendario dell\'Avvento')))));
   L.push(h('div.io-lv', h('span.t', {}, `${titleOf(lp.level)} · ${lp.level}`), inkBar(lp.top ? 1 : lp.into, { w: 150, h: 13 })));
   // popularity and Tartufo: two small lines (core/bonds.js)
   if (!study || state.started) {
@@ -110,7 +115,7 @@ export function ioPages(ctx) {
   const lines = lastDiary(3);
   R.push(lines.length ? h('ul.io-diary', lines.map((d) => h('li', {}, d.t))) : h('p.pencil', { style: { marginTop: '8px' } }, 'Ancora niente da scrivere.'));
   // my own tradition of the smoke rite (glue/rite.rules.js): after three times the same air for a kind of question
-  const fumi = traditionLines(state.rite);
+  const fumi = RITE_ON ? traditionLines(state.rite) : []; // the rite switched off: its page is not shown either
   if (fumi.length) R.push(h('p.pencil', { style: { marginTop: '14px', fontSize: '18px' } }, RITE_TEXT.mineTitle), h('ul.io-diary', fumi.map((f) => h('li', {}, RITE_TEXT.mine(f.ambito, AIRS[f.air], AIRS[f.malva])))));
   // readings for myself and the diary of readings (ui/selfread.js, ui/readings.js), once I have read for someone
   const nRead = Array.isArray(state.readings) ? state.readings.length : 0;

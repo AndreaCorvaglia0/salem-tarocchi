@@ -38,6 +38,8 @@ test('the word: no accents, no case, no spaces; wrong, early and empty are refus
   assert.deepEqual(s.avvento.opened, {});
   assert.equal(tryWord(s, 2, W[2].toUpperCase(), { words: W, date: '2026-12-09' }).ok, true);
   assert.equal(s.avvento.opened[2], '2026-12-09');
+  assert.equal(tryWord(s, 5, 'x', { words: { ...W, 5: '' }, date: '2026-12-09' }).why, 'noword', 'a day with no word stays closed');
+  assert.ok(!wordFits('', ''), 'an empty word never fits');
   assert.equal(tryWord(s, 2, 'anything', { words: W, date: '2026-12-10' }).already, true);
   const old = {}; assert.equal(tryWord(old, 1, W[1], { words: W, date: '2026-12-01' }).ok, true); assert.ok(old.avvento.opened[1]); // a state without the key
 });
@@ -59,8 +61,11 @@ test('25 pages, in order, each with a picture, a word and three short parts at m
     if (p.draw) assert.ok(['famiglio', 'tema', 'lune'].includes(p.draw));
     assert.ok(p.parts.length >= 2 && p.parts.length <= 3, `day ${p.d}: parts`);
     for (const x of p.parts) { assert.ok(x.h && x.p); assert.ok(x.p.length <= 520, `day ${p.d}: "${x.h}" is ${x.p.length} long`); assert.ok(!/—/.test(x.p)); }
-    assert.ok(norm(WORDS[p.d]), `day ${p.d}: a word`);
+    if (p.d <= 10) assert.ok(norm(WORDS[p.d]), `day ${p.d}: a word`); // days 11-25: Andrea's words still to come
+    else assert.equal(typeof WORDS[p.d], 'string');
   });
+  const real = Object.values(WORDS).filter(Boolean).map(norm);
+  assert.equal(new Set(real).size, real.length, 'every day its own word');
 });
 
 test('feast notes: valid dates, the size of a note', () => {

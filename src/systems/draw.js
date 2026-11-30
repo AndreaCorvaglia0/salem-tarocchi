@@ -1,5 +1,6 @@
 // Drawing a card: 'fan' (face-down cards in a fan, she taps one), 'number' (she says a number, the deck
 // is cut there), 'top' (the top card turns on tap). Rules: draw.rules.js. Resolves with the card id.
+// `head` (optional): a node shown above the title, e.g. who the reading is for and what they ask (reading.js).
 import { h, css } from '../core/dom.js';
 import { stat } from '../core/progress.js';
 import { CARD } from '../data/cards.base.js';
@@ -12,6 +13,7 @@ const CSS = `
 .sxd-title{margin:0;text-align:center;font-size:23px;font-weight:400}
 .sxd-help{margin:0;text-align:center;color:var(--dim);font-size:17px;font-style:italic;min-height:24px}
 .sxd-fan{position:relative;width:min(360px,94vw);height:min(390px,50vh);margin-top:8px}
+.sxd.low{gap:6px;padding-top:0}.sxd.low .sxd-fan{height:min(300px,36vh);margin-top:0}
 .sxd-fc{position:absolute;left:50%;bottom:0;width:124px;margin-left:-62px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 135%;transition:transform .7s cubic-bezier(.3,.1,.2,1),opacity .4s}
 .sxd-fc .sxf{width:100%}
 .sxd-fc.gone{opacity:0;pointer-events:none}
@@ -33,12 +35,12 @@ const CSS = `
 
 const CENTER = { transform: 'translateY(-70px) rotate(0deg) scale(1.55)' };
 
-export async function pick({ mode = 'fan', pool, weights, title, quick = false, rng = Math.random } = {}) {
+export async function pick({ mode = 'fan', pool, weights, title, quick = false, head: top = null, rng = Math.random } = {}) {
   css('sxd', CSS);
   const ids = pool?.length ? [...new Set(pool)] : Object.keys(CARD).filter((id) => /^m\d\d$/.test(id));
   const scr = screen({ cls: 'sxdraw' });
-  const root = h('div.sxd');
-  scr.setBody(root);
+  const root = h(top ? 'div.sxd.low' : 'div.sxd');
+  scr.setBody(top, root);
   const head = (t, help) => { const p = h('p.sxd-help', help || ''); root.append(h('h2.sxd-title', t || 'Pesca una carta'), p); return p; };
   let id;
 

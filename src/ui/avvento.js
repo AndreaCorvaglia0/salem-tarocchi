@@ -150,7 +150,7 @@ export function openAdvent() {
         const res = openWithWord(d, input.value);
         if (res.ok) { snd('card'); draw(); page(d, true); return; }
         snd('tap');
-        err.textContent = res.why === 'empty' ? 'Scrivi la parola che trovi sul bigliettino.' : 'Non è questa. Rileggi il bigliettino con calma.';
+        err.textContent = res.why === 'empty' ? 'Scrivi la parola che trovi sul bigliettino.' : res.why === 'noword' ? 'Questo sacchetto non è ancora pronto: riprova più tardi.' : 'Non è questa. Rileggi il bigliettino con calma.';
         input.select?.();
       };
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });

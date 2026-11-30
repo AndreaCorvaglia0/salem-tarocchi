@@ -44,25 +44,26 @@ export async function open({ spread = 'single', client, cards, script, rng = Mat
   const scr = screen({ cls: 'sxread' });
   mood('reading');
 
-  // ---- hello ---------------------------------------------------------------------------------
+  // ---- who and what (no hello screen since notes/natale.md: it sits on top of the first draw) ------------
   const nm = self ? 'La Lettrice' : cl.name;
-  scr.setBody(
+  const hello = () => h('div.sxr-hello',
     h('div.sxr-who', h('div.sxr-badge'), h('div', h('b', nm), h('small', self ? 'Il tavolo è tuo.' : cl.look || ''))),
     say(nm, fill(self ? 'Adesso leggi tu. Per te.' : cl.hello || 'Buonasera.')),
     h('p.sx-lab', self ? 'Un quadro generale: dieci carte, la tua storia.' : cl.question ? `Domanda: «${fill(cl.question)}»` : 'Non ha una domanda: vuole un quadro generale.'),
     h('p.sx-lab', `Stesa: ${sp.name}.`));
-  await wait(scr, self ? 'Comincio' : 'Mescolo');
-  if (!self && has('rite.run')) await call('rite.run', { where: 'client', ambito: question?.ambito || cl.ambito || null }); // the smoke rite (glue/rite.js)
+  if (!self && has('rite.run')) await call('rite.run', { where: 'client', ambito: question?.ambito || cl.ambito || null }); // the smoke rite (glue/rite.js; switched off by RITE_ON)
 
   // ---- draw ----------------------------------------------------------------------------------
   const ids = new Array(N).fill(null);
   const plan = drawPlan(sp.positions, cards);
   plan.forEach((p, i) => { if (p.id) ids[i] = p.id; });
   const left = () => { const taken = new Set(ids.filter(Boolean)); if (eng.use) return eng.pool.filter((id) => !taken.has(id)); let pool = ownedMajors().filter((id) => !taken.has(id)); if (!pool.length) pool = MAJORS.map((c) => c.id).filter((id) => !taken.has(id)); return pool; };
+  let greeted = false; // who and what: on top of every draw, so they stay in sight while she picks
   for (let i = 0; i < N; i++) {
     if (ids[i]) continue;
     const how = plan[i].how === 'given' ? 'top' : plan[i].how;
-    ids[i] = await pick({ mode: how, pool: left(), title: N > 1 ? `${sp.positions[i].label} (${i + 1} di ${N})` : 'Pesca la carta', quick: how === 'top' && N > 1, rng });
+    ids[i] = await pick({ mode: how, pool: left(), title: N > 1 ? `${sp.positions[i].label} (${i + 1} di ${N})` : 'Pesca la carta', quick: how === 'top' && N > 1, head: hello(), rng });
+    greeted = true;
   }
 
   // upright or reversed: the engine's own rule (drawCards), one card at a time, since she chose the cards
@@ -70,7 +71,7 @@ export async function open({ spread = 'single', client, cards, script, rng = Mat
 
   // ---- the table -----------------------------------------------------------------------------
   const big = table(sp, { big: true });
-  scr.setBody(h('p.sxr-q', { style: { textAlign: 'center' } }, N > 1 ? 'Ecco le carte, al loro posto.' : 'Ecco la carta.'), big.el);
+  scr.setBody(greeted ? null : hello(), h('p.sxr-q', { style: { textAlign: 'center' } }, N > 1 ? 'Ecco le carte, al loro posto.' : 'Ecco la carta.'), big.el); // every card given: who and what sit above the table
   scr.setFoot();
   for (let i = 0; i < N; i++) {
     big.place(i, ids[i]);

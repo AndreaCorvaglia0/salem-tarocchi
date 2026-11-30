@@ -30,6 +30,7 @@ export const wordFits = (typed, word) => !!norm(word) && norm(typed) === norm(wo
 export function tryWord(s, d, typed, { words, date, year = 2026 }) {
   if (opened(s, d)) return { ok: true, already: true };
   if (!dayArrived(d, date, year)) return { ok: false, why: 'early' };
+  if (!norm(words[d])) return { ok: false, why: 'noword' }; // its word is not in the game yet
   if (!norm(typed)) return { ok: false, why: 'empty' };
   if (!wordFits(typed, words[d])) return { ok: false, why: 'wrong' };
   if (!s.avvento || typeof s.avvento !== 'object') s.avvento = { opened: {} };

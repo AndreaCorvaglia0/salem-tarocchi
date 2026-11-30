@@ -13,6 +13,7 @@ import { makeCat } from '../art/cat.js';
 import { makePerson, LOOKS } from '../art/people.js';
 import { buildMap } from './build.js';
 import { seasonFor, lightFor } from '../season.js';
+import { xmasNow } from '../../core/xmas.js';
 import { homeOpts } from '../home.js';
 import { Walker } from './walker.js';
 import { Things, toast } from './things.js';
@@ -58,7 +59,7 @@ export class WorldScene extends Phaser.Scene {
     Object.assign(this, { map, busy: 0, leaving: false, reseason: false, steps: 0, calmUntil: this.time.now + 2500, stunReadyAt: 0, lastBark: -1e9, lastPatrolBark: -1e9, inDark: false, saveAt: 0 });
     this.controls = this.registry.get('controls');
     makeFx(this); makeCat(this); makePerson(this, 'ch-tu', LOOKS.tu);
-    this.season = seasonFor(map.id, state.chapter); this.light = lightFor(map.id, state.chapter);
+    this.xmas = xmasNow(); this.season = seasonFor(map.id, state.chapter, this.xmas); this.light = lightFor(map.id, state.chapter);
     this.home = homeOpts(state); // her cottage's stage and slots (world/home.js), read again on each build
     this.built = buildMap(this, map, this.season, this.home);
     const [sx, sy] = this.freeNear(d.x, d.y);
@@ -76,7 +77,7 @@ export class WorldScene extends Phaser.Scene {
     const nb = [[-1, 0], [1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [this.player.tx + dx, this.player.ty + dy]).find(([x, y]) => this.canStand(x, y)) || [this.player.tx, this.player.ty];
     this.cat = new Cat(this, ...nb);
     this.night = new Night(this, map, this.built.lights, this.season, this.light);
-    this.weather = this.away ? { update() {} } : new Weather(this, map, this.season, this.light);
+    this.weather = this.away ? { update() {} } : new Weather(this, map, this.season, this.light, { xmas: this.xmas });
     this.life = this.away ? { update: () => [] } : new Life(this, map, this.built, this.season, this.light);
     this.guide = new Guide(this, map); this.guide.set(this.away ? null : this.registry.get('guide'));
     this.setMission(this.registry.get('mission'));
@@ -124,7 +125,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.sys.isActive()) return;
     this.things.refresh(); this.patrols.forEach((p) => p.refresh()); this.trinkets?.refresh(); this.finds?.refresh();
     // a new chapter changes the season: the map is drawn again, she stays where she is
-    if (seasonFor(this.map.id, state.chapter) !== this.season || lightFor(this.map.id, state.chapter) !== this.light) this.reseason = true;
+    if (seasonFor(this.map.id, state.chapter, this.xmas) !== this.season || lightFor(this.map.id, state.chapter) !== this.light) this.reseason = true;
     // her cottage changed stage (or a slot) while she is on its map: drawn again the same way
     if (this.map.blocks.some((b) => b.kind === 'cottage') && homeOpts(state).sig !== this.home.sig) this.reseason = true;
   }

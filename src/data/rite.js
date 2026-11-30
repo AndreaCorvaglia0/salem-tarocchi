@@ -4,6 +4,11 @@
 // `sapere` is a smoke id there); its music was chosen by measurement and is PROVISIONAL until the blind
 // listening test (<site>/ascolto/, notes/rito/musica.md) says otherwise.
 
+// The one switch of the whole rite (notes/natale.md, A): off, the rite never opens before a reading, no line
+// after it, no «E Malva?», no gifts of sage or myrrh. The code and state.rite stay as they are, so turning this
+// back to true brings everything back where she left it. Ortica's «tua» sage (the interests) is not affected.
+export const RITE_ON = false;
+
 // The element's sign, drawn in the smoke when an air is lit: a path in a 100x100 box.
 export const SIGNS = {
   fuoco: 'M50 14 L86 80 L14 80 Z',

@@ -6,11 +6,13 @@
 //     air is lit the music she had before comes back at once.
 //   rite.after() -> a node or null: the line after the reading (at most once a calendar day), with «E Malva?».
 // Scripted tests and harness pages set window.__salemNoRite = true to read without the rite.
+// RITE_ON (data/rite.js) is the one switch: off, rite.run returns { air: null, bypass: true, off: true } without
+// touching state.rite, and rite.after returns null (no fact line, no «E Malva?»).
 import { provide, call, has } from '../core/services.js';
 import { state, save } from '../core/state.js';
 import { h, css } from '../core/dom.js';
 import { FONT } from '../core/fonts.js';
-import { AIRS, MALVA, MALVA_SCENE, TEXT } from '../data/rite.js';
+import { AIRS, MALVA, MALVA_SCENE, TEXT, RITE_ON } from '../data/rite.js';
 import { normRite, planRite, afterLit, afterSkip, afterGift, giftDue, malvaSceneDue, factDue, dayKey, malvaFor } from './rite.rules.js';
 import '../ui/rite/index.js'; // rite.overlay, rite.preview
 
@@ -19,6 +21,7 @@ const PENDING_MS = 3 * 3600 * 1000;
 
 provide('rite.run', async ({ where = 'self', ambito = null, real = false } = {}) => {
   pending = null;
+  if (!RITE_ON) return { air: null, bypass: true, off: true };
   if (globalThis.__salemNoRite || !has('rite.overlay')) return { air: null, bypass: true };
   const prev = has('sound.want') ? await call('sound.want') : null;
   let r = normRite(state.rite);
@@ -52,6 +55,7 @@ const CSS = `
 
 provide('rite.after', () => {
   const p = pending; pending = null;
+  if (!RITE_ON) return null;
   if (!p?.air || Date.now() - p.at > PENDING_MS) return null;
   const r = normRite(state.rite);
   if (!factDue(r, Date.now(), p.air)) return null;

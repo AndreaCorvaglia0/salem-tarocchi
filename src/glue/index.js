@@ -16,6 +16,7 @@ import './traits.js'; // behaviour feeds the portrait (esplora, rischio)
 import './fly.js'; // the broom: fly.check, fly.to (the grimoire's map)
 import './hints.js'; // the interface hints and the trail of lights
 import './bonds.js'; // popularity, Tartufo's points and treats, the tracked side mission
+import './xmas.js'; // Christmas (1 Dec - 6 Jan): a line in free talks and in passing, once a day per person
 import './selfread.js'; // the diary of readings: client readings kept, readings for herself saved
 import './rite.js'; // the smoke rite before a reading (ui/rite), the line after it
 import './interests.js'; // the witches' interests: Ortica's herbs (the beam, the mortar, the sage), a herb for an illness
