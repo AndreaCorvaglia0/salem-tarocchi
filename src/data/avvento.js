@@ -58,7 +58,7 @@ export const PAGES = [
     { h: 'Perché lo accendono', p: "Nei templi e nelle case indiane si accende prima della preghiera. Il profumo segna l'inizio: da quel momento non si sta facendo una cosa qualsiasi. È lo stesso motivo per cui si cambia voce entrando in una chiesa." },
     { h: 'Cosa farci', p: "Dura circa mezz'ora, più o meno quanto una lettura con calma. Potresti farne il segnale delle tue letture: accendi un bastoncino, stendi il telo di ieri, e da lì in poi si parla con le carte." },
   ] },
-  { d: 8, title: 'Il Famiglio', draw: 'famiglio', inside: 'Una carta stampata con Tartufo, "Il Famiglio"', parts: [
+  { d: 8, title: 'Il Famiglio', img: 'famiglio', inside: 'La carta di Tartufo, "Il Famiglio"', parts: [
     { h: 'Cos\'è un famiglio', p: "Nelle storie delle streghe inglesi del Cinque e Seicento ogni strega aveva un famiglio, uno spirito che viveva con lei in forma di animale. Poteva essere un rospo, una lepre, un cane, ma il più delle volte era un gatto. Anche a Salem, nel 1692, nelle accuse si parlava di animali che seguivano le streghe." },
     { h: 'La carta', p: "Il tuo famiglio ce l'hai già, ed è nero come da regolamento. Gli ho fatto una carta tutta sua, con il titolo che hanno gli Arcani: Il Famiglio. Non ha un numero perché non sta in fila con le altre, sta accanto." },
     { h: 'Cosa farci', p: "Tienila sul telo quando leggi, in un angolo, a fare la guardia. Oggi è anche l'Immacolata, il giorno in cui in tante case si fa l'albero: se lo facciamo, Tartufo vorrà controllare ogni pallina, una per una." },
