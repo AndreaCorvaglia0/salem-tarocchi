@@ -2,7 +2,9 @@
 // the ending), then the 22 slots: the Fool apart, three rows of seven. A found card shows its image
 // (veiled until its first star), three star marks and a red dot when it is due again; a missing one
 // shows a silhouette and, on tap, the rumour of where it hides; a confiscated one looks taken away.
-import { h, css } from '../core/dom.js';
+// Il Famiglio (Tartufo's own card, from the Advent bag of 8 December) sits apart, out of the deck, once
+// she has opened that bag: tap to see it large.
+import { h, css, openOverlay } from '../core/dom.js';
 import { state } from '../core/state.js';
 import { call } from '../core/services.js';
 import { CARD } from '../data/cards.base.js';
@@ -14,6 +16,7 @@ import { openLessons } from './lessons.js';
 import { openMinors } from './minors.js';
 import { showCard } from './cardpage.js';
 import { dueIds } from '../core/progress.js';
+import { onEscape } from './book.js';
 
 const CSS = `
 .cs-ent{list-style:none;padding:0;margin:6px 0 4px!important}
@@ -22,6 +25,12 @@ const CSS = `
 .cs-fool{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
 .cs-fool .cs-slot{width:58px}
 .cs-fool p{font-size:19px;line-height:25px;color:${PENCIL}}
+.cs-fam{display:flex;align-items:center;gap:14px;margin:14px 0 4px}
+.cs-fam .cs-slot{flex:none;width:58px}
+.cs-fam .fr img{width:100%;height:100%;object-fit:cover;display:block}
+.cs-fam p{font-size:19px;line-height:25px;color:${PENCIL}}
+.cs-famzoom{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#07060bf2;cursor:zoom-out;animation:gx-fade .15s}
+.cs-famzoom img{max-width:96vw;max-height:94vh;box-shadow:0 10px 40px #000}
 .cs-row{margin-top:14px}
 .cs-row .lb{font-size:18px;line-height:22px;color:${PENCIL};margin-bottom:4px}
 .cs-cap{min-height:62px;margin-top:14px!important;line-height:28px}
@@ -63,9 +72,24 @@ export function cartePages(ctx) {
   if (state.flags?.['ending.seen']) ents.push(entry('Gli Arcani Minori', '', async () => { await openMinors(); ctx.rerender(); }));
   const L = [h('h2', {}, 'Le carte'), h('ul.cs-ent', ents)];
   L.push(h('div.cs-fool', mk(fool), h('p', {}, 'Il Matto, lo zero. Sono io.')));
+  if (state.avvento?.opened?.[8]) L.push(famiglio());
   const titles = ['I – VII · il villaggio', 'VIII – XIV · il bosco', 'XV – XXI · il buio'];
   const R = rows.map((ids, i) => h('div.cs-row', h('div.lb', {}, titles[i]), h('div.cs-grid', ids.map(mk))));
   R.push(cap);
   if (due || Object.values(state.cards || {}).some((c) => c.found)) R.push(h('div.cs-legend', h('span', {}, h('i'), 'da ripassare'), h('span', {}, '★ una stella per ogni cosa che so')));
   return { L, R, single: true };
+}
+
+// Tartufo's card: out of the deck, next to it. Shown only once she has opened the bag of 8 December.
+function famiglio() {
+  const src = 'avvento/famiglio.webp';
+  const open = () => {
+    const el = h('div.cs-famzoom', { role: 'dialog', 'aria-label': 'Il Famiglio' }, h('img', { src, alt: 'Il Famiglio: Tartufo sul suo tiragraffi' }));
+    const close = openOverlay(el);
+    const pop = onEscape(() => { pop(); close(); });
+    el.onclick = () => { pop(); close(); };
+  };
+  const b = h('button.cs-slot.awake', { type: 'button', 'aria-label': 'Il Famiglio', onclick: open },
+    h('span.fr', h('span.gx-veil', {}, h('img', { src, alt: '', loading: 'lazy', decoding: 'async' }))));
+  return h('div.cs-fam', b, h('p', {}, 'Il Famiglio, fuori dal mazzo. Non sta in fila con le altre: sta accanto, e fa la guardia.'));
 }
