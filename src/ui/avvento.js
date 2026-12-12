@@ -8,6 +8,7 @@ import { SERIF, HAND, GOLD, rnd } from './paper.js';
 import { PAGE, PAGES, YEAR } from '../data/avvento.js';
 import { slot, toAsk, openWithWord, adventDate } from '../glue/avvento.js';
 import { LAST_DAY } from '../glue/avvento.rules.js';
+import { temaWheel } from './tema.js';
 
 const CSS = `
 .av{position:fixed;inset:0;z-index:60;overflow:hidden auto;display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse 100% 60% at 50% 0%,#1d2a3a 0%,#121524 50%,#07070d 100%) #07070d;color:#efe4c8;font:18px/1.4 ${SERIF};opacity:0;transition:opacity .4s;-webkit-overflow-scrolling:touch}
@@ -67,15 +68,9 @@ const dateIt = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `
 
 export const HOLLY = (w = 70) => `<svg class="av-holly" width="${w}" height="${Math.round(w * 0.45)}" viewBox="0 0 70 32" aria-hidden="true"><path d="M35 18 C24 6 12 8 4 4 C8 10 6 16 12 18 C10 22 14 26 20 24 C24 28 30 24 35 18Z" fill="#2f5a3a" stroke="#1d3a26"/><path d="M35 18 C46 6 58 8 66 4 C62 10 64 16 58 18 C60 22 56 26 50 24 C46 28 40 24 35 18Z" fill="#3a6a45" stroke="#1d3a26"/><circle cx="31" cy="20" r="4" fill="#b8323a"/><circle cx="38" cy="21" r="4" fill="#a3272f"/><circle cx="35" cy="14" r="4" fill="#c63a42"/><circle cx="34" cy="13" r="1.2" fill="#ffd9d0"/></svg>`;
 
-// the three printed things have no photo: a small drawing in their place
+// the printed things have no photo: a small drawing in their place (the chart of the 12th is ui/tema.js)
 function drawn(kind) {
   if (kind === 'famiglio') return `<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="58" y="14" width="84" height="150" rx="6" fill="#efe4c8" stroke="#d8b25a" stroke-width="3"/><rect x="65" y="21" width="70" height="114" fill="#2b2140"/><circle cx="100" cy="46" r="11" fill="#e9d595"/><path d="M80 132 C78 104 84 88 92 82 L88 66 L97 76 L103 76 L112 66 L108 82 C116 88 122 104 120 132Z" fill="#0b0a10"/><path d="M120 128 C134 124 136 110 128 104" stroke="#0b0a10" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="95" cy="86" r="2.4" fill="#e6c26a"/><circle cx="105" cy="86" r="2.4" fill="#e6c26a"/><text x="100" y="153" text-anchor="middle" font-family="serif" font-size="11" letter-spacing="1" fill="#2a2134">IL FAMIGLIO</text><text x="100" y="188" text-anchor="middle" font-family="serif" font-style="italic" font-size="12" fill="#cdbf9f">Tartufo</text></svg>`;
-  if (kind === 'tema') {
-    const G = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'].map((g) => `${g}\uFE0E`); // text glyphs, not emoji
-    const lines = G.map((_, i) => { const a = (i * 30) * Math.PI / 180; return `<line x1="${100 + 52 * Math.cos(a)}" y1="${100 + 52 * Math.sin(a)}" x2="${100 + 84 * Math.cos(a)}" y2="${100 + 84 * Math.sin(a)}" stroke="#d8b25a88"/>`; }).join('');
-    const glyphs = G.map((g, i) => { const a = (i * 30 + 15) * Math.PI / 180; return `<text x="${100 + 72 * Math.cos(a)}" y="${105 + 72 * Math.sin(a)}" text-anchor="middle" font-family="serif" font-size="13" fill="${i === 5 ? '#ffe9a8' : '#cdbf9f'}">${g}</text>`; }).join('');
-    return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="#d8b25a"/><circle cx="100" cy="100" r="60" fill="none" stroke="#d8b25a88"/><circle cx="100" cy="100" r="52" fill="#15131f" stroke="#d8b25a"/>${lines}${glyphs}<circle cx="100" cy="100" r="6" fill="#e9d595"/><path d="M70 80 L130 122 M84 132 L124 72" stroke="#8fb3d9" stroke-width="1"/></svg>`;
-  }
   // 'lune': twelve months, a row of phases each
   const r = rnd(2027);
   let s = '';
@@ -165,7 +160,7 @@ export function openAdvent() {
       const p = PAGE[d];
       const opened = PAGES.filter((x) => slot(x.d) === 'open').map((x) => x.d);
       const i = opened.indexOf(d), prev = opened[i - 1], next = opened[i + 1];
-      const pic = p.img ? h('img.pic', { src: `avvento/${p.img}.webp`, alt: p.inside, draggable: false }) : h('div.pic.drawn', { html: drawn(p.draw), role: 'img', 'aria-label': p.inside });
+      const pic = p.img ? h('img.pic', { src: `avvento/${p.img}.webp`, alt: p.inside, draggable: false }) : p.draw === 'tema' ? temaWheel() : h('div.pic.drawn', { html: drawn(p.draw), role: 'img', 'aria-label': p.inside });
       const off = sheet(h('div.av-card.av-page', { role: 'dialog', 'aria-label': p.title },
         pic, h('span.lb', {}, `${d === LAST_DAY ? 'Natale' : `${d} dicembre`}${fresh ? ' · aperto adesso' : ''}`), h('h2', {}, p.title), h('p.inside', {}, `Nel sacchetto: ${p.inside.charAt(0).toLowerCase()}${p.inside.slice(1)}.`),
         ...p.parts.flatMap((x) => [h('h3', {}, x.h), h('p', {}, x.p)]),

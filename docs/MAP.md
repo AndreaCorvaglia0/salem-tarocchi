@@ -45,7 +45,7 @@ by the lead before each commit (a test fails when a service is called but never 
 |---|---:|---:|
 | `src/.` | 1 | 50 |
 | `src/core` | 12 | 1241 |
-| `src/data` | 15 | 1744 |
+| `src/data` | 16 | 1800 |
 | `src/data/books` | 6 | 279 |
 | `src/data/cards` | 4 | 748 |
 | `src/data/daily` | 4 | 1590 |
@@ -65,7 +65,7 @@ by the lead before each commit (a test fails when a service is called but never 
 | `src/story/stage` | 14 | 1925 |
 | `src/systems` | 20 | 1631 |
 | `src/trials` | 3 | 471 |
-| `src/ui` | 39 | 4591 |
+| `src/ui` | 40 | 4727 |
 | `src/ui/interests` | 5 | 592 |
 | `src/ui/missions` | 5 | 555 |
 | `src/ui/rite` | 2 | 512 |
@@ -244,17 +244,17 @@ Every service that is called is provided.
 Touch these with care: many files depend on them.
 
 - `src/core/state.js` (85)
-- `src/core/dom.js` (76)
+- `src/core/dom.js` (77)
 - `src/core/services.js` (70)
 - `src/core/progress.js` (61)
 - `src/data/cards.base.js` (54)
 - `src/core/bus.js` (46)
+- `src/ui/paper.js` (35)
 - `src/core/cond.js` (34)
-- `src/ui/paper.js` (34)
 - `src/data/story/index.js` (29)
 - `src/data/story/h.js` (23)
 - `src/world/art/px.js` (22)
 - `src/core/fonts.js` (16)
 - `src/world/art/palette.js` (15)
 - `src/data/cards.js` (14)
-- `src/core/extras.js` (12)
+- `src/ui/sfx.js` (13)

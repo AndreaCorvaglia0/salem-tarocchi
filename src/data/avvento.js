@@ -4,7 +4,7 @@
 // Each page: { d, title, img (public/avvento/<img>.webp) or draw (an illustration drawn in code: 'famiglio',
 // 'tema', 'lune'), inside (what is in the bag), parts: [{ h, p }] }.
 
-// The words on the real notes (Andrea, 30 Nov 2026: days 1-10). A day with no word yet ('') stays closed
+// The words on the real notes (Andrea, 30 Nov 2026: days 1-10; 11 and 12 from the printed notes, 12 Dec 2026). A day with no word yet ('') stays closed
 // even when its date comes (glue/avvento.rules.js: why 'noword'); fill it in before that day.
 export const WORDS = {
   1: 'desiderio',
@@ -17,7 +17,9 @@ export const WORDS = {
   8: 'famiglio',
   9: 'novilunio',
   10: 'cascata',
-  11: '', 12: '', 13: '', 14: '', 15: '', 16: '', 17: '', 18: '', 19: '', 20: '', 21: '', 22: '', 23: '', 24: '', 25: '',
+  11: 'falce',
+  12: 'ascendente',
+  13: '', 14: '', 15: '', 16: '', 17: '', 18: '', 19: '', 20: '', 21: '', 22: '', 23: '', 24: '', 25: '',
 };
 
 export const YEAR = 2026;
@@ -78,10 +80,10 @@ export const PAGES = [
     { h: 'Il desiderio', p: "Puoi raccontarmi cosa hai chiesto al Daruma, oppure no. C'è chi dice che un desiderio detto in giro perde forza e chi dice che detto a una persona sola diventa una promessa. Decidi tu, io bevo la tisana in ogni caso." },
     { h: 'Una cosa vera', p: "L'anice e il finocchio che ci sono dentro hanno lo stesso profumo per un motivo: tutti e due contengono anetolo, la sostanza che sa di liquirizia. Se a te non piace, dimmelo, che per le prossime cerco un'altra tisana." },
   ] },
-  { d: 12, title: 'Il tema natale', draw: 'tema', inside: 'Il tuo tema natale stampato', parts: [
-    { h: 'La mappa del cielo', p: "Il tema natale è il cielo fotografato nel momento esatto in cui sei nata, visto dal posto in cui sei nata. È diviso in dodici case e attraversato dai dodici segni, e dentro ci sono il Sole, la Luna e i pianeti, ognuno nel suo segno." },
-    { h: 'Le tre cose da guardare per prime', p: "Il Sole è nella Vergine, ed è il segno che conosci: racconta chi sei. La Luna dice di cosa hai bisogno per stare bene. L'Ascendente è il segno che sorgeva all'orizzonte in quel minuto, e racconta come ti vede chi ti incontra la prima volta. La Vergine è governata da Mercurio, che nei tarocchi è il Mago." },
-    { h: 'Cosa farci', p: "Te lo do il 12 perché dodici sono i segni e dodici le case. Trova dov'è la tua Luna e leggimela. Poi cerca la mia, che io il mio l'ho guardato e non ci ho capito niente." },
+  { d: 12, title: 'Il tema natale', draw: 'tema', inside: 'Il bigliettino con la parola', parts: [
+    { h: 'Come si legge', p: "È il cielo sopra Milano alle 16:30 del 29 agosto 1997. La linea che lo attraversa è l'orizzonte: sopra c'è il cielo che si vedeva quel pomeriggio, quando era ancora giorno, sotto c'è quello nascosto dalla Terra. A sinistra c'è l'est, dove le cose sorgono, e lì c'è il tuo Ascendente. Ogni pianeta sta al suo grado esatto, segnato da una tacca sull'anello." },
+    { h: 'Gli spicchi d\'oro', p: "Ogni pianeta ha uno o due segni in cui è a casa. Quel giorno quattro dei sette pianeti antichi c'erano: la Luna nel Cancro, Mercurio nella Vergine, Venere nella Bilancia e Marte nello Scorpione. Sono i quattro spicchi d'oro dell'anello, e non capita spesso di trovarne così tanti nello stesso cielo." },
+    { h: 'Le carte del cielo', p: "Waite e Pamela Colman Smith, che hanno fatto il tuo mazzo, venivano dalla Golden Dawn, un ordine esoterico inglese che aveva dato un Arcano Maggiore a ogni pianeta e a ogni segno. Così ogni pianeta del tuo tema è una piccola stesa di due carte: quella del pianeta e quella del segno in cui si trovava. Tocca la tua Luna e il tuo Ascendente, e poi chiediti a quale dei tre somiglia il desiderio del 9." },
   ] },
   { d: 13, title: 'Santa Lucia', img: 'candele', inside: 'Due candele Winter Ritual', parts: [
     { h: 'La festa della luce', p: "Prima del 1582, quando papa Gregorio cambiò il calendario, il 13 dicembre cadeva vicino al solstizio, nei giorni più bui dell'anno. Da lì il proverbio: Santa Lucia, il giorno più corto che ci sia. Il nome viene da lux, luce, e per questo la sua festa è fatta di candele." },
