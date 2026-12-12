@@ -27,7 +27,7 @@ const CSS = `
 .tm-when{margin:0;text-align:center;font:italic 15px ${SERIF};color:#b9a98a;letter-spacing:.02em}
 .tm svg{display:block;width:min(100%,380px);margin:0 auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;user-select:none;-webkit-user-select:none}
 .tm-hint{margin:2px 0 0;text-align:center;font:22px/26px ${HAND};color:#f3e1a6;transition:opacity .4s}
-.tm.sel .tm-hint{opacity:0}
+.tm.sel .tm-hint{opacity:.5}
 .tm .pl,.tm .asc{transition:opacity .35s}
 .tm.sel .pl,.tm.sel .asc{opacity:.45}
 .tm.sel .pl.on,.tm.sel .asc.on{opacity:1}
