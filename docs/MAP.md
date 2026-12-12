@@ -45,7 +45,7 @@ by the lead before each commit (a test fails when a service is called but never 
 |---|---:|---:|
 | `src/.` | 1 | 50 |
 | `src/core` | 12 | 1241 |
-| `src/data` | 16 | 1800 |
+| `src/data` | 16 | 1801 |
 | `src/data/books` | 6 | 279 |
 | `src/data/cards` | 4 | 748 |
 | `src/data/daily` | 4 | 1590 |
@@ -65,7 +65,7 @@ by the lead before each commit (a test fails when a service is called but never 
 | `src/story/stage` | 14 | 1925 |
 | `src/systems` | 20 | 1631 |
 | `src/trials` | 3 | 471 |
-| `src/ui` | 40 | 4727 |
+| `src/ui` | 40 | 4721 |
 | `src/ui/interests` | 5 | 592 |
 | `src/ui/missions` | 5 | 555 |
 | `src/ui/rite` | 2 | 512 |
@@ -247,7 +247,7 @@ Touch these with care: many files depend on them.
 - `src/core/dom.js` (77)
 - `src/core/services.js` (70)
 - `src/core/progress.js` (61)
-- `src/data/cards.base.js` (54)
+- `src/data/cards.base.js` (55)
 - `src/core/bus.js` (46)
 - `src/ui/paper.js` (35)
 - `src/core/cond.js` (34)
