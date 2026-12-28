@@ -34,7 +34,7 @@ export const STEPS = [
   { id: 'c3.trapdoor', chapter: 2, text: 'Devo raggiungere Malva alla botola dietro il tribunale.', at: 'village.trapdoor', rank: 7 },
   { id: 'c3.edera', chapter: 3, text: 'Devo trovare Nonna Edera nella sua nicchia, in fondo alle cantine.', at: 'depths.edera_nook' },
   { id: 'c3.client', chapter: 3, text: 'Devo tornare alla mia capanna e leggere una croce celtica a chi bussa.', at: 'cottage.table' },
-  { id: 'c3.coven', chapter: 3, text: 'Devo scendere nelle cantine e raggiungere le tre maestre riunite al calderone.', at: 'depths.coven', need: 19 },
+  { id: 'c3.coven', chapter: 3, text: 'Devo scendere nelle cantine e raggiungere le tre maestre riunite al calderone.', at: 'depths.coven', need: 17 },
   { id: 'c3.jail', chapter: 3, text: 'Devo attraversare le cantine fino alle celle, oltre le catene.', at: 'depths.jail' },
   { id: 'c3.court', chapter: 3, text: 'Devo risalire al villaggio ed entrare in tribunale dalla porta principale.', at: 'village.court_door' },
   { id: 'c3.trial', chapter: 3, text: 'Devo rispondere alle domande del Giudice, in tribunale.', at: 'court.dock' },

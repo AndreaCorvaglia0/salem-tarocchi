@@ -7,6 +7,8 @@ import { LESSONS } from '../data/lessons.js';
 import { STEPS } from '../data/story/index.js';
 import { fill } from '../core/cond.js';
 import { placeOf, ALL_PLACES } from './sketchmap.js';
+import { cardActive } from '../world/hidden.js';
+import { MAPS } from '../world/maps.js';
 
 // ---- the 22 slots: the Fool apart, then three rows of seven (the three chapters)
 export const majorSlots = () => ({
@@ -32,8 +34,23 @@ export function nextStep(s = live, steps = STEPS) {
   const st = (steps || []).find((x) => x.id === s.step);
   if (!st) return { text: s.flags?.['ending.seen'] ? 'Leggere. Per me.' : 'Guardarmi intorno.', at: null };
   let text = fill(st.text || '', s);
-  if (st.need) { const have = foundMajors(s); if (have < st.need) text = `Trovare ancora ${st.need - have} ${st.need - have === 1 ? 'carta' : 'carte'}, poi: ${text[0].toLowerCase()}${text.slice(1)}`; }
+  if (st.need) {
+    const have = foundMajors(s), left = st.need - have;
+    if (left > 0) {
+      // near the gate (one or two cards to go) the note says where one of them is, so that she never stays stuck
+      const where = left <= 2 ? missingSpot(s) : null;
+      text = `Trovare ancora ${left} ${left === 1 ? 'carta' : 'carte'}${where ? ` (una è qui: ${where})` : ''}, poi: ${text[0].toLowerCase()}${text.slice(1)}`;
+    }
+  }
   return { text, at: st.at || null, chapter: st.chapter };
+}
+
+// the place of the lowest-numbered Major still hidden in the world for her, in words: «Lo scranno del Giudice, Il tribunale»
+export function missingSpot(s = live) {
+  const c = MAJORS.filter((m) => cardActive(m, s)).sort((a, b) => a.n - b.n)[0];
+  if (!c) return null;
+  const [m] = c.spot.split('.'), map = MAPS()[m], a = map?.anchors?.[c.spot];
+  return a ? `${a.label}, ${map.name}` : null;
 }
 
 // ---- the shop
@@ -44,8 +61,14 @@ export const TOOLS = {
 };
 export const CARD_PRICE = [0, 30, 45, 60]; // by row
 export const shopRow = (s = live) => Math.max(1, Math.min(3, s.chapter || 1));
-// two Majors of the current row the player lacks, in a stable order (the lowest numbers)
-export const shopCards = (s = live) => MAJORS.filter((c) => c.row === shopRow(s) && !s.cards?.[c.id]?.found).sort((a, b) => a.n - b.n).slice(0, 2).map((c) => c.id);
+// two Majors the player lacks: the current row first, then the rows already behind her (a card she missed
+// can always be bought: no gate stays closed for one card), in a stable order (the lowest numbers)
+export const shopCards = (s = live) => {
+  const row = shopRow(s);
+  return MAJORS.filter((c) => c.row <= row && !s.cards?.[c.id]?.found && c.id !== 'm00')
+    .sort((a, b) => (b.row === row) - (a.row === row) || a.n - b.n).slice(0, 2).map((c) => c.id);
+};
+export const cardPrice = (id) => CARD_PRICE[CARD[id]?.row] || 40;
 export const canBuy = (price, s = live) => (s.coins || 0) >= price;
 
 // ---- the map: which place of the sketch an anchor belongs to (sketchmap.js, from the world's maps:

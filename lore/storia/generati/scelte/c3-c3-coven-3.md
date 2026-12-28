@@ -10,7 +10,7 @@ opzioni:
   - { t: "Malva, tu stai in fondo all'aula e non lo perdi d'occhio un…", imposta: "flag coven.watch.malva, guida -1" }
 ---
 
-Scelta 3 della scena `c3.coven` (c3.js), dentro un ramo: majorsMin 19.
+Scelta 3 della scena `c3.coven` (c3.js), dentro un ramo: majorsMin 17.
 
 1. «Edera, siediti dove il Giudice ti vede: lui non riesce a gu…»: flag coven.watch.edera, guida +1.
 2. «Malva, tu stai in fondo all'aula e non lo perdi d'occhio un…»: flag coven.watch.malva, guida -1.

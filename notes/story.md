@@ -36,7 +36,7 @@ The sessions, the visits' texts, the hints, the portrait and the lessons belong 
 | c3.trapdoor | village.trapdoor (npc malva) | c3.trapdoor | GATE: level 7 (Strega); refusal sets gate2.refused; chapter 3; travel depths.entry; xp 5 -> c3.edera |
 | c3.edera | depths.edera_nook (npc) | c3.edera | fan draw m15-m18, teach celtic, lessons celtic + astro; xp 5; VISIT 1 -> c3.client |
 | c3.client | cottage.table | client.c3 | first celtic reading; xp 5 -> c3.coven |
-| c3.coven | depths.coven (zone) | c3.coven | gate majorsMin 19; she decides: FORK 3 -> c3.jail or c3.court; then gives the tasks; xp 10; VISIT 2 |
+| c3.coven | depths.coven (zone) | c3.coven | gate majorsMin 17 (2 of slack: tests/gates.test.mjs); she decides: FORK 3 -> c3.jail or c3.court; then gives the tasks; xp 10; VISIT 2 |
 | c3.jail / c3.court | depths.jail / village.court_door (zone) | c3.jail / c3.court | travel court.dock; xp 5 -> c3.trial, goto c3.trial |
 | c3.trial | court.dock | c3.trial | exam judge; m20; xp 20 -> f.dawn, goto f.dawn |
 | f.dawn | village.forest_gate | f.dawn | m19; a broom for Ginepra at the gate (she already flies); flight; xp 15; s3 -> f.last, travel forest.entry |

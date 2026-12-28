@@ -11,7 +11,7 @@ opzioni:
   - { t: "Le celle le conosco, perché ci ho dormito. Ditemi piuttosto…", quando: "stat jailed >= 1", imposta: "flag coven.cells, parola +1" }
 ---
 
-Scelta 1 della scena `c3.coven` (c3.js), dentro un ramo: majorsMin 19.
+Scelta 1 della scena `c3.coven` (c3.js), dentro un ramo: majorsMin 17.
 
 1. «Edera, dimmi cos'altro ricordi di lui: può servirmi.»: esplora +1, fiducia edera +1, punto m02, seme s.
 2. «Edera, delle candele parliamo dopo. Adesso serve altro.»: esplora -1, tono -1, punto m07, seme w.

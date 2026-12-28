@@ -85,8 +85,10 @@ test('random play: every question of the Reader comes out (the Fool has none to 
   const r = await measure({ runs: 120, seed: 1, model: await loadStory() });
   const asked = new Set(r.sceneUnits.filter((u) => u.n > 0).map((u) => u.key));
   const never = Array.from({ length: 21 }, (_, i) => `visits.js#talk.m${String(i + 1).padStart(2, '0')}`).filter((k) => !asked.has(k));
-  assert.deepEqual(never.filter((k) => /m0[4]|m1[15-9]|m2[01]/.test(k)), [], 'the nine of the backlog');
-  assert.ok(never.length <= 3, `at most the rarest ones missing in 120 runs: ${never.join(', ')}`);
+  // La Stella and La Luna: the coven asks for 17 cards of 19 (tests/gates.test.mjs), so a run can reach it
+  // without them; then the Reader tells them after the ending, at the bed (the test above)
+  assert.deepEqual(never.filter((k) => /m0[4]|m1[15-69]|m2[01]/.test(k)), [], 'the backlog, but for the two the coven no longer waits for');
+  assert.ok(never.length <= 4, `at most the rarest ones missing in 120 runs: ${never.join(', ')}`);
 });
 
 // BACKLOG 2.4: the Reader asks before telling

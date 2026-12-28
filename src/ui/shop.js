@@ -11,7 +11,7 @@ import { addCoins } from '../core/progress.js';
 import { INK, PENCIL, RED, HAND, SERIF, GOLD, baseCss, paperBg, svgEl } from './paper.js';
 import { TOOL_ART, purse, cardBack, treat } from './art.js';
 import { addTreats } from '../core/bonds.js';
-import { TOOLS, CARD_PRICE, shopRow, shopCards, canBuy } from './logic.js';
+import { TOOLS, shopCards, cardPrice, canBuy } from './logic.js';
 import { onEscape } from './book.js';
 import { HERB, HERB_LIST } from '../data/herbs/base.js';
 import { seedsForSale, seedPrice } from '../glue/garden.rules.js';
@@ -81,12 +81,12 @@ export function openShop() {
         svgEl(treat({ size: 50 })), h('span.nm', {}, TREAT.name), h('span.ln', {}, TREAT.line),
         h('span.own', {}, nt ? `ne ho ${nt}` : ''),
         h('button.sp-buy', { type: 'button', disabled: !canBuy(TREAT.price), onclick: buyTreat }, `${TREAT.price} monete`)));
-      const ids = shopCards(), price = CARD_PRICE[shopRow()] || 40;
-      const cards = ids.length ? h('div.sp-cards', ids.map((id, i) => h('div.sp-card',
+      const ids = shopCards();
+      const cards = ids.length ? h('div.sp-cards', ids.map((id, i, _a, price = cardPrice(id)) => h('div.sp-card',
         h('div.sp-back', { style: `--r:${i ? 2.5 : -2.5}deg`, html: cardBack(92, 158) }),
         h('span.nm', {}, `${CARD[id]?.roman || ''} · ${CARD[id]?.name || id}`),
         h('button.sp-buy', { type: 'button', disabled: !canBuy(price), onclick: () => buyCard(id, price) }, `${price} monete`))))
-        : h('p.sp-none', {}, 'Le carte di questo capitolo le ho già tutte.');
+        : h('p.sp-none', {}, 'Le carte fin qui le ho già tutte.');
       // seeds for the garden (glue/garden.js): one for each herb she has noticed, once the garden is hers
       const risk = (id) => HERB[id]?.risk || null;
       const forSale = garden().unlocked ? seedsForSale(state.herbs, HERB_LIST.map((p) => p.id)) : [];

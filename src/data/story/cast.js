@@ -64,7 +64,7 @@ export const CAST = [
   { id: 'edera', kind: 'npc', who: 'edera', at: 'depths.edera_nook', when: lessonOpen('lesson.reversed'), script: 'reversed.lesson', label: 'Nonna Edera' }, // the lesson on reversed cards, once
   { id: 'edera', kind: 'npc', who: 'edera', at: 'depths.edera_nook', when: { chapterMin: 3 }, script: 'edera.chat', label: 'Nonna Edera' },
   // the three mistresses wait round the cauldron when the council can meet (the zone in front of the cauldron plays the scene)
-  ...['malva', 'ortica', 'edera'].map((who) => ({ id: `coven.${who}`, kind: 'npc', who, at: `depths.coven_${who}`, when: [{ step: 'c3.coven' }, { majorsMin: 19 }], script: 'coven.wait', face: 'down', label: who === 'edera' ? 'Nonna Edera' : who === 'malva' ? 'Malva' : 'Ortica' })),
+  ...['malva', 'ortica', 'edera'].map((who) => ({ id: `coven.${who}`, kind: 'npc', who, at: `depths.coven_${who}`, when: [{ step: 'c3.coven' }, { majorsMin: 17 }], script: 'coven.wait', face: 'down', label: who === 'edera' ? 'Nonna Edera' : who === 'malva' ? 'Malva' : 'Ortica' })),
   { id: 'coven', kind: 'zone', at: 'depths.coven', when: { step: 'c3.coven' }, script: 'c3.coven', label: 'Il consiglio' },
   { id: 'jail', kind: 'zone', at: 'depths.jail', when: { step: 'c3.jail' }, script: 'c3.jail' },
   { id: 'court.door', kind: 'zone', at: 'village.court_door', when: { step: 'c3.court' }, script: 'c3.court' },

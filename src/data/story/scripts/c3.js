@@ -157,7 +157,7 @@ export const C3 = {
         edera('Vedi, cara, i segni e le carte mi restano. Sono soltanto i nomi di battesimo che scivolano via, e in fondo sono la cosa che una persona ha scelto di meno.'),
       ], { trust: { edera: 1 }, flag: 'edera.sign', tag: '[Il tuo segno]' }),
     ),
-    edera('Adesso risali, e la croce provala su qualcuno alla tua capanna. Quando avrai trovato tutte le carte torna quaggiù: ci riuniamo noi tre, e sarai tu a dirci come riprenderci quella ragazza.'),
+    edera('Adesso risali, e la croce provala su qualcuno alla tua capanna. Quando avrai trovato quasi tutte le carte torna quaggiù: ci riuniamo noi tre, e sarai tu a dirci come riprenderci quella ragazza.'),
     diary('Nonna Edera mi chiama Rosalba e non ricorda dove ha messo gli occhiali, però le carte se le ricorda tutte. Mi ha insegnato la croce celtica.'),
     xp(5),
     N('Nel buio delle cantine basta chiudere gli occhi un momento, e la candela che vedi non è più quella di Edera.'),
@@ -167,7 +167,7 @@ export const C3 = {
 
   // ---- the council: they listen, she decides (fork 3) and gives each her task
   'c3.coven': [
-    IF({ majorsMin: 19 }, [
+    IF({ majorsMin: 17 }, [
       cinema([
         'In una sala bassa, sotto il villaggio, tre donne siedono vicine alla luce di una fiamma sola.',
         'Stanno discutendo da prima che tu arrivassi, e da come si guardano si capisce che nessuna è d\'accordo con le altre due.',

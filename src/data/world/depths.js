@@ -115,6 +115,6 @@ export default {
   patrols: [
     { id: 'depths.cells', route: [[3, 23], [13, 23]], pause: 2200, when: [{ chapterMin: 3 }, { not: { step: 'c3.jail' } }] },
     // round the foot of the tower; off once the council can meet (step c3.coven with every card)
-    { id: 'depths.coven', route: [[20, 24], [26, 24]], pause: 2000, when: [{ chapterMin: 3 }, { not: [{ step: 'c3.coven' }, { majorsMin: 19 }] }] },
+    { id: 'depths.coven', route: [[20, 24], [26, 24]], pause: 2000, when: [{ chapterMin: 3 }, { not: [{ step: 'c3.coven' }, { majorsMin: 17 }] }] },
   ],
 };
