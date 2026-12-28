@@ -2,11 +2,11 @@
 // with hash routes, so the back button works and a link can be shared:
 //   #/  home · #/n/<id> a note · #/t/<tipo> a list · #/grafo/<vista>[/<id>] a view of the graph (insegna, impara,
 //   storia, tutto) with a node selected · #/cerca/<q> search
-import { md, inline, esc } from './md.js?v=1797092064089';
-import { graphView } from './graph.js?v=1797092064089';
-import { layout } from './layout.js?v=1797092064089';
-import { phrase, groupLinks } from './linknames.js?v=1797092064089';
-import { trail } from './trail.js?v=1797092064089';
+import { md, inline, esc } from './md.js?v=1798481308903';
+import { graphView } from './graph.js?v=1798481308903';
+import { layout } from './layout.js?v=1798481308903';
+import { phrase, groupLinks } from './linknames.js?v=1798481308903';
+import { trail } from './trail.js?v=1798481308903';
 
 const app = document.getElementById('app');
 const FONTI = ['copione', 'deciso', 'proposto'];
@@ -334,9 +334,9 @@ function route() {
 
 async function start() {
   try {
-    const res = await fetch('./data.json?v=1797092064089');
+    const res = await fetch('./data.json?v=1798481308903');
     D = await res.json();
-    if (D.bodies) { const b = await (await fetch('./bodies.json?v=1797092064089')).json(); for (const n of D.notes) n.body = b[n.id] || ''; }
+    if (D.bodies) { const b = await (await fetch('./bodies.json?v=1798481308903')).json(); for (const n of D.notes) n.body = b[n.id] || ''; }
   } catch (e) {
     app.innerHTML = `<div class="page"><p class="warn">Non riesco a leggere il vault (${esc(e.message)}).</p></div>`;
     return;
