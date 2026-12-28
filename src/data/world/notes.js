@@ -169,7 +169,6 @@ export const PLACE_NOTES = {
     N(past('c3.coven'), 'Hanno aspettato la mia parola, per la prima volta.'),
   ] },
   'depths.chains': { unknown: 'Si sente del ferro che batte contro il muro.', notes: [
-    N(F('jail.chains'), 'Ci sono passata di corsa: il ferro suona a ogni soffio.'),
     N({ has: 'm15' }, 'Tra un anello e l\'altro c\'era una carta, appesa a un chiodo.'),
   ] },
   'depths.tower': { unknown: 'La base di una torre. Dall\'alto cade ancora qualche pietra.', notes: [

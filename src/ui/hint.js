@@ -25,7 +25,7 @@ const CSS = `
 `;
 
 // how long each hint may stay at most (ms), and what counts as "she did it"
-const MAX = { move: 16000, action: 14000, grimoire: 20000, exam: 9000, reading: 10000, tap: 12000, detail: 12000, words: 14000, number: 10000, guide: 12000, patrol: 9000, trial: 12000, library: 12000, escape: 6000, news: 12000 };
+const MAX = { move: 16000, action: 14000, grimoire: 20000, exam: 9000, reading: 10000, tap: 12000, detail: 12000, words: 14000, number: 10000, guide: 12000, help: 15000, patrol: 9000, trial: 12000, library: 12000, escape: 6000, news: 12000 };
 // hints about a screen that is itself on top: shown at once, over it; TOP ones at the top of the screen
 const OVER = ['exam', 'reading', 'tap', 'detail', 'words', 'number', 'draw', 'shop', 'trade', 'trial', 'library', 'escape'];
 const TOP = ['tap', 'detail', 'words', 'number'];

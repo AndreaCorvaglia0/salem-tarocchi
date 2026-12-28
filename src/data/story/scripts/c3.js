@@ -200,7 +200,7 @@ export const C3 = {
         o('Passo dalle cantine, di nascosto, e la porto fuori io.', { rischio: -1, parola: -1 }, [
           ortica('Lo sapevo, io! Cioè, lo speravo tanto che è come se l\'avessi saputo. Ti disegno la strada sul palmo della mano, così non la perdi.'),
           malva('Cammina sui bordi delle gallerie, dove non c\'è ghiaia. E se alle spalle senti una voce gentile, non fidarti.'),
-          edera('Le celle sono subito dopo le catene, cara. Il Diavolo sta lì da sempre e non ha nessuna fretta; tu invece non fermarti.'),
+          edera('Da qui scendi fino alla torre, cara, e cerca la grata in basso a sinistra: le celle sono lì dietro, e Ginepra è in quella di mezzo. Fai piano, che lì sotto si sente tutto.'),
           diary('Ho deciso io: passo dalle cantine, e vado a prendere Ginepra di nascosto, dal buio.'),
           step('c3.jail'),
         ], { flag: 'b3.stealth', tag: tg('m18', 'c') }),
@@ -256,7 +256,7 @@ export const C3 = {
       visit,
     ], [
       edera('Non è ancora il momento, Rosalba. Il Giudice le carte le conosce tutte, una per una, e davanti a lui non puoi permetterti di averne lasciata indietro qualcuna.'),
-      edera('Torna quando avrai trovato tutte quelle che si possono trovare. Noi da qui non ci muoviamo: alla nostra età è la cosa che ci riesce meglio.'),
+      edera('Torna quando ne avrai trovata ancora qualcuna. Noi da qui non ci muoviamo: alla nostra età è la cosa che ci riesce meglio.'),
       IF({ power: 'cat' }, [cat('(Sul quaderno hai segnato dove dicono di averle viste, quelle che mancano. E se i conestabili te ne hanno prese, stanno al deposito del tribunale, col tuo nome sul cartellino.)')]),
     ]),
   ],
@@ -264,19 +264,18 @@ export const C3 = {
   // ---- fork 3, by the cellars
   'c3.jail': [
     bell,
-    T('Per arrivare alle celle ci sono due strade. Quella delle catene è la più corta, ma il ferro batte contro il muro a ogni corrente d\'aria; quella delle botti fa un giro lungo, in mezzo all\'odore di vino.'),
+    T('Ci sono: queste sono le celle, e in quella di mezzo c\'è una luce. Per arrivarci posso prendere il corridoio corto, pieno di catene che battono contro il muro, oppure fare il giro lungo dietro le botti di vino.'),
     choice(
-      o('Passo dalle catene, in fretta, come ha detto Edera.', { esplora: -1 }, [
-        IF({ lacks: 'm15' }, [N('Tra un anello e l\'altro, appesa a un chiodo, c\'è una carta con una figura cornuta e due persone alla catena. Ti costa non fermarti, e ti riprometti di tornare.')]),
+      o('Passo dal corridoio delle catene, in fretta.', { esplora: -1 }, [
         cinema([
-          'Oltre le catene la galleria si stringe e comincia a salire. In fondo c\'è una luce piccola, e qualcuno che canticchia una canzone, stonando.',
+          'Oltre le catene il corridoio si stringe. In fondo c\'è una luce piccola, e qualcuno che canticchia una canzone, stonando.',
           'Le celle del tribunale sono lì, dietro una grata arrugginita. La voce che canta la riconosceresti anche al buio.',
         ], null, 'cellar'),
         ginepra('Ti ho sentita arrivare dalle catene, sai? Hanno suonato tutte insieme, come le campane a Pasqua. Per fortuna qui le guardie hanno il sonno pesante.'),
       ], { flag: 'jail.chains' }),
       o('Faccio il giro dalle botti, anche se è più lungo.', { esplora: 1 }, [
         cinema([
-          'Dietro le botti la galleria fa due gomiti e poi sale. In fondo c\'è una luce piccola, e qualcuno che canticchia una canzone, stonando.',
+          'Dietro le botti il corridoio fa due gomiti. In fondo c\'è una luce piccola, e qualcuno che canticchia una canzone, stonando.',
           'Le celle del tribunale sono lì, dietro una grata arrugginita. La voce che canta la riconosceresti anche al buio.',
         ], null, 'cellar'),
         ginepra('Da dove sei sbucata? Non ti ho sentita per niente, e sì che ho l\'orecchio fino. Sai di vino come il sagrestano la domenica, però.'),

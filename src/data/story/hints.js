@@ -27,6 +27,7 @@ export const HINTS = {
   trial: "A ogni bivio pesca una carta: è lei a dirti quale strada prendere, e ogni errore si paga.",
   library: "Tocca uno dei primi argomenti dell'elenco per ripassarlo: ti servirà nella prossima prova.",
   news: "Sulla mappa del grimorio c'è un foglietto nuovo: è una prova, toccalo per sapere dove comincia.",
+  help: "Se non sai più cosa fare, tocca Tartufo e poi il pulsante «Aiutami, Tartufo»: ti dice dove andare, o ti ci porta.",
   escape: "Tocca la strada per correre verso la luce: se ti fermi, chi ti insegue ti raggiunge.",
 };
 export const HINTS_KEYS = {

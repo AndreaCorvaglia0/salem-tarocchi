@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { MAJORS } from '../src/data/cards.base.js';
 import { STEPS } from '../src/data/story/index.js';
 import { setState } from '../src/core/state.js';
-import { nextStep, shopCards, missingSpot } from '../src/ui/logic.js';
+import { nextStep, shopCards } from '../src/ui/logic.js';
 
 // the Majors she can have in a chapter: the Fool, the Chariot (story) and every spot of the rows reached
 const available = (ch) => MAJORS.filter((c) => c.id === 'm00' || c.id === 'm07' || (c.spot && c.row <= ch)).length;
@@ -23,8 +23,8 @@ test('near the gate the note says where a missing card is', () => {
   delete cards.m05; delete cards.m16; // 16 found: one to go for c3.coven
   setState({ chapter: 3, step: 'c3.coven', cards, player: {} });
   const t = nextStep().text;
-  assert.match(t, /^Trovare ancora 1 carta \(una è qui: Lo scranno del Giudice, Il tribunale\), poi: devo scendere/);
-  assert.equal(missingSpot(), 'Lo scranno del Giudice, Il tribunale');
+  assert.match(t, /^Mi manca ancora 1 carta prima di tornare dalle tre maestre al calderone: è /);
+  assert.equal(nextStep().at, 'court.chair', 'the Emperor, the first she can walk to: the map circles it');
 });
 
 test('the shop sells a card missed in an earlier chapter', () => {

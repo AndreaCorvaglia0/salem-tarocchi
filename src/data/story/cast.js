@@ -68,6 +68,10 @@ export const CAST = [
   { id: 'coven', kind: 'zone', at: 'depths.coven', when: { step: 'c3.coven' }, script: 'c3.coven', label: 'Il consiglio' },
   { id: 'jail', kind: 'zone', at: 'depths.jail', when: { step: 'c3.jail' }, script: 'c3.jail' },
   { id: 'court.door', kind: 'zone', at: 'village.court_door', when: { step: 'c3.court' }, script: 'c3.court' },
+  // these two scenes start by themselves after the one before; if the game was closed in the middle of them,
+  // here is where she takes them up again (tests/stuck.test.mjs: no step without a way on)
+  { id: 'trial.again', kind: 'prop', at: 'court.dock', when: { step: 'c3.trial' }, script: 'c3.trial', label: 'Il banco degli accusati', verb: 'Sali' },
+  { id: 'ginepra', kind: 'npc', who: 'ginepra', at: 'village.forest_gate', when: { step: 'f.dawn' }, script: 'f.dawn', label: 'Ginepra' },
 
   // ---- systems in the world: the shop, the deposit, the card of the day
   { id: 'shop.keeper', kind: 'npc', who: 'bottegaio', at: 'shop.keeper', script: 'prop.shop', label: 'Il bottegaio' }, // behind the counter

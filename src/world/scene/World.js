@@ -388,6 +388,8 @@ export class WorldScene extends Phaser.Scene {
     if (!state.powers.cat || !this.canAct()) return;
     const p = this.player;
     const card = this.things.activeCards().find((k) => Math.hypot(k.x - p.tx, k.y - p.ty) <= 6);
+    const way = this.registry.get('lead') ? this.guide.path : null;
+    if (way?.length > 1 && !card) this.cat.seek(...way[Math.min(4, way.length - 1)]);
     if (card && !this.cat.target) { this.cat.seek(card.x, card.y); sfx('cat'); if (now - this.lastBark > 12000) { this.lastBark = now; const l = bark('tartufo', 'card'); if (l) toast(l); } }
     const q = this.nearestPatrol(6);
     if (q && now - this.lastPatrolBark > 25000 && now > this.calmUntil) { this.lastPatrolBark = now; const l = bark('tartufo', 'patrol'); if (l) { toast(l); sfx('cat'); } }

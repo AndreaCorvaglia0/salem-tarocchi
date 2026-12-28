@@ -119,6 +119,9 @@ export function guide(ref) {
   return Promise.resolve();
 }
 provide('world.guide', guide);
+// lead(true): Tartufo walks a few steps ahead of her along the trail (glue/help.js)
+export function lead(on) { game?.registry.set('lead', !!on); if (!on) live()?.cat?.release(); return Promise.resolve(); }
+provide('world.lead', lead);
 // The mission's target (tracked side mission or main step), even when no trail shows: the world uses its
 // way to tell whether a new place is off the beaten track (Tartufo finds treats there).
 export function mission(ref) {

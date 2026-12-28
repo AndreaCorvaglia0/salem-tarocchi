@@ -54,24 +54,24 @@ by the lead before each commit (a test fails when a service is called but never 
 | `src/data/interests` | 2 | 213 |
 | `src/data/reading` | 5 | 758 |
 | `src/data/reading/voices` | 81 | 6645 |
-| `src/data/story` | 12 | 2034 |
-| `src/data/story/scripts` | 15 | 3113 |
+| `src/data/story` | 12 | 2063 |
+| `src/data/story/scripts` | 15 | 3112 |
 | `src/data/trials` | 7 | 920 |
-| `src/data/world` | 17 | 1223 |
-| `src/glue` | 55 | 4168 |
+| `src/data/world` | 17 | 1222 |
+| `src/glue` | 56 | 4259 |
 | `src/reading` | 9 | 702 |
 | `src/sound` | 11 | 1014 |
-| `src/story` | 12 | 1138 |
+| `src/story` | 13 | 1269 |
 | `src/story/stage` | 14 | 1925 |
 | `src/systems` | 20 | 1631 |
 | `src/trials` | 3 | 471 |
-| `src/ui` | 41 | 4808 |
+| `src/ui` | 42 | 4816 |
 | `src/ui/interests` | 5 | 592 |
 | `src/ui/missions` | 5 | 555 |
 | `src/ui/rite` | 2 | 512 |
-| `src/world` | 19 | 1433 |
+| `src/world` | 19 | 1436 |
 | `src/world/art` | 20 | 3485 |
-| `src/world/scene` | 21 | 2216 |
+| `src/world/scene` | 21 | 2218 |
 
 ## Services
 
@@ -83,7 +83,7 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `books.fly` | glue/books |  | — |
 | `books.read` | glue/books |  | — |
 | `books.shelf` | glue/books |  | — |
-| `card.found` | ui/index | glue/hints | glue/elsewhere, glue/trials, story/runner, ui/shop, ui/trade, world/scene/minors … (+1) |
+| `card.found` | ui/index | glue/hints | glue/elsewhere, glue/help, glue/trials, story/runner, ui/shop, ui/trade … (+2) |
 | `card.show` | ui/index |  | — |
 | `clients.next` | glue/clients | glue/interests | glue/interests |
 | `collect.show` | glue/collect |  | — |
@@ -105,9 +105,13 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `garden.unlock` | glue/garden |  | — |
 | `grimoire.open` | ui/index | glue/wire | main, ui/hud |
 | `guide.ask` | glue/hints |  | ui/hud |
+| `guide.lead` | glue/hints |  | glue/help |
+| `help.jolly` | glue/help |  | — |
+| `help.lead` | glue/help |  | — |
+| `help.open` | glue/help |  | glue/help, ui/io |
 | `herb.look` | glue/herbs |  | world/scene/herbs |
-| `hud.mount` | ui/index |  | main |
-| `hud.toast` | ui/index |  | glue/bonds, glue/collect, glue/day, glue/diary, glue/elsewhere, glue/garden … (+11) |
+| `hud.mount` | ui/index | glue/help | main |
+| `hud.toast` | ui/index |  | glue/bonds, glue/collect, glue/day, glue/diary, glue/elsewhere, glue/garden … (+12) |
 | `interests.beam` | glue/interests |  | — |
 | `interests.bundle` | glue/interests |  | — |
 | `interests.cellar` | glue/interests.edera |  | — |
@@ -150,10 +154,10 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `sound.stop` | sound/index |  | story/chapter |
 | `sound.want` | sound/index |  | glue/rite |
 | `stones.pocket` | glue/interests.edera |  | ui/collect |
-| `story.busy` | story/index |  | glue/bonds, glue/books, glue/collect, glue/fly, glue/home, glue/lessons … (+3) |
+| `story.busy` | story/index |  | glue/bonds, glue/books, glue/collect, glue/fly, glue/help, glue/home … (+4) |
 | `story.chapterCard` | story/chapter |  | main |
 | `story.choose` | story/index |  | glue/clients, glue/elsewhere, glue/trials |
-| `story.run` | story/index | glue/interests, glue/opinions | glue/bonds, glue/books, glue/clients, glue/collect, glue/interests, glue/lessons … (+4) |
+| `story.run` | story/index | glue/interests, glue/opinions | glue/bonds, glue/books, glue/clients, glue/collect, glue/help, glue/interests … (+5) |
 | `story.say` | story/index |  | glue/clients, glue/day, glue/diary, glue/elsewhere, glue/trials, world/scene/things |
 | `story.session` | story/index |  | main, story/runner |
 | `story.visit` | story/index |  | story/runner |
@@ -175,12 +179,13 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `world.fly` | world/index |  | glue/fly |
 | `world.guide` | world/index |  | glue/hints |
 | `world.hint` | world/index |  | — |
+| `world.lead` | world/index |  | glue/hints |
 | `world.mission` | world/index |  | glue/bonds |
 | `world.refresh` | world/index |  | — |
 | `world.sensed` | world/index |  | — |
 | `world.start` | world/index | glue/bonds, glue/garden, glue/hints, glue/interests, glue/interests.edera, glue/lessons | main |
 | `world.stranger` | world/index |  | glue/street |
-| `world.travel` | world/index | glue/diary | glue/debug, glue/elsewhere, glue/fly, glue/trials, story/runner, world/scene/World |
+| `world.travel` | world/index | glue/diary | glue/debug, glue/elsewhere, glue/fly, glue/help, glue/trials, story/runner … (+1) |
 | `world.where` | world/index |  | glue/debug, glue/elsewhere, glue/fly, glue/home, glue/lessons, glue/mood … (+3) |
 | `xmas.pass` | glue/xmas |  | — |
 
@@ -229,7 +234,7 @@ Every service that is called is provided.
 | `step` | core/progress | glue/traits, glue/wire, ui/hud |
 | `stun` | world/scene/World | glue/traits |
 | `talk` | world/scene/things | glue/bonds, glue/books, glue/collect, glue/traits, glue/xmas |
-| `tartufo:tap` | world/scene/World | glue/bonds |
+| `tartufo:tap` | world/scene/World | glue/bonds, glue/help |
 | `track` | core/extras | ui/hud |
 | `trait` | core/progress | — |
 | `treats` | core/bonds | — |
@@ -243,15 +248,15 @@ Every service that is called is provided.
 
 Touch these with care: many files depend on them.
 
-- `src/core/state.js` (85)
-- `src/core/dom.js` (78)
-- `src/core/services.js` (70)
-- `src/core/progress.js` (61)
-- `src/data/cards.base.js` (55)
-- `src/core/bus.js` (46)
-- `src/ui/paper.js` (36)
+- `src/core/state.js` (86)
+- `src/core/dom.js` (80)
+- `src/core/services.js` (71)
+- `src/core/progress.js` (63)
+- `src/data/cards.base.js` (56)
+- `src/core/bus.js` (47)
+- `src/ui/paper.js` (37)
 - `src/core/cond.js` (34)
-- `src/data/story/index.js` (29)
+- `src/data/story/index.js` (30)
 - `src/data/story/h.js` (23)
 - `src/world/art/px.js` (22)
 - `src/core/fonts.js` (16)

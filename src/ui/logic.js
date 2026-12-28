@@ -7,8 +7,7 @@ import { LESSONS } from '../data/lessons.js';
 import { STEPS } from '../data/story/index.js';
 import { fill } from '../core/cond.js';
 import { placeOf, ALL_PLACES } from './sketchmap.js';
-import { cardActive } from '../world/hidden.js';
-import { MAPS } from '../world/maps.js';
+import { diagnose, missingLine } from '../story/stuck.js';
 
 // ---- the 22 slots: the Fool apart, then three rows of seven (the three chapters)
 export const majorSlots = () => ({
@@ -29,28 +28,18 @@ export const foundMajors = (s = live) => MAJORS.filter((c) => s.cards?.[c.id]?.f
 // ---- lessons: the ones the mistresses have taught (state.lessons[id]); in study mode the same set
 export const lessonsShown = (s = live, lessons = LESSONS) => (lessons || []).filter((l) => l && s.lessons?.[l.id]);
 
-// ---- the next step, as she would write it, and where it is
+// ---- the next step, as she would write it, and where it is. While a gate is closed (cards or level still
+// missing) the line says what is missing and where to get it, not the door that would send her back
+// (src/story/stuck.js finds out which).
 export function nextStep(s = live, steps = STEPS) {
   const st = (steps || []).find((x) => x.id === s.step);
   if (!st) return { text: s.flags?.['ending.seen'] ? 'Leggere. Per me.' : 'Guardarmi intorno.', at: null };
-  let text = fill(st.text || '', s);
-  if (st.need) {
-    const have = foundMajors(s), left = st.need - have;
-    if (left > 0) {
-      // near the gate (one or two cards to go) the note says where one of them is, so that she never stays stuck
-      const where = left <= 2 ? missingSpot(s) : null;
-      text = `Trovare ancora ${left} ${left === 1 ? 'carta' : 'carte'}${where ? ` (una è qui: ${where})` : ''}, poi: ${text[0].toLowerCase()}${text.slice(1)}`;
-    }
-  }
-  return { text, at: st.at || null, chapter: st.chapter };
-}
-
-// the place of the lowest-numbered Major still hidden in the world for her, in words: «Lo scranno del Giudice, Il tribunale»
-export function missingSpot(s = live) {
-  const c = MAJORS.filter((m) => cardActive(m, s)).sort((a, b) => a.n - b.n)[0];
-  if (!c) return null;
-  const [m] = c.spot.split('.'), map = MAPS()[m], a = map?.anchors?.[c.spot];
-  return a ? `${a.label}, ${map.name}` : null;
+  const base = { at: st.at || null, chapter: st.chapter, why: st.why || null };
+  const d = st.need || st.rank ? diagnose(s, steps) : null;
+  if (!d || d.kind === 'go') return { ...base, text: fill(st.text || '', s) };
+  // with one or two cards to go the line names the place of one; with more, looking for them is the game
+  const near = d.kind === 'rank' || d.left <= 2;
+  return { ...base, at: near ? d.at : base.at, text: missingLine(d, st, near) };
 }
 
 // ---- the shop

@@ -10,6 +10,7 @@ import { foundIds, hintOnce } from '../core/progress.js';
 import { STEPS } from '../data/story/index.js';
 import { trailTarget, TRAIL_MS } from './hints.rules.js';
 import { trackedExtra } from '../core/extras.js';
+import { diagnose } from '../story/stuck.js';
 
 const hint = (id, delay = 0) => setTimeout(() => hintOnce(id), delay);
 
@@ -23,7 +24,19 @@ wrap('reading.open', async (prev, o) => { hint('reading', 900); return prev?.(o)
 
 // ---- the trail
 let tempUntil = 0, tempT = 0, current;
-const target = () => trailTarget({ chapter: state.chapter, step: state.step, steps: STEPS, found: foundIds(), temp: Date.now() < tempUntil, track: trackedExtra()?.at || null });
+// lead: Tartufo shows the way (glue/help.js) until a step, a card or a level changes things. A closed gate is
+// never where the lights go: they lead to what is missing (story/stuck.js), and from chapter 2 even with many
+// cards to go, because then she has asked for them.
+let lead = false;
+const target = () => {
+  const asked = lead || Date.now() < tempUntil, track = trackedExtra()?.at || null;
+  const d = asked && !track ? diagnose(state) : null;
+  const steps = d ? STEPS.map((s) => (s.id === state.step ? { ...s, at: d.at } : s)) : STEPS;
+  return trailTarget({ chapter: state.chapter, step: state.step, steps, found: foundIds(), temp: asked, track });
+};
+const setLead = (v) => { lead = !!v; if (has('world.lead')) call('world.lead', lead); };
+provide('guide.lead', (v) => { setLead(v); refreshTrail(); return Promise.resolve(!!current); });
+for (const e of ['step', 'chapter', 'card:found', 'level:up', 'track']) on(e, () => { if (lead) { setLead(false); setTimeout(refreshTrail, 60); } });
 export function refreshTrail() {
   if (!has('world.guide')) return;
   const t = target();

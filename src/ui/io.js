@@ -2,7 +2,7 @@
 // (and, smaller, the card of my sign), the next step. Right page: the last lines of my diary and, at the
 // foot, three small drawings: the cards found, the coins, the tools I carry.
 import { h, css, cardUrl } from '../core/dom.js';
-import { call } from '../core/services.js';
+import { call, has } from '../core/services.js';
 import { state } from '../core/state.js';
 import { CARD, SIGNS } from '../data/cards.base.js';
 import { sheet } from '../data/cards.js';
@@ -108,7 +108,9 @@ export function ioPages(ctx) {
   // the next step
   if (!study || state.started) {
     const st = nextStep();
+    if (st.why) L.push(h('p.pencil', { style: { margin: '12px 0 0', fontSize: '19px', lineHeight: '24px' } }, st.why)); // where the story stands
     L.push(h('p.io-next', h('span.d', {}, 'Adesso'), h('span.ar', { 'aria-hidden': 'true' }, '→'), st.text));
+    if (!study && st.why && has('help.open')) L.push(h('ul.io-reads', h('li', h('button.gx-link', { type: 'button', onclick: () => { ctx.close?.(); setTimeout(() => call('help.open'), 450); } }, h('span.ar', { 'aria-hidden': 'true' }, '→'), h('span.t', {}, state.powers?.cat ? 'Non so come andare avanti: chiedo a Tartufo' : 'Non so come andare avanti')))));
   }
   // right page: the diary and the things
   const R = [h('h2', {}, 'Diario')];

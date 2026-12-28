@@ -1,6 +1,9 @@
 // The main path, in order: one clear next thing at a time (grimoire "Io" page and HUD line).
 // `text` is a complete first-person sentence that says plainly what to do and where; `at` the anchor
 // the map circles and the guide leads to. Each step is set by a script with { do: 'step' }.
+// `why`: where the story stands, one or two sentences in her words (only what she knows at that point): it
+// is read when she comes back to the game, on the "Io" page and when she asks Tartufo (src/story/stuck.js).
+// `gate`: for a step with a gate, "before what" she needs the cards or the level.
 // `need`: the Majors (Il Matto included) the gate of that step asks for; `rank`: the level it asks for
 // (4 Fattucchiera, 7 Strega). c3.jail and c3.court are the two faces of fork 3: a run sees only one.
 
@@ -22,26 +25,47 @@ export const STEPS = [
   { id: 'c1.explore', chapter: 1, text: 'Devo attraversare la piazza per raggiungere Ginepra nel vicolo di sotto.', at: 'village.square' },
   { id: 'c1.venus', chapter: 1, text: 'Devo raggiungere Ginepra al davanzale nel vicolo, poco sotto la piazza.', at: 'village.venusglass' },
   { id: 'c1.square', chapter: 1, text: 'Devo tornare in piazza all\'imbrunire: c\'è gente, e qualcuno grida.', at: 'village.square' },
-  { id: 'c1.gate', chapter: 1, text: 'Devo raggiungere Malva al cancello del bosco, in cima al villaggio.', at: 'village.forest_gate', need: 6, rank: 4 },
+  { id: 'c1.gate', chapter: 1, text: 'Devo raggiungere Malva al cancello del bosco, in cima al villaggio.', at: 'village.forest_gate', need: 6, rank: 4,
+    gate: 'prima che Malva mi apra il cancello del bosco',
+    why: 'Malva vuole mandarmi nel bosco da Ortica, ma prima devo finire di cercare le carte del villaggio.' },
   // chapter 2, the forest
-  { id: 'c2.ortica', chapter: 2, text: 'Devo seguire il sentiero del bosco fino alla capanna di Ortica.', at: 'forest.ortica_hut' },
-  { id: 'c2.mill', chapter: 2, text: 'Devo portare l\'unguento di Ortica al mugnaio, al mulino sul torrente.', at: 'forest.mill' },
-  { id: 'c2.client', chapter: 2, text: 'Devo tornare alla mia capanna e leggere tre carte a chi bussa.', at: 'cottage.table' },
-  { id: 'c2.fire', chapter: 2, text: 'Devo raggiungere il bivacco di Ginepra, in fondo al sentiero del bosco.', at: 'forest.campfire' },
-  { id: 'c2.plan', chapter: 2, text: 'Devo raggiungere Ginepra davanti al tribunale, giù al villaggio, di notte.', at: 'village.court_door', need: 11 },
-  { id: 'c2.home', chapter: 2, text: 'Devo tornare subito alla mia capanna, al limite del bosco.', at: 'village.cottage_door' },
+  { id: 'c2.ortica', chapter: 2, text: 'Devo seguire il sentiero del bosco fino alla capanna di Ortica.', at: 'forest.ortica_hut',
+    why: 'Malva mi ha aperto il cancello, e adesso tocca a Ortica insegnarmi qualcosa.' },
+  { id: 'c2.mill', chapter: 2, text: 'Devo portare l\'unguento di Ortica al mugnaio, al mulino sul torrente.', at: 'forest.mill',
+    why: 'Ortica mi ha affidato il suo unguento, e il mugnaio lo aspetta.' },
+  { id: 'c2.client', chapter: 2, text: 'Devo tornare alla mia capanna, sedermi al tavolo e leggere tre carte a chi bussa.', at: 'cottage.table',
+    why: 'Ho imparato la stesa a tre carte: passato, presente e futuro. Adesso devo provarla su qualcuno.' },
+  { id: 'c2.fire', chapter: 2, text: 'Devo raggiungere il bivacco di Ginepra, in fondo al sentiero del bosco.', at: 'forest.campfire',
+    why: 'Ginepra mi aspetta al suo fuoco, nel bosco.' },
+  { id: 'c2.plan', chapter: 2, text: 'Devo raggiungere Ginepra davanti al tribunale, giù al villaggio, di notte.', at: 'village.court_door', need: 11,
+    gate: 'prima di raggiungere Ginepra davanti al tribunale',
+    why: 'I conestabili hanno chiuso nel deposito del tribunale il mazzo di Ginepra, che era di sua nonna, e lei lo rivuole.' },
+  { id: 'c2.home', chapter: 2, text: 'Devo tornare subito alla mia capanna, al limite del bosco.', at: 'village.cottage_door',
+    why: 'È suonata una campana nella notte, e non mi piace per niente.' },
   // chapter 3, the dark (the chapter itself begins when Malva lets her down the trapdoor)
-  { id: 'c3.trapdoor', chapter: 2, text: 'Devo raggiungere Malva alla botola dietro il tribunale.', at: 'village.trapdoor', rank: 7 },
-  { id: 'c3.edera', chapter: 3, text: 'Devo trovare Nonna Edera nella sua nicchia, in fondo alle cantine.', at: 'depths.edera_nook' },
-  { id: 'c3.client', chapter: 3, text: 'Devo tornare alla mia capanna e leggere una croce celtica a chi bussa.', at: 'cottage.table' },
-  { id: 'c3.coven', chapter: 3, text: 'Devo scendere nelle cantine e raggiungere le tre maestre riunite al calderone.', at: 'depths.coven', need: 17 },
-  { id: 'c3.jail', chapter: 3, text: 'Devo attraversare le cantine fino alle celle, oltre le catene.', at: 'depths.jail' },
-  { id: 'c3.court', chapter: 3, text: 'Devo risalire al villaggio ed entrare in tribunale dalla porta principale.', at: 'village.court_door' },
-  { id: 'c3.trial', chapter: 3, text: 'Devo rispondere alle domande del Giudice, in tribunale.', at: 'court.dock' },
+  { id: 'c3.trapdoor', chapter: 2, text: 'Devo raggiungere Malva alla botola dietro il tribunale, giù al villaggio.', at: 'village.trapdoor', rank: 7,
+    gate: 'prima che Malva mi faccia scendere dalla botola',
+    why: 'I conestabili hanno portato via Ginepra, che ha detto «Sono io» per salvare me. Per tirarla fuori serve la terza maestra, che vive sotto il villaggio.' },
+  { id: 'c3.edera', chapter: 3, text: 'Devo trovare Nonna Edera: la sua nicchia è nelle cantine, andando giù dritta dalla botola.', at: 'depths.edera_nook',
+    why: 'Ginepra è in prigione. Edera è la terza maestra, e senza di lei Malva e Ortica non bastano.' },
+  { id: 'c3.client', chapter: 3, text: 'Devo tornare alla mia capanna, sedermi al tavolo e leggere una croce celtica a chi bussa.', at: 'cottage.table',
+    why: 'Edera mi ha insegnato la croce di dieci carte, e vuole che la provi prima di riunirsi con le altre per Ginepra.' },
+  { id: 'c3.coven', chapter: 3, text: 'Devo scendere dalla botola nelle cantine e raggiungere le tre maestre al calderone, nella sala tonda.', at: 'depths.coven', need: 17,
+    gate: 'prima di tornare dalle tre maestre al calderone',
+    why: 'Ginepra è ancora in prigione. Malva, Ortica ed Edera si riuniscono per lei, e aspettano me per decidere come liberarla.' },
+  { id: 'c3.jail', chapter: 3, text: 'Devo liberare Ginepra: dal calderone scendo alla torre, e in basso a sinistra passo la grata delle celle.', at: 'depths.jail',
+    why: 'Ho deciso io il piano: vado a prendere Ginepra di nascosto, passando dalle cantine.' },
+  { id: 'c3.court', chapter: 3, text: 'Devo risalire al villaggio ed entrare in tribunale dalla porta principale, a destra della piazza.', at: 'village.court_door',
+    why: 'Ho deciso io il piano: entro in tribunale a viso aperto, col mio nome, e difendo Ginepra davanti a tutti.' },
+  { id: 'c3.trial', chapter: 3, text: 'Devo salire sul banco degli accusati, in tribunale, e rispondere alle domande del Giudice.', at: 'court.dock',
+    why: 'Io e Ginepra siamo in aula, davanti al Giudice. Che fine facciamo dipende dalle mie risposte sulle carte.' },
   // finale
-  { id: 'f.dawn', chapter: 3, text: 'Devo volare via dal paese insieme a Ginepra, adesso che è l\'alba.', at: 'village.forest_gate' },
-  { id: 'f.last', chapter: 3, text: 'Devo tornare al bivacco nel bosco, dove mi aspettano tutte.', at: 'forest.campfire' },
-  { id: 'post.minors', chapter: 4, text: 'Posso cercare le carte piccole nell\'erba alta, cominciando dal bosco.', at: 'forest.entry' },
+  { id: 'f.dawn', chapter: 3, text: 'Devo raggiungere Ginepra al cancello del bosco, in cima al villaggio, e volare via con lei.', at: 'village.forest_gate',
+    why: 'Siamo uscite dal tribunale, tutte e due. È l\'alba, e non possiamo restare a Salem.' },
+  { id: 'f.last', chapter: 3, text: 'Devo raggiungere il bivacco di Ginepra, in fondo al sentiero del bosco, dove mi aspettano tutte.', at: 'forest.campfire',
+    why: 'Ginepra è libera. Stasera, intorno al fuoco, ci sono anche le tre maestre.' },
+  { id: 'post.minors', chapter: 4, text: 'Posso cercare le carte piccole nell\'erba alta, o leggere le carte a chi bussa alla mia capanna.', at: 'forest.entry',
+    why: 'Ginepra è libera e la storia è arrivata in fondo, ma Salem resta aperta. Sulla mappa ci sono i foglietti di chi mi cerca ancora.' },
 ];
 
 // Side missions, optional: somebody tells her something that leads to the hiding place of a Major and,

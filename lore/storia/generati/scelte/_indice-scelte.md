@@ -6,9 +6,9 @@ _generato da scripts/lore.mjs, non modificare a mano_
 
 | Classe | Scelte |
 |---|---:|
-| stabilisce | 99 |
+| stabilisce | 100 |
 | mette_alla_prova | 0 |
-| entrambe | 47 |
+| entrambe | 46 |
 | colore | 20 |
 
 ## Tratti mossi e mai messi alla prova
@@ -107,7 +107,7 @@ Né da una condizione, né per nome dal codice (src fuori da src/data).
 | [[c3-c3-coven-3]] | stabilisce | [[consiglio-delle-maestre]] |
 | [[c3-c3-coven-4]] | entrambe | [[consiglio-delle-maestre]] |
 | [[c3-c3-coven-5]] | stabilisce | [[consiglio-delle-maestre]] |
-| [[c3-c3-jail-1]] | entrambe | [[salvataggio-dalle-cantine]] |
+| [[c3-c3-jail-1]] | stabilisce | [[salvataggio-dalle-cantine]] |
 | [[c3-c3-jail-2]] | entrambe | [[salvataggio-dalle-cantine]] |
 | [[c3-c3-jail-3]] | stabilisce | [[salvataggio-dalle-cantine]] |
 | [[c3-c3-court-1]] | entrambe | [[ingresso-in-tribunale]] |
