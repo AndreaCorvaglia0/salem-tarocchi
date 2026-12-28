@@ -153,10 +153,11 @@ export function openAdvent() {
       const i = opened.indexOf(d), prev = opened[i - 1], next = opened[i + 1];
       const pic = p.img ? h('img.pic', { src: `avvento/${p.img}.webp`, alt: p.inside, draggable: false }) : p.draw === 'tema' ? temaWheel() : h('div.pic.drawn', { html: drawn(p.draw), role: 'img', 'aria-label': p.inside });
       const label = h('span.lb', {}, `${d === LAST_DAY ? 'Natale' : `${d} dicembre`}${fresh ? ' · aperto adesso' : ''}`);
-      // the 22nd: first what it is, in two lines, then the calendar; nothing else. Its own arrows turn the months, so
+      // the 22nd: first what it is, in two lines, then the calendar; nothing else (no date: the sheet
+      // opens on today). Its own arrows turn the months, so
       // the ones between the bags say the day they lead to
       const lune = p.draw === 'lune';
-      const body = lune ? [label, h('h2', {}, p.title), h('p.lead', {}, p.lead), luneSheet(adventDate())] : [pic, label, h('h2', {}, p.title), h('p.inside', {}, `Nel sacchetto: ${p.inside.charAt(0).toLowerCase()}${p.inside.slice(1)}.`),
+      const body = lune ? [h('h2', {}, p.title), h('p.lead', {}, p.lead), luneSheet(adventDate())] : [pic, label, h('h2', {}, p.title), h('p.inside', {}, `Nel sacchetto: ${p.inside.charAt(0).toLowerCase()}${p.inside.slice(1)}.`),
         ...p.parts.flatMap((x) => [h('h3', {}, x.h), h('p', {}, x.p)])];
       const off = sheet(h('div.av-card.av-page', { role: 'dialog', 'aria-label': p.title }, ...body,
         h(`div.av-nav${lune ? '.dated' : ''}`,

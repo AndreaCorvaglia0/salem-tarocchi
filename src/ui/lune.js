@@ -1,7 +1,8 @@
 // The lunario of 2027 on the Advent page of 22 December (ui/avvento.js): a wall calendar, one month at a time.
 // A moon a day with its true phase; only the new moon (gold, like the night of her wish) and the full moon (white)
 // stand out and carry their name. Her birthday is marked. The arrows say the month they lead to; under the sheet, one line a month.
-// It opens on January; once 2027 comes, on the current month, with today ringed.
+// It starts with this December, where the new moon of her wish is, and opens on the current month with today ringed,
+// so whatever evening she opens it the first thing she finds is that evening's moon.
 // Two versions went before it (28 Dec 2026): the year as 365 small moons had to be deciphered, and a month with its
 // dates spelled out again below said everything three times. Data: data/lune.js. luneSheet(today) -> element.
 import { h, css } from '../core/dom.js';
@@ -35,19 +36,21 @@ const moon = (k, angle, ring) => `<svg viewBox="0 0 30 30" aria-hidden="true">${
       : `<circle cx="15" cy="15" r="9.5" fill="#29273f"/><path d="${litPath(15, 15, 9.5, angle)}" fill="#a3976f"/>`
 }${ring ? '<circle cx="15" cy="15" r="14" fill="none" stroke="#ff9d7a" stroke-width="1.6"/>' : ''}</svg>`;
 
+const short = (m) => MESI[m].name.split(' ')[0].toLowerCase();
+
 export function luneSheet(date = '') {
   css('ui-lune', CSS);
   const [y, m0, d0] = String(date).split('-').map(Number);
-  const here = y === LUNE_YEAR ? { m: m0, d: d0 } : null;
+  const i0 = (y - LUNE_YEAR) * 12 + m0, here = i0 >= 0 && i0 <= 12 ? { m: i0, d: d0 } : null;
   let m = here ? here.m : 1;
   const name = h('b', { 'aria-live': 'polite' }), grid = h('div.ln-grid'), line = h('p.ln-line');
   const turn = (by) => () => { snd('page'); m += by; draw(); };
   const prev = h('button', { type: 'button', onclick: turn(-1) }), next = h('button', { type: 'button', onclick: turn(1) });
   const draw = () => {
     const big = Object.fromEntries(moonsOf(m).map((p) => [p.d, p.k]));
-    name.textContent = MESI[m - 1].name;
-    prev.disabled = m === 1; prev.replaceChildren(...(m > 1 ? [h('i', {}, '‹'), MESI[m - 2].name.toLowerCase()] : []));
-    next.disabled = m === 12; next.replaceChildren(...(m < 12 ? [MESI[m].name.toLowerCase(), h('i', {}, '›')] : []));
+    name.textContent = MESI[m].name;
+    prev.disabled = m === 0; prev.replaceChildren(...(m > 0 ? [h('i', {}, '‹'), short(m - 1)] : []));
+    next.disabled = m === 12; next.replaceChildren(...(m < 12 ? [short(m + 1), h('i', {}, '›')] : []));
     const weeks = Math.ceil((firstWeekday(m) - 1 + daysIn(m)) / 7);
     grid.style.setProperty('--wk', `${{ 4: 82, 5: 71, 6: 59 }[weeks]}px`);
     grid.replaceChildren(...['L', 'M', 'M', 'G', 'V', 'S', 'D'].map((w) => h('span.wd', {}, w)),
@@ -57,7 +60,7 @@ export function luneSheet(date = '') {
         return h(`div.ln-day${k ? `.${k}` : ''}${her ? '.her' : ''}${today ? '.today' : ''}`, d === 1 ? { style: { gridColumnStart: String(firstWeekday(m)) } } : {},
           h('span', { html: moon(k, angleOf(m, d), today) }), String(d), label ? h('em', {}, label) : '');
       }));
-    line.textContent = MESI[m - 1].p;
+    line.textContent = MESI[m].p;
   };
   draw();
   return h('div', h('div.ln', h('div.ln-top', prev, name, next), grid), line);

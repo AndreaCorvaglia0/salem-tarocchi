@@ -62,10 +62,10 @@ test('25 pages, in order, each with a picture, a word and three short parts at m
     if (p.lead) assert.ok(p.lead.length <= 220 && !p.parts.length, `day ${p.d}: a lead stands alone`);
     else assert.ok(p.parts.length >= 2 && p.parts.length <= 3, `day ${p.d}: parts`);
     for (const x of p.parts) { assert.ok(x.h && x.p); assert.ok(x.p.length <= 520, `day ${p.d}: "${x.h}" is ${x.p.length} long`); assert.ok(!/—/.test(x.p)); }
-    if (p.d <= 10) assert.ok(norm(WORDS[p.d]), `day ${p.d}: a word`); // days 11-25: Andrea's words still to come
-    else assert.equal(typeof WORDS[p.d], 'string');
+    assert.ok(norm(WORDS[p.d]), `day ${p.d}: a word`);
   });
-  const real = Object.values(WORDS).filter(Boolean).map(norm);
+  const real = Object.values(WORDS).flatMap((w) => w.split('/')).map(norm);
+  assert.ok(wordFits('Nodo', WORDS[16]) && wordFits('nodi', WORDS[16]) && !wordFits('nodinodo', WORDS[16]));
   assert.equal(new Set(real).size, real.length, 'every day its own word');
 });
 

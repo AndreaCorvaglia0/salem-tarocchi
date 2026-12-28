@@ -24,7 +24,8 @@ export const slotState = (s, d, date, year = 2026) => (opened(s, d) ? 'open' : d
 
 // letters only, lower case, no accents: «Stèlla! » == «stella»
 export const norm = (w) => String(w || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
-export const wordFits = (typed, word) => !!norm(word) && norm(typed) === norm(word);
+// a word may have two spellings, 'nodi/nodo': either opens
+export const wordFits = (typed, word) => !!norm(typed) && String(word || '').split('/').some((w) => norm(w) === norm(typed));
 
 // -> { ok, why? }; on success it writes s.avvento.opened[d] (the caller saves)
 export function tryWord(s, d, typed, { words, date, year = 2026 }) {

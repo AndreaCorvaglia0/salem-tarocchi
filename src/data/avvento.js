@@ -4,7 +4,7 @@
 // Each page: { d, title, img (public/avvento/<img>.webp) or draw (an illustration drawn in code: 'famiglio',
 // 'tema', 'lune'), inside (what is in the bag), parts: [{ h, p }] }.
 
-// The words on the real notes (Andrea, 30 Nov 2026: days 1-10; 11 and 12 from the printed notes, 12 Dec 2026; 22 from the notes, 28 Dec 2026). A day with no word yet ('') stays closed
+// The words on the real notes (Andrea, 30 Nov 2026: days 1-10; 11 and 12 from the printed notes, 12 Dec 2026; 13-25 from the text of the notes, 28 Dec 2026; a slash parts two spellings, both good). A day with no word yet ('') stays closed
 // even when its date comes (glue/avvento.rules.js: why 'noword'); fill it in before that day.
 export const WORDS = {
   1: 'desiderio',
@@ -19,7 +19,19 @@ export const WORDS = {
   10: 'cascata',
   11: 'falce',
   12: 'ascendente',
-  13: '', 14: '', 15: '', 16: '', 17: '', 18: '', 19: '', 20: '', 21: '', 22: 'lunario', 23: '', 24: '', 25: '',
+  13: 'lucia',
+  14: 'nazar',
+  15: 'miele',
+  16: 'nodi/nodo',
+  17: 'vixi',
+  18: 'ossidiana',
+  19: 'sandalo',
+  20: 'zenzero',
+  21: 'yule',
+  22: 'lunario',
+  23: 'fredda',
+  24: 'gelsomino',
+  25: 'incantesimi/incantesimo',
 };
 
 export const YEAR = 2026;

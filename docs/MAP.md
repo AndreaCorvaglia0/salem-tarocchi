@@ -45,7 +45,7 @@ by the lead before each commit (a test fails when a service is called but never 
 |---|---:|---:|
 | `src/.` | 1 | 50 |
 | `src/core` | 12 | 1241 |
-| `src/data` | 17 | 1867 |
+| `src/data` | 17 | 1881 |
 | `src/data/books` | 6 | 279 |
 | `src/data/cards` | 4 | 748 |
 | `src/data/daily` | 4 | 1590 |
@@ -58,14 +58,14 @@ by the lead before each commit (a test fails when a service is called but never 
 | `src/data/story/scripts` | 15 | 3113 |
 | `src/data/trials` | 7 | 920 |
 | `src/data/world` | 17 | 1223 |
-| `src/glue` | 55 | 4167 |
+| `src/glue` | 55 | 4168 |
 | `src/reading` | 9 | 702 |
 | `src/sound` | 11 | 1014 |
 | `src/story` | 12 | 1138 |
 | `src/story/stage` | 14 | 1925 |
 | `src/systems` | 20 | 1631 |
 | `src/trials` | 3 | 471 |
-| `src/ui` | 41 | 4781 |
+| `src/ui` | 41 | 4785 |
 | `src/ui/interests` | 5 | 592 |
 | `src/ui/missions` | 5 | 555 |
 | `src/ui/rite` | 2 | 512 |

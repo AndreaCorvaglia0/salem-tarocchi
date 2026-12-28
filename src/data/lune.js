@@ -1,8 +1,8 @@
-// The moons of 2027, for the Advent page of 22 December (ui/lune.js draws them).
+// The moons of 2027, and of the December before it, for the Advent page of 22 December (ui/lune.js draws them).
 // Instants in UTC, rounded to the minute, computed with PyEphem 4.2.1 and compared with the published USNO-based
-// lists (28 Dec 2026). They start in December 2026 and end in January 2028 so every night of the year lies between two.
+// lists (28 Dec 2026). They start on 1 December 2026 and end in January 2028 so every night of the year lies between two.
 // k: n new, q first quarter, p full, u last quarter. Shown in Italian time (Europe/Rome).
-const RAW = `u 2026-12-30T18:59 n 2027-01-07T20:24 q 2027-01-15T20:34 p 2027-01-22T12:17 u 2027-01-29T10:55
+const RAW = `u 2026-12-01T06:09 n 2026-12-09T00:52 q 2026-12-17T05:43 p 2026-12-24T01:28 u 2026-12-30T18:59 n 2027-01-07T20:24 q 2027-01-15T20:34 p 2027-01-22T12:17 u 2027-01-29T10:55
 n 2027-02-06T15:56 q 2027-02-14T07:58 p 2027-02-20T23:24 u 2027-02-28T05:16 n 2027-03-08T09:29 q 2027-03-15T16:25
 p 2027-03-22T10:44 u 2027-03-30T00:54 n 2027-04-06T23:51 q 2027-04-13T22:57 p 2027-04-20T22:27 u 2027-04-28T20:18
 n 2027-05-06T10:59 q 2027-05-13T04:44 p 2027-05-20T10:59 u 2027-05-28T13:58 n 2027-06-04T19:40 q 2027-06-11T10:56
@@ -23,9 +23,10 @@ export const PHASES = RAW.trim().split(/\s+/).reduce((a, x, i, all) => {
   if (i % 2) { const t = Date.parse(`${x}:00Z`); a.push({ k: all[i - 1], t, ...local(t) }); }
   return a;
 }, []);
+// a month is a number: 0 the December of the wish (2026), 1 to 12 the months of 2027
 export const daysIn = (m) => new Date(Date.UTC(LUNE_YEAR, m, 0)).getUTCDate();
-// the new and full moons of a month (1-12), in order, by the Italian date
-export const moonsOf = (m) => PHASES.filter((p) => p.y === LUNE_YEAR && p.m === m && (p.k === 'n' || p.k === 'p'));
+// the new and full moons of a month, in order, by the Italian date
+export const moonsOf = (m) => PHASES.filter((p) => (p.y - LUNE_YEAR) * 12 + p.m === m && (p.k === 'n' || p.k === 'p'));
 
 // how far the moon has gone on its round on the evening of a day: 0 new, 90 first quarter, 180 full, 270 last quarter
 const ANGLE = { n: 0, q: 90, p: 180, u: 270 };
@@ -51,8 +52,9 @@ export const firstWeekday = (m) => new Date(Date.UTC(LUNE_YEAR, m - 1, 1)).getUT
 export const BIRTHDAY = { m: 8, d: 29 };
 
 // p: one true thing about the month's moons, the shortest way it can be said. The names of the full moons are the
-// North American ones, the same as the Luna Fredda of the notes.
+// North American ones, the same as the Luna Fredda of the notes. MESI[m]: the first is December 2026.
 export const MESI = [
+  { name: 'Dicembre 2026', p: "La prossima luna nuova è il 7 gennaio." },
   { name: 'Gennaio', p: "Il 22 è la Luna del Lupo, la luna piena più grande dell'anno." },
   { name: 'Febbraio', p: "Il 6 è il capodanno cinese, che cade sempre con la luna nuova. Comincia l'anno della Capra." },
   { name: 'Marzo', p: "Pasqua è il 28: cade sempre la domenica dopo la prima luna piena di primavera." },
