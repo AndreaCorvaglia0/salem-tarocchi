@@ -127,10 +127,9 @@ export const PAGES = [
     { h: 'Yule', p: "Nel Nord Europa questa festa si chiamava Yule. Si portava in casa un grosso ceppo e lo si faceva bruciare tutta la notte, perché il fuoco aiutasse il Sole a tornare, e un pezzo si teneva per accendere quello dell'anno dopo. Il tronchetto di Natale che si mangia oggi viene da lì." },
     { h: 'Cosa farci', p: "Nel sacchetto ci sono due foglietti. Su uno scrivi quello che vuoi lasciarti alle spalle, sull'altro quello che vuoi far crescere. Il primo bruciatelo su un piattino, il secondo tienilo con il Daruma. Poi accendi le candele, una o tutte e sette, e lasciale andare finché vai a dormire." },
   ] },
-  { d: 22, title: 'Le lune del 2027', draw: 'lune', inside: 'Il bigliettino con la parola, e il foglio delle lune è quello qui sopra', parts: [
-    { h: 'Il lunario', p: "Una volta, in questi giorni, entrava in casa il lunario dell'anno nuovo: il foglio con le lune, da cui i contadini sapevano quando seminare e quando raccogliere. Questo è il tuo. Ogni riga è un mese e ogni cerchio è una notte del 2027, con la luna com'è davvero quella sera." },
-    { h: 'Come si usa', p: "Con la luna nuova si comincia, mentre cresce si va avanti, con la piena si guarda a che punto si è, e mentre cala si fa posto. È il giro di questo dicembre, dal Daruma del 9 alla piena della vigilia, e nel 2027 ricomincia altre tredici volte." },
-    { h: 'La prima da segnare', p: "È giovedì 7 gennaio, alle 21:24: la prima luna nuova dopo quella del desiderio. Questa pagina resta qui anche dopo Natale, e da gennaio un cerchio rosso segna la luna di stasera." },
+  { d: 22, title: 'Le lune del 2027', draw: 'lune', inside: 'Il bigliettino con la parola. Il calendario è qui sopra', parts: [
+    { h: 'Cos\'è', p: "È il calendario della luna per il 2027: ti dice com'è in cielo ogni sera dell'anno. Una volta si chiamava lunario e stava appeso in ogni casa, perché i contadini ci guardavano quando seminare e quando raccogliere." },
+    { h: 'Come si usa', p: "Con la luna nuova comincia qualcosa. Con la luna piena guarda a che punto sei. È quello che hai fatto a dicembre con il desiderio del Daruma. La prima luna nuova dell'anno è giovedì 7 gennaio." },
   ] },
   { d: 23, title: 'La notte della luna piena', img: 'lavanda', inside: 'Sei coni a cascata alla lavanda', parts: [
     { h: 'Mentre dormi', p: "Stanotte, alle 2:28, la luna diventa piena. Non c'è bisogno di aspettarla sveglia: per tradizione la luna piena vale per tre notti, quella prima, quella giusta e quella dopo." },
