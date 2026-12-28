@@ -1,7 +1,7 @@
 // The moons of 2027 (data/lune.js, the Advent page of 22 December): the dates the notes and the texts lean on.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PHASES, MESI, moonsOf, angleOf, daysIn, firstWeekday, whenOf, litPath } from '../src/data/lune.js';
+import { PHASES, MESI, moonsOf, angleOf, daysIn, firstWeekday, litPath } from '../src/data/lune.js';
 import { PAGE, WORDS } from '../src/data/avvento.js';
 
 const days = (k) => MESI.map((_, i) => moonsOf(i + 1).filter((p) => p.k === k).map((p) => p.d).join('+')).join(' ');
@@ -30,13 +30,11 @@ test('every night has a moon: near 0 when new, near 180 when full', () => {
 
 test('the texts: short, and the word of the note opens the page', () => {
   assert.equal(MESI.length, 12);
-  for (const m of MESI) { assert.ok(m.p.length > 60 && m.p.length <= 230, `${m.name}: ${m.p.length}`); assert.ok(!/—/.test(m.p)); }
+  for (const m of MESI) { assert.ok(m.p.length > 30 && m.p.length <= 160, `${m.name}: ${m.p.length}`); assert.ok(!/—/.test(m.p)); }
   assert.equal(WORDS[22], 'lunario'); assert.equal(PAGE[22].draw, 'lune');
 });
 
-test('the calendar: weekdays, and a moon in the small hours is told as the night between two days', () => {
+test('the calendar: weekdays, and a day named in a line is the day marked on the sheet', () => {
   assert.equal(firstWeekday(1), 5, '1 January 2027 is a Friday'); assert.equal(firstWeekday(8), 7);
-  assert.equal(whenOf(moonsOf(1)[0]), 'giovedì 7 gennaio');
-  assert.equal(whenOf(moonsOf(2)[1]), 'nella notte tra sabato 20 e domenica 21');
-  for (let m = 1; m <= 12; m++) for (const p of moonsOf(m)) assert.ok(!/undefined|tra \S+ 0 /.test(whenOf(p)), whenOf(p));
+  MESI.forEach((x, i) => { const f = x.p.match(/Il (\d+) è (la Luna|una luna)/); if (f) assert.equal(moonsOf(i + 1).find((p) => p.k === 'p').d, +f[1], x.name); });
 });

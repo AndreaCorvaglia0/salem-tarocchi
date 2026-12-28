@@ -46,28 +46,23 @@ export function litPath(x, y, r, angle) {
 
 // 1 Monday ... 7 Sunday
 export const firstWeekday = (m) => new Date(Date.UTC(LUNE_YEAR, m - 1, 1)).getUTCDay() || 7;
-const WD = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
-// the day in words; before six in the morning it is the night between two days, so nobody looks up a day late
-export function whenOf(p) {
-  const name = MESI[p.m - 1].name.toLowerCase();
-  if (+p.at.slice(0, 2) >= 6) return `${p.wd} ${p.d} ${name}`;
-  const before = WD[(WD.indexOf(p.wd) + 6) % 7];
-  return `nella notte tra ${before} ${p.d - 1} e ${p.wd} ${p.d}`;
-}
 
-// p: the name of the full moon (the North American almanacs, the same as the Luna Fredda of the notes) and one
-// true thing about the month, in words that need no explaining
+// Carola turns thirty (29 August 1997: data/tema.js)
+export const BIRTHDAY = { m: 8, d: 29 };
+
+// p: one true thing about the month's moons, the shortest way it can be said. The names of the full moons are the
+// North American ones, the same as the Luna Fredda of the notes.
 export const MESI = [
-  { name: 'Gennaio', p: "La piena di gennaio si chiama Luna del Lupo. È la più grande dell'anno, perché è quella che passa più vicina alla Terra." },
-  { name: 'Febbraio', p: "La piena di febbraio si chiama Luna della Neve. Con la luna nuova del 6 comincia il capodanno cinese: sarà l'anno della Capra." },
-  { name: 'Marzo', p: "La piena di marzo si chiama Luna del Verme, per i lombrichi che tornano quando la terra si scalda. È lei a decidere la Pasqua, che cade la domenica dopo: il 28." },
-  { name: 'Aprile', p: "La piena di aprile si chiama Luna Rosa, ma non è rosa: il nome viene da un fiore selvatico americano che sboccia in questi giorni." },
-  { name: 'Maggio', p: "La piena di maggio si chiama Luna dei Fiori. È anche una «luna blu»: si dice quando una stagione ha quattro lune piene invece di tre. Il colore resta quello di sempre." },
-  { name: 'Giugno', p: "La piena di giugno si chiama Luna delle Fragole. È la più bassa dell'anno: resta vicina all'orizzonte, e da lì sembra più grande." },
-  { name: 'Luglio', p: "La piena di luglio si chiama Luna del Cervo, perché in questo mese ai cervi ricrescono le corna. È la più piccola dell'anno, perché è la più lontana." },
-  { name: 'Agosto', p: "Il 2 c'è un'eclissi: a Milano, poco dopo le 11, la luna coprirà più di metà del Sole. Si guarda solo con gli occhialini da eclissi. Il 29 compi trent'anni, con una falce sottile quasi uguale a quella di quando sei nata." },
-  { name: 'Settembre', p: "La piena di settembre si chiama Luna del Raccolto. Per qualche sera sorge poco dopo il tramonto, e una volta nei campi si lavorava alla sua luce." },
-  { name: 'Ottobre', p: "La piena di ottobre si chiama Luna del Cacciatore. La sera di Halloween invece ci sarà solo una falce sottilissima, che tramonta poco dopo il Sole." },
-  { name: 'Novembre', p: "La piena di novembre si chiama Luna del Castoro. La luna nuova del 28 cade nella prima domenica d'Avvento." },
-  { name: 'Dicembre', p: "La piena di dicembre si chiama Luna Fredda, come quella della vigilia del 2026. Questa volta cade a Santa Lucia." },
+  { name: 'Gennaio', p: "Il 22 è la Luna del Lupo, la luna piena più grande dell'anno." },
+  { name: 'Febbraio', p: "Il 6 è il capodanno cinese, che cade sempre con la luna nuova. Comincia l'anno della Capra." },
+  { name: 'Marzo', p: "Pasqua è il 28: cade sempre la domenica dopo la prima luna piena di primavera." },
+  { name: 'Aprile', p: "Il 21 è la Luna Rosa. Prende il nome da un fiore di prato, ma resta del solito colore." },
+  { name: 'Maggio', p: "Il 20 è una luna blu: questa primavera le lune piene sono quattro invece di tre." },
+  { name: 'Giugno', p: "Il 19 è la Luna delle Fragole. Resta bassa sull'orizzonte tutta la notte, più che negli altri mesi." },
+  { name: 'Luglio', p: "Il 18 è la Luna del Cervo, la più piccola dell'anno. A gennaio era la più grande." },
+  { name: 'Agosto', p: "Il 2 c'è un'eclissi di sole: servono gli occhialini. Il 29 compi trent'anni, con quasi la stessa luna di quando sei nata." },
+  { name: 'Settembre', p: "Il 16 è la Luna del Raccolto. Sorge presto per più sere, e faceva luce a chi era ancora nei campi." },
+  { name: 'Ottobre', p: "Il 15 è la Luna del Cacciatore. Ad Halloween c'è una falce sottile, che tramonta poco dopo il sole." },
+  { name: 'Novembre', p: "La luna nuova è il 28, prima domenica d'Avvento." },
+  { name: 'Dicembre', p: "Il 13, giorno di Santa Lucia, torna la Luna Fredda, quella della vigilia del 2026." },
 ];

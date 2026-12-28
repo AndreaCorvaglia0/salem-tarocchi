@@ -59,7 +59,8 @@ test('25 pages, in order, each with a picture, a word and three short parts at m
     assert.ok(!!p.img !== !!p.draw, `day ${p.d}: one picture`);
     if (p.img) assert.ok(existsSync(new URL(`../public/avvento/${p.img}.webp`, import.meta.url)), `day ${p.d}: ${p.img}.webp`);
     if (p.draw) assert.ok(['famiglio', 'tema', 'lune'].includes(p.draw));
-    assert.ok(p.parts.length >= 2 && p.parts.length <= 3, `day ${p.d}: parts`);
+    if (p.lead) assert.ok(p.lead.length <= 220 && !p.parts.length, `day ${p.d}: a lead stands alone`);
+    else assert.ok(p.parts.length >= 2 && p.parts.length <= 3, `day ${p.d}: parts`);
     for (const x of p.parts) { assert.ok(x.h && x.p); assert.ok(x.p.length <= 520, `day ${p.d}: "${x.h}" is ${x.p.length} long`); assert.ok(!/—/.test(x.p)); }
     if (p.d <= 10) assert.ok(norm(WORDS[p.d]), `day ${p.d}: a word`); // days 11-25: Andrea's words still to come
     else assert.equal(typeof WORDS[p.d], 'string');

@@ -45,7 +45,7 @@ by the lead before each commit (a test fails when a service is called but never 
 |---|---:|---:|
 | `src/.` | 1 | 50 |
 | `src/core` | 12 | 1241 |
-| `src/data` | 17 | 1874 |
+| `src/data` | 17 | 1867 |
 | `src/data/books` | 6 | 279 |
 | `src/data/cards` | 4 | 748 |
 | `src/data/daily` | 4 | 1590 |

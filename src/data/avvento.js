@@ -127,10 +127,8 @@ export const PAGES = [
     { h: 'Yule', p: "Nel Nord Europa questa festa si chiamava Yule. Si portava in casa un grosso ceppo e lo si faceva bruciare tutta la notte, perché il fuoco aiutasse il Sole a tornare, e un pezzo si teneva per accendere quello dell'anno dopo. Il tronchetto di Natale che si mangia oggi viene da lì." },
     { h: 'Cosa farci', p: "Nel sacchetto ci sono due foglietti. Su uno scrivi quello che vuoi lasciarti alle spalle, sull'altro quello che vuoi far crescere. Il primo bruciatelo su un piattino, il secondo tienilo con il Daruma. Poi accendi le candele, una o tutte e sette, e lasciale andare finché vai a dormire." },
   ] },
-  { d: 22, title: 'Le lune del 2027', draw: 'lune', inside: 'Il bigliettino con la parola. Il calendario è qui sopra', parts: [
-    { h: 'Cos\'è', p: "È il calendario della luna per il 2027: ti dice com'è in cielo ogni sera dell'anno. Una volta si chiamava lunario e stava appeso in ogni casa, perché i contadini ci guardavano quando seminare e quando raccogliere." },
-    { h: 'Come si usa', p: "Con la luna nuova comincia qualcosa. Con la luna piena guarda a che punto sei. È quello che hai fatto a dicembre con il desiderio del Daruma. La prima luna nuova dell'anno è giovedì 7 gennaio." },
-  ] },
+  { d: 22, title: 'Il lunario del 2027', draw: 'lune', inside: 'Il bigliettino con la parola', // the sheet is the page itself (ui/lune.js)
+    lead: "Il 9 dicembre, con la luna nuova, hai detto il tuo desiderio al Daruma. Nel 2027 lo aspettano queste lune.", parts: [] },
   { d: 23, title: 'La notte della luna piena', img: 'lavanda', inside: 'Sei coni a cascata alla lavanda', parts: [
     { h: 'Mentre dormi', p: "Stanotte, alle 2:28, la luna diventa piena. Non c'è bisogno di aspettarla sveglia: per tradizione la luna piena vale per tre notti, quella prima, quella giusta e quella dopo." },
     { h: 'Cosa farci', p: "Accendi la cascata prima di andare a letto, con gli ultimi coni alla lavanda, che aiuta a dormire. Lascia le tende un po' aperte: se ti svegli nella notte, guarda fuori. Domani sera la guardiamo per bene." },

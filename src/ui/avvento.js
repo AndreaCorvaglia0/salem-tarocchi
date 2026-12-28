@@ -61,6 +61,7 @@ const CSS = `
 .av-nav button{flex:1;min-height:48px;border-radius:8px;border:1px solid #a8946c;background:none;color:#3a2c1c;font:18px ${SERIF};cursor:pointer}
 .av-nav button.main{flex:1.4;background:#2a2016;border-color:#2a2016;color:#f6ecd2}
 .av-nav button:disabled{opacity:.3}
+.av-nav.dated button:disabled{display:none}
 @media (prefers-reduced-motion:reduce){.av,.av-sheet,.av-card,.av-bag{transition:none;animation:none}.av-snow{display:none}}
 `;
 
@@ -150,14 +151,18 @@ export function openAdvent() {
       const p = PAGE[d];
       const opened = PAGES.filter((x) => slot(x.d) === 'open').map((x) => x.d);
       const i = opened.indexOf(d), prev = opened[i - 1], next = opened[i + 1];
-      const pic = p.img ? h('img.pic', { src: `avvento/${p.img}.webp`, alt: p.inside, draggable: false }) : p.draw === 'tema' ? temaWheel() : p.draw === 'lune' ? luneSheet(adventDate()) : h('div.pic.drawn', { html: drawn(p.draw), role: 'img', 'aria-label': p.inside });
-      const off = sheet(h('div.av-card.av-page', { role: 'dialog', 'aria-label': p.title },
-        pic, h('span.lb', {}, `${d === LAST_DAY ? 'Natale' : `${d} dicembre`}${fresh ? ' · aperto adesso' : ''}`), h('h2', {}, p.title), h('p.inside', {}, `Nel sacchetto: ${p.inside.charAt(0).toLowerCase()}${p.inside.slice(1)}.`),
-        ...p.parts.flatMap((x) => [h('h3', {}, x.h), h('p', {}, x.p)]),
-        h('div.av-nav',
-          h('button', { type: 'button', disabled: !prev, 'aria-label': 'Il precedente', onclick: () => { snd('page'); page(prev); } }, '‹'),
-          h('button.main', { type: 'button', onclick: () => { snd('tap'); off(); } }, 'Al calendario'),
-          h('button', { type: 'button', disabled: !next, 'aria-label': 'Il successivo', onclick: () => { snd('page'); page(next); } }, '›'))));
+      const pic = p.img ? h('img.pic', { src: `avvento/${p.img}.webp`, alt: p.inside, draggable: false }) : p.draw === 'tema' ? temaWheel() : h('div.pic.drawn', { html: drawn(p.draw), role: 'img', 'aria-label': p.inside });
+      const label = h('span.lb', {}, `${d === LAST_DAY ? 'Natale' : `${d} dicembre`}${fresh ? ' · aperto adesso' : ''}`);
+      // the 22nd: first what it is, in two lines, then the calendar; nothing else. Its own arrows turn the months, so
+      // the ones between the bags say the day they lead to
+      const lune = p.draw === 'lune';
+      const body = lune ? [label, h('h2', {}, p.title), h('p.lead', {}, p.lead), luneSheet(adventDate())] : [pic, label, h('h2', {}, p.title), h('p.inside', {}, `Nel sacchetto: ${p.inside.charAt(0).toLowerCase()}${p.inside.slice(1)}.`),
+        ...p.parts.flatMap((x) => [h('h3', {}, x.h), h('p', {}, x.p)])];
+      const off = sheet(h('div.av-card.av-page', { role: 'dialog', 'aria-label': p.title }, ...body,
+        h(`div.av-nav${lune ? '.dated' : ''}`,
+          h('button', { type: 'button', disabled: !prev, 'aria-label': 'Il precedente', onclick: () => { snd('page'); page(prev); } }, lune && prev ? `‹ ${prev} dic` : '‹'),
+          h('button.main', { type: 'button', onclick: () => { snd('tap'); off(); } }, lune ? 'Ai sacchetti' : 'Al calendario'),
+          h('button', { type: 'button', disabled: !next, 'aria-label': 'Il successivo', onclick: () => { snd('page'); page(next); } }, lune && next ? `${next} dic ›` : '›'))));
       return off;
     };
 
