@@ -45,7 +45,7 @@ by the lead before each commit (a test fails when a service is called but never 
 |---|---:|---:|
 | `src/.` | 1 | 50 |
 | `src/core` | 12 | 1241 |
-| `src/data` | 17 | 1881 |
+| `src/data` | 18 | 1884 |
 | `src/data/books` | 6 | 279 |
 | `src/data/cards` | 4 | 748 |
 | `src/data/daily` | 4 | 1590 |
@@ -60,12 +60,12 @@ by the lead before each commit (a test fails when a service is called but never 
 | `src/data/world` | 17 | 1222 |
 | `src/glue` | 56 | 4259 |
 | `src/reading` | 9 | 702 |
-| `src/sound` | 11 | 1014 |
-| `src/story` | 13 | 1269 |
-| `src/story/stage` | 14 | 1925 |
+| `src/sound` | 12 | 1085 |
+| `src/story` | 13 | 1274 |
+| `src/story/stage` | 14 | 1928 |
 | `src/systems` | 20 | 1631 |
 | `src/trials` | 3 | 471 |
-| `src/ui` | 42 | 4816 |
+| `src/ui` | 42 | 4817 |
 | `src/ui/interests` | 5 | 592 |
 | `src/ui/missions` | 5 | 555 |
 | `src/ui/rite` | 2 | 512 |
@@ -150,8 +150,10 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `sound.play` | sound/index |  | glue/bonds, glue/books, glue/collect, glue/fly, glue/herbs, glue/rite … (+15) |
 | `sound.preload` | sound/index |  | ui/rite/index |
 | `sound.sample` | sound/index |  | ui/rite/index |
+| `sound.say` | sound/index |  | story/dialogue, story/stage/index, story/tableui |
 | `sound.sfx` | sound/index |  | — |
 | `sound.stop` | sound/index |  | story/chapter |
+| `sound.voice` | sound/index |  | — |
 | `sound.want` | sound/index |  | glue/rite |
 | `stones.pocket` | glue/interests.edera |  | ui/collect |
 | `story.busy` | story/index |  | glue/bonds, glue/books, glue/collect, glue/fly, glue/help, glue/home … (+4) |
@@ -250,7 +252,7 @@ Touch these with care: many files depend on them.
 
 - `src/core/state.js` (86)
 - `src/core/dom.js` (80)
-- `src/core/services.js` (71)
+- `src/core/services.js` (73)
 - `src/core/progress.js` (63)
 - `src/data/cards.base.js` (56)
 - `src/core/bus.js` (47)

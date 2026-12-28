@@ -10,7 +10,7 @@ cd "$P" && git pull -q origin gh-pages 2>/dev/null || true
 git rm -rq . && cp -r "$OLDPWD/dist/." . && touch .nojekyll && git add -A
 git -c user.name="Andrea Corvaglia" -c user.email="noreply@anthropic.com" commit -q -m "Site build from $H
 
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01E4jALskPrKNsBeYMdEVaeN"
 git push -q origin gh-pages
 echo "published $H as $(git rev-parse --short HEAD), build $(cat version.json)"

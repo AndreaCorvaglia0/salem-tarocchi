@@ -37,7 +37,7 @@ export const fresh = () => ({
   interests: { day: {}, hung: [], back: [] }, // witch -> the day of her last mission; bunches on the beam [{ herb, n, day }]; visitors given a herb who come back [{ id, name, gender, herb, day }]
   pocket: { stone: null, used: '', lent: null }, // Edera's stones (glue/interests.edera.rules.js): the stone in her pocket, the day it last gave an Exam a second try, her stone lent to the constable for a night { stone, day }
   daily: { looks: {}, notes: 0, noteDay: null }, // looks read per card; notes shown so far
-  settings: { music: true, sfx: true },
+  settings: { music: true, sfx: true, voice: true },
   // the portrait (docs/DESIGN.md "Il ritratto"): five axes -6..6, positive pole first
   traits: { esplora: 0, parola: 0, tono: 0, rischio: 0, guida: 0 },
   hits: { esplora: { plus: 0, minus: 0 }, parola: { plus: 0, minus: 0 }, tono: { plus: 0, minus: 0 }, rischio: { plus: 0, minus: 0 }, guida: { plus: 0, minus: 0 } },

@@ -17,14 +17,16 @@ import { createTracks, cueFor } from './tracks.js';
 import { createBeds, bedFor } from './beds.js';
 import { createSamples } from './samples.js';
 import { RITE_MOODS } from './tracks.js';
+import { createVoice } from './voice.js';
 
 const TICK = 0.25; // seconds between scheduler runs
 let ctx = null, engine = null, timer = null, armed = false, broken = false;
 let want = { name: 'title', opts: { tension: 0 } }; // the mood the game asked for (kept until audio can start)
-let ducked = false, running = false;
+let ducked = false, running = false, talking = false; // talking: a voice is speaking, the music steps back
 const allow = makeThrottle();
 const tracks = createTracks(); // the music is recorded piano (tracks.js); the engine keeps the effects
 const beds = createBeds(); // the ambience under it: real loops of wind, fire, rain, water (beds.js)
+const voice = createVoice({ onTalk: (v) => { talking = v; apply(); } }); // the recorded lines of the characters (voice.js)
 const samples = createSamples(); // the smoke rite's gong and ember notes (samples.js)
 const KNOWN = [...MOOD_NAMES, ...RITE_MOODS]; // the generated moods, and the rite's cues (recorded only)
 
@@ -35,7 +37,7 @@ function start() {
     if (!AC) { broken = true; return; }
     ctx = new AC();
     engine = createEngine(ctx, { seed: (Date.now() & 0xffff) || 1 });
-    tracks.attach(ctx); beds.attach(ctx); samples.attach(ctx);
+    tracks.attach(ctx); beds.attach(ctx); samples.attach(ctx); voice.attach(ctx);
     apply();
     timer = setInterval(tick, TICK * 1000);
     resume();
@@ -53,8 +55,8 @@ function setBed(c) { const k = `${c.t}|${c.v}`; if (k === bedKey) return; bedKey
 // bring the graph in line with the settings and the wanted mood (called on every change)
 function apply() {
   const where = { map: state.pos?.map, chapter: state.chapter, ended: !!state.flags?.['ending.seen'] };
-  try { tracks.setOn(musicOn(state)); tracks.setDuck(ducked); tracks.setCue(cueFor(want.name, where)); } catch (e) { console.warn('[sound] tracks', e?.message || e); }
-  try { beds.setOn(musicOn(state)); beds.setDuck(ducked); setBed(bedFor(want.name, { ...where, x: state.pos?.x, y: state.pos?.y })); } catch (e) { console.warn('[sound] beds', e?.message || e); }
+  try { tracks.setOn(musicOn(state)); tracks.setDuck(ducked || talking); tracks.setCue(cueFor(want.name, where)); } catch (e) { console.warn('[sound] tracks', e?.message || e); }
+  try { beds.setOn(musicOn(state)); beds.setDuck(ducked || talking); setBed(bedFor(want.name, { ...where, x: state.pos?.x, y: state.pos?.y })); } catch (e) { console.warn('[sound] beds', e?.message || e); }
   if (!engine) return;
   try {
     engine.setMusicOn(false); engine.setMood(null); running = false; // (the rite's cues have no generated mood either)
@@ -122,6 +124,9 @@ provide('sound.mood', (name, opts) => { mood(name, opts); return Promise.resolve
 // follows the effects setting) -> { stop(fade) }; and loading the samples ahead of the gesture that plays them
 provide('sound.want', () => Promise.resolve(want.name));
 provide('sound.sample', (url, opts) => { if (!sfxOn(state)) return { stop() {} }; resume(); return samples.play(url, opts); });
+// a line on screen: its recorded voice, if there is one and voices are on; the one before stops. voice(null): silence
+provide('sound.say', (who, text) => { if (!text || state.settings?.voice === false) voice.stop(); else { resume(); voice.say(who, text, state.player?.name); } return Promise.resolve(); });
+provide('sound.voice', (v) => { if (!v) voice.stop(); setSetting('voice', v); return Promise.resolve(); });
 provide('sound.preload', (urls) => { samples.preload(urls); return Promise.resolve(); });
 provide('sound.stop', () => { stop(); return Promise.resolve(); });
 provide('sound.music', (v) => { setSetting('music', v); return Promise.resolve(); });

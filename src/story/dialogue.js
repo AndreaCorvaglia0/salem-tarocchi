@@ -97,6 +97,7 @@ export function say(who, text, { ask = false } = {}) {
   layer.classList.add('on');
   requestAnimationFrame(() => box === fresh && fresh.classList.add('in'));
   const full = String(text ?? '');
+  call('sound.say', who, full);
   let n = 0, raf = 0;
   const paint = () => { t1.textContent = full.slice(0, n); t2.textContent = full.slice(n); };
   const g = gate({
@@ -116,7 +117,7 @@ export function say(who, text, { ask = false } = {}) {
   release = () => g.tap();
   return g.done.then((how) => {
     release = null; active -= 1;
-    if (how === 'tap') call('sound.play', 'tap');
+    if (how === 'tap') { call('sound.play', 'tap'); call('sound.say', null); }
     if (!ask) scheduleHide(); // a question stays under its choices
   });
 }
@@ -150,6 +151,7 @@ export function moment(text, ms = 1900) {
 }
 
 export function end() {
+  call('sound.say', null);
   clearTimeout(hideT);
   active = 0; release = null;
   box?.remove(); box = null;

@@ -9,6 +9,7 @@
 import { h } from '../core/dom.js';
 import { FONT } from '../core/fonts.js';
 import { gate, isTapKey } from './pace.js';
+import { call } from '../core/services.js';
 import { hintOnce } from '../core/progress.js';
 import { normalizeChoices } from './special.js';
 
@@ -88,6 +89,7 @@ export function tableUi({ root, ui, scene, reduced = false }) {
     const myCue = cue;
     cap = el; ui.append(el, cue);
     if (who === 'lettrice') scene?.speak?.();
+    call('sound.say', who, text);
     let i = 0, timer = 0;
     const g = gate({
       auto: ask,
@@ -106,6 +108,7 @@ export function tableUi({ root, ui, scene, reduced = false }) {
     t.release = () => { if (view < history.length - 1) { view += 1; paint(); } else g.tap(); };
     backBtn.disabled = view === 0; backBtn.classList.toggle('on', !ask);
     await g.done;
+    if (!ask) call('sound.say', null);
     t.release = null; t.back = null; backBtn.classList.remove('on');
     myCue.remove(); if (cue === myCue) cue = null;
     if (!ask) lingerCap(); // a question stays above its choices
@@ -136,6 +139,6 @@ export function tableUi({ root, ui, scene, reduced = false }) {
   };
 
   t.moment = async (text) => { const el = h('div.ss-moment', text); root.append(el); await sleep(1900); el.remove(); };
-  t.dispose = () => { t.dropCap(); window.removeEventListener('keydown', onKey, true); };
+  t.dispose = () => { call('sound.say', null); t.dropCap(); window.removeEventListener('keydown', onKey, true); };
   return t;
 }

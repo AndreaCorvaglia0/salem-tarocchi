@@ -8,6 +8,7 @@
 import { h, css, openOverlay, reducedMotion, cardUrl } from '../../core/dom.js';
 import { FONT } from '../../core/fonts.js';
 import { emit } from '../../core/bus.js';
+import { call } from '../../core/services.js';
 import { foundIds } from '../../core/progress.js';
 import { Painter } from './painter.js';
 import { TABLEAUX } from './tableaux.js';
@@ -159,6 +160,7 @@ export async function playTableau(name, lines, { skip: canSkip = true, via } = {
     for (const line of list) {
       if (skipped) break;
       cap.textContent = line; void cap.offsetWidth;
+      call('sound.say', 'cinema', line);
       let t = 0;
       g = gate({
         start: (done) => { cap.style.transition = ''; cap.classList.add('on'); t = setTimeout(done, calm ? 0 : 850); },
@@ -171,6 +173,7 @@ export async function playTableau(name, lines, { skip: canSkip = true, via } = {
     }
   } finally {
     window.removeEventListener('keydown', onKey, true);
+    call('sound.say', null);
     root.classList.remove('in');
     await sleep(900);
     stage.dispose(); close(); emit('cinema', false);

@@ -26,10 +26,11 @@ const BUILD = { io: ioPages, carte: cartePages, mappa: mappaPages, erbe: herbPag
 function settingsPanel(panel, done) {
   const s = state.settings || (state.settings = { music: true, sfx: true });
   const tog = (key, label) => {
+    if (s[key] == null) s[key] = true;
     const b = h('button.bk-tog', { type: 'button' });
     const draw = () => { b.setAttribute('aria-pressed', String(!!s[key])); b.replaceChildren(h('span', {}, label), h('span.v', {}, s[key] ? 'sì' : 'no')); };
     // through the sound service: it saves, applies and emits `settings`, so music and effects really switch
-    b.onclick = () => { const v = !s[key]; call(key === 'music' ? 'sound.music' : 'sound.sfx', v); s[key] = v; saveNow(); draw(); };
+    b.onclick = () => { const v = !s[key]; call(`sound.${key}`, v); s[key] = v; saveNow(); draw(); };
     draw();
     return b;
   };
@@ -39,7 +40,7 @@ function settingsPanel(panel, done) {
       h('button.bk-tog.warn', { type: 'button', onclick: () => { reset(); done(); globalThis.location?.reload(); } }, h('span', {}, 'Sì, ricomincia'), h('span.v', {}, '')),
       h('button.bk-tog', { type: 'button', onclick: () => settingsPanel(panel, done) }, h('span', {}, 'No, tengo la partita'), h('span.v', {}, '')));
   };
-  panel.replaceChildren(tog('music', 'Musica'), tog('sfx', 'Suoni'), again);
+  panel.replaceChildren(tog('music', 'Musica'), tog('sfx', 'Suoni'), tog('voice', 'Voci'), again);
 }
 
 export function openGrimoire({ tab = 'io', study = false } = {}) {

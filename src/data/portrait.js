@@ -84,7 +84,7 @@ export const VERDICTS = {
     rischio: { plus: "da allora ti ho vista più pronta a rischiare", minus: "da allora ti sei fatta più cauta" },
     guida: { plus: "da allora ascolti di più quello che senti", minus: "da allora ragioni di più prima di decidere" },
   },
-  none: "Di te ho visto un po' di tutto e niente che prevalga: sei difficile da mettere in una carta sola. Per me stanotte sei {yourCard}, ma lo dico a bassa voce.",
+  none: "Di te ho visto un po' di tutto e niente che prevalga: sei difficile da mettere in una carta sola. Per me, stanotte, sei {yourCard}. Lo dico a bassa voce, però.",
 };
 
 // The final portrait: one reading for each side of her character, said in this order as one speech.

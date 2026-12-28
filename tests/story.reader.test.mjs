@@ -310,7 +310,7 @@ for (const [label, opt] of [
     for (const id of ['s1', 's2', 's3']) {
       const said = marks[id].join('\n');
       assert.ok(/L'ultima volta ti avevo detto che eri /.test(said), `${id}: the thread is missing`);
-      assert.ok(/per me stanotte sei /i.test(said), `${id}: the verdict is missing`);
+      assert.ok(/per me,? stanotte,? sei /i.test(said), `${id}: the verdict is missing`);
       assert.ok(marks[id].length >= 14 && marks[id].length <= 24, `${id}: ${marks[id].length} lines`);
     }
     assert.ok(marks.s0.some((t) => /mi farai cambiare idea/.test(t)), 's0: the provisional verdict');

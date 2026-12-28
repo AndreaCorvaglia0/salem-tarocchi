@@ -48,9 +48,9 @@ const pick = (...then) => ({ pick: 'number', read: PICKED, then });
 const AXES = Object.keys(VERDICTS.lead);
 const marked = (axis, pole, n) => ({ trait: [axis, pole === 'plus' ? '>=' : '<=', pole === 'plus' ? n : -n] });
 // what she has seen most: the strongest marked trait first, then the three words and her card
-const lead = (intro) => ({ observe: [
+const lead = (intro, words = true) => ({ observe: [
   ...[6, 5, 4, 3].flatMap((n) => AXES.flatMap((axis) => ['plus', 'minus'].map((pole) => say(marked(axis, pole, n),
-    `${intro} ${VERDICTS.lead[axis][pole]}. Sei {traits}, e per me stanotte sei {yourCard}.`)))),
+    `${intro} ${VERDICTS.lead[axis][pole]}. ${words ? 'Sei {traits}, e per me stanotte sei {yourCard}.' : 'Per me, stanotte, sei {yourCard}.'}`)))),
   say(true, VERDICTS.none),
 ] });
 // why she changed her mind: what moved since the last encounter
@@ -62,17 +62,17 @@ const why = { observe: [
   say(true, "Il perché non è una cosa sola: sono tante piccole cose che ho visto da allora, messe insieme."),
 ] };
 const like = { observe: Object.entries(LIKE).map(([id, t]) => say({ yourCard: id }, t)) };
-const verdict = (intro, later) => [
+const verdict = (intro, later, words) => [
   IF({ verdict: 'changed' },
     [R("L'ultima volta ti avevo detto che eri {lastVerdict}. Ho cambiato idea, e non mi dispiace ammetterlo."), why],
     [R("L'ultima volta ti avevo detto che eri {lastVerdict}. Ti ho ascoltata con attenzione anche stasera, e lo penso ancora.")]),
-  lead(intro),
+  lead(intro, words),
   like,
   { do: 'verdict' },
   IF({ yourCardIsBirth: true },
     [R(`È anche la carta del tuo segno: per adesso le stelle e io andiamo d'accordo. ${later}`)],
     [IF({ hasBirth: true },
-      [R(`Il tuo segno direbbe {birthCard}, ma io guardo te e non il calendario. ${later}`)],
+      [R(`Il tuo segno direbbe {birthCard}. Io però guardo te, e non il calendario. ${later}`)],
       [R(later)])]),
 ];
 
@@ -386,8 +386,8 @@ export const SESSIONS = {
       ]),
     ),
     R("Ormai i numeri delle carte li conosci quasi tutti. Stavolta scegli tu, da uno a ventidue, la carta che vuoi portarti dietro in quel posto."),
-    pick(R("Stavolta {picked} l'hai scelta tu, e il caso non c'entra. Ricordatelo quando la rivedrai sul tavolo.")),
-    ...verdict("Dopo tutte queste sere, la cosa che di te vedo meglio è che", "Te lo dico per l'ultima volta da questa parte del tavolo."),
+    pick(R("Stavolta la carta l'hai scelta tu, e il caso non c'entra. Ricordatelo quando la rivedrai sul tavolo.")),
+    ...verdict("Dopo tutte queste sere, la cosa che di te vedo meglio è che", "Te lo dico per l'ultima volta da questa parte del tavolo.", false), // without the three words: every sentence of s3 and s4 is spoken (sound/voice.js)
     R("Adesso va' a riposare. La prossima volta che ti siederai qui troverai il tavolo un po' cambiato."),
   ],
 
@@ -397,18 +397,18 @@ export const SESSIONS = {
     IF(F('s0.window'),
       [R("La prima sera non sapevi ancora perché eri venuta. Mi hai detto il tuo nome, e poi che davanti a una porta chiusa cerchi una finestra.")],
       [R("La prima sera non sapevi ancora perché eri venuta. Mi hai detto il tuo nome, e poi che davanti a una porta chiusa bussi.")]),
-    R("Da allora sul mio quaderno ho messo tre parole: «{word:value}» per quello che conta, «{word:fear}» per quello che temi, «{word:dream}» per quello che sogni."),
+    R("Da allora sul mio quaderno ho messo tre parole. Per quello che conta davvero ho scritto: «{word:value}». Per quello che ti fa paura ho scritto: «{word:fear}». Per quello che sogni ho scritto: «{word:dream}»."),
     IF(F('s0.believes'),
       [R("Mi avevi anche detto che a chi ti racconta come andrà a finire un po' credi. Io non l'ho mai fatto, ci hai badato? Ti ho detto soltanto chi vedevo.")],
       [R("Mi avevi anche detto che non credi a chi ti racconta come andrà a finire. Avrai notato che non l'ho mai fatto: ti ho detto soltanto chi vedevo.")]),
     IF({ verdict: 'changed' },
-      [R("Chi legge sceglie sempre una carta che rappresenta chi chiede, e la mette al centro. L'ultima volta ti ho detto {lastVerdict}, ma stasera la tua è {yourCard}.")],
-      [R("Chi legge sceglie sempre una carta che rappresenta chi chiede, e la mette al centro. La tua è {yourCard}: te l'ho detto l'ultima volta, e non ho cambiato idea.")]),
+      [R("Chi legge sceglie sempre una carta che rappresenta chi chiede, e la mette al centro. L'ultima volta ti avevo detto che eri {lastVerdict}. Stasera la tua carta è {yourCard}.")],
+      [R("Chi legge sceglie sempre una carta che rappresenta chi chiede, e la mette al centro. Stasera la tua carta è {yourCard}. Te l'ho detto l'ultima volta, e non ho cambiato idea.")]),
     like,
     { do: 'verdict' },
     IF({ yourCardIsBirth: true },
       [R("È la carta del tuo segno. Hai fatto tutto questo giro per tornare da dove eri partita, però adesso sai perché.")],
-      [IF({ hasBirth: true }, [R("Sei nata sotto {birthCard} e sei diventata {yourCard}. Nessuna delle due è sbagliata: una è da dove vieni, l'altra è dove sei arrivata.")])]),
+      [IF({ hasBirth: true }, [R("Il tuo segno direbbe {birthCard}. Stasera la tua carta è {yourCard}. Nessuna delle due è sbagliata: una è da dove vieni, l'altra è dove sei arrivata.")])]),
     N("Il mazzo scivola piano sul tavolo, fino a fermarsi davanti a te."),
     R("Adesso leggi tu, e leggi per te. Io resto qui a guardare, e stavolta sto zitta."),
     { do: 'reading', spread: 'celtic', client: 'self' },
