@@ -1,0 +1,35 @@
+// The moons of 2027 (data/lune.js, the Advent page of 22 December): the dates the notes and the texts lean on.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { PHASES, MESI, moonsOf, angleOf, daysIn, litPath } from '../src/data/lune.js';
+import { PAGE, WORDS } from '../src/data/avvento.js';
+
+const days = (k) => MESI.map((_, i) => moonsOf(i + 1).filter((p) => p.k === k).map((p) => p.d).join('+')).join(' ');
+
+test('new and full moons by the Italian date: twelve full, thirteen new', () => {
+  assert.equal(days('p'), '22 21 22 21 20 19 18 17 16 15 14 13');
+  assert.equal(days('n'), '7 6 8 7 6 4 4 2+31 30 29 28 27');
+  const [n, p] = moonsOf(1);
+  assert.deepEqual([n.wd, n.at, p.at], ['giovedì', '21:24', '13:17']);
+  assert.equal(moonsOf(8)[0].at, '12:05', 'summer time');
+});
+
+test('the phases follow each other, a week or so apart', () => {
+  PHASES.slice(1).forEach((p, i) => {
+    assert.equal('nqpu'.indexOf(p.k), ('nqpu'.indexOf(PHASES[i].k) + 1) % 4);
+    const gap = (p.t - PHASES[i].t) / 864e5; assert.ok(gap > 6.4 && gap < 8.5, `${gap}`);
+  });
+});
+
+test('every night has a moon: near 0 when new, near 180 when full', () => {
+  for (let m = 1; m <= 12; m++) {
+    for (let d = 1; d <= daysIn(m); d++) { const a = angleOf(m, d); assert.ok(a >= 0 && a < 360); assert.ok(!/NaN/.test(litPath(0, 0, 4, a))); }
+    for (const p of moonsOf(m)) { const a = angleOf(m, p.d); assert.ok(p.k === 'p' ? Math.abs(a - 180) < 14 : Math.min(a, 360 - a) < 14, `${m}/${p.d}: ${a}`); }
+  }
+});
+
+test('the texts: short, and the word of the note opens the page', () => {
+  assert.equal(MESI.length, 12);
+  for (const m of MESI) { assert.ok(m.full && m.p.length > 100 && m.p.length <= 300, `${m.name}: ${m.p.length}`); assert.ok(!/—/.test(m.p)); }
+  assert.equal(WORDS[22], 'lunario'); assert.equal(PAGE[22].draw, 'lune');
+});

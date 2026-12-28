@@ -4,7 +4,7 @@
 // Each page: { d, title, img (public/avvento/<img>.webp) or draw (an illustration drawn in code: 'famiglio',
 // 'tema', 'lune'), inside (what is in the bag), parts: [{ h, p }] }.
 
-// The words on the real notes (Andrea, 30 Nov 2026: days 1-10; 11 and 12 from the printed notes, 12 Dec 2026). A day with no word yet ('') stays closed
+// The words on the real notes (Andrea, 30 Nov 2026: days 1-10; 11 and 12 from the printed notes, 12 Dec 2026; 22 from the notes, 28 Dec 2026). A day with no word yet ('') stays closed
 // even when its date comes (glue/avvento.rules.js: why 'noword'); fill it in before that day.
 export const WORDS = {
   1: 'desiderio',
@@ -19,7 +19,7 @@ export const WORDS = {
   10: 'cascata',
   11: 'falce',
   12: 'ascendente',
-  13: '', 14: '', 15: '', 16: '', 17: '', 18: '', 19: '', 20: '', 21: '', 22: '', 23: '', 24: '', 25: '',
+  13: '', 14: '', 15: '', 16: '', 17: '', 18: '', 19: '', 20: '', 21: '', 22: 'lunario', 23: '', 24: '', 25: '',
 };
 
 export const YEAR = 2026;
@@ -127,10 +127,10 @@ export const PAGES = [
     { h: 'Yule', p: "Nel Nord Europa questa festa si chiamava Yule. Si portava in casa un grosso ceppo e lo si faceva bruciare tutta la notte, perché il fuoco aiutasse il Sole a tornare, e un pezzo si teneva per accendere quello dell'anno dopo. Il tronchetto di Natale che si mangia oggi viene da lì." },
     { h: 'Cosa farci', p: "Nel sacchetto ci sono due foglietti. Su uno scrivi quello che vuoi lasciarti alle spalle, sull'altro quello che vuoi far crescere. Il primo bruciatelo su un piattino, il secondo tienilo con il Daruma. Poi accendi le candele, una o tutte e sette, e lasciale andare finché vai a dormire." },
   ] },
-  { d: 22, title: 'Le lune del 2027', draw: 'lune', inside: 'Il calendario lunare del 2027, stampato', parts: [
-    { h: 'La luce torna', p: "Da ieri le giornate si allungano. Questo mese hai seminato con la luna nuova del 9 e dopodomani vedrai la luna piena: un ciclo intero, dall'inizio alla fine. Qui ci sono tutte le lune del prossimo anno." },
-    { h: 'Le prime', p: "La prima luna nuova del 2027 cade il 7 gennaio, alle 21:24 ora italiana. La prima piena è il 22 gennaio, ed è una superluna: la luna è più vicina del solito alla Terra e sembra un po' più grande. La chiamano Luna del Lupo, perché a gennaio i lupi affamati si sentivano ululare vicino ai villaggi." },
-    { h: 'Cosa farci', p: "Appendilo dove lo vedi e segna subito il 7 gennaio: è il giorno buono per cominciare quello che hai deciso stanotte. E nel 2027 sappiamo già quando fare le cose e quando tirare le somme." },
+  { d: 22, title: 'Le lune del 2027', draw: 'lune', inside: 'Il bigliettino con la parola, e il foglio delle lune è quello qui sopra', parts: [
+    { h: 'Il lunario', p: "Una volta, in questi giorni, entrava in casa il lunario dell'anno nuovo: il foglio con le lune, da cui i contadini sapevano quando seminare e quando raccogliere. Questo è il tuo. Ogni riga è un mese e ogni cerchio è una notte del 2027, con la luna com'è davvero quella sera." },
+    { h: 'Come si usa', p: "Con la luna nuova si comincia, mentre cresce si va avanti, con la piena si guarda a che punto si è, e mentre cala si fa posto. È il giro di questo dicembre, dal Daruma del 9 alla piena della vigilia, e nel 2027 ricomincia altre tredici volte." },
+    { h: 'La prima da segnare', p: "È giovedì 7 gennaio, alle 21:24: la prima luna nuova dopo quella del desiderio. Questa pagina resta qui anche dopo Natale, e da gennaio un cerchio rosso segna la luna di stasera." },
   ] },
   { d: 23, title: 'La notte della luna piena', img: 'lavanda', inside: 'Sei coni a cascata alla lavanda', parts: [
     { h: 'Mentre dormi', p: "Stanotte, alle 2:28, la luna diventa piena. Non c'è bisogno di aspettarla sveglia: per tradizione la luna piena vale per tre notti, quella prima, quella giusta e quella dopo." },
