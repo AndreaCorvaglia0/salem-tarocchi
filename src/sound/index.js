@@ -126,7 +126,7 @@ provide('sound.want', () => Promise.resolve(want.name));
 provide('sound.sample', (url, opts) => { if (!sfxOn(state)) return { stop() {} }; resume(); return samples.play(url, opts); });
 // a line on screen: its recorded voice, if there is one and voices are on; the one before stops. voice(null): silence
 provide('sound.say', (who, text) => { if (!text || state.settings?.voice === false) voice.stop(); else { resume(); voice.say(who, text, state.player?.name); } return Promise.resolve(); });
-provide('sound.voiceSpeed', (v) => { state.settings.voiceSpeed = speedOf(v); save(); emit('settings', state.settings); return Promise.resolve(); });
+provide('sound.voiceSpeed', (v) => { state.settings.voiceSpeed = speedOf(v); save(); voice.respeed(); emit('settings', state.settings); return Promise.resolve(); });
 provide('sound.voice', (v) => { if (!v) voice.stop(); setSetting('voice', v); return Promise.resolve(); });
 provide('sound.preload', (urls) => { samples.preload(urls); return Promise.resolve(); });
 provide('sound.stop', () => { stop(); return Promise.resolve(); });

@@ -12,6 +12,7 @@ import { gate, isTapKey } from './pace.js';
 import { call } from '../core/services.js';
 import { hintOnce } from '../core/progress.js';
 import { normalizeChoices } from './special.js';
+import { speedChip } from '../ui/speedchip.js';
 
 export const TABLE_CSS = `
 .ss{position:fixed;inset:0;z-index:35;background:#000;font-family:${FONT.serif};color:#efe4cc;opacity:0;transition:opacity .7s;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -45,6 +46,7 @@ export const TABLE_CSS = `
 .sgc{transition:opacity .5s}
 .ss.asking .sgc{opacity:.22}
 .ss-back{position:absolute;top:max(14px,env(safe-area-inset-top));left:12px;z-index:5;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid rgba(217,201,160,.35);background:rgba(0,0,0,.35);color:#d9c9a0;font:italic 17px ${FONT.serif};cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.ss-spd{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:5}
 .ss-back.on{opacity:1;pointer-events:auto}
 .ss-back:disabled{opacity:0;pointer-events:none}
 .ss-moment{position:absolute;top:max(18px,env(safe-area-inset-top));left:0;right:0;text-align:center;font:italic 20px ${FONT.serif};color:#d9c9a0;text-shadow:0 2px 8px #000;pointer-events:none;animation:ssu .5s both}
@@ -69,6 +71,8 @@ export function tableUi({ root, ui, scene, reduced = false }) {
   const history = [];
   const backBtn = h('button.ss-back', { type: 'button', 'aria-label': 'Rileggi la frase precedente', onclick: () => t.back?.() }, '‹ indietro');
   root.append(backBtn);
+  let chip = null; // «voce 1×», in the other corner, while a line has a voice
+  const setChip = (c) => { chip?.remove(); chip = c; if (c) { c.classList.add('ss-spd'); root.append(c); } };
   const capClass = (kind) => `ss-cap${kind ? ` ${kind}` : ''}`;
   const capKids = ({ label, text }) => [label ? h('small', label) : null, ...String(text ?? '').split(/\s+/).filter(Boolean).flatMap((w, i) => (i ? [' ', h('span.w.on', w)] : [h('span.w.on', w)]))].filter(Boolean);
   t.dropCap = () => {
@@ -89,7 +93,7 @@ export function tableUi({ root, ui, scene, reduced = false }) {
     const myCue = cue;
     cap = el; ui.append(el, cue);
     if (who === 'lettrice') scene?.speak?.();
-    call('sound.say', who, text);
+    call('sound.say', who, text); setChip(speedChip(who, text, { soft: true }));
     let i = 0, timer = 0;
     const g = gate({
       auto: ask,

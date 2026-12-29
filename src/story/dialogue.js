@@ -11,6 +11,7 @@ import { cameo } from './stage/cameos.js';
 import { gate, isTapKey } from './pace.js';
 import { hintOnce } from '../core/progress.js';
 import { normalizeChoices } from './special.js';
+import { speedChip } from '../ui/speedchip.js';
 
 const CSS = `
 .sy-layer{position:fixed;inset:0;pointer-events:none;z-index:30;font-family:${FONT.pixel};color:#f1ead6;-webkit-user-select:none;user-select:none}
@@ -21,6 +22,7 @@ const CSS = `
 .sy-box.in{transform:none;opacity:1}
 .sy-port{flex:none;display:block}
 .sy-name{position:absolute;left:14px;top:-17px;padding:2px 10px 3px;background:#d9c9a0;color:#1a1424;font-size:16px;font-weight:600;letter-spacing:.04em;box-shadow:0 0 0 2px #07070f}
+.sy-box .spd{position:absolute;right:14px;top:-20px}
 .sy-text{flex:1;min-width:0;font-size:18px;line-height:1.38;min-height:75px;padding-top:2px;word-wrap:break-word}
 .sy-text .h{visibility:hidden}
 .sy-more{position:absolute;right:12px;bottom:6px;font-size:15px;color:#d9c9a0;opacity:0;animation:sybl 1s steps(2) infinite}
@@ -90,7 +92,7 @@ export function say(who, text, { ask = false } = {}) {
   const kind = who === 'tu' ? 'thought' : who === 'narra' ? 'narra' : cv ? '' : 'plain';
   const t1 = h('span'), t2 = h('span.h'), more = h('div.sy-more', '▼');
   const name = who === 'narra' ? null : person?.short || (typeof who === 'string' ? who : null);
-  const fresh = h(`div.sy-box${kind ? `.${kind}` : ''}`, name && who !== 'tu' ? h('div.sy-name', name) : null, who === 'tu' ? h('div.sy-name', 'pensi') : null, cv, h('div.sy-text', t1, t2), more);
+  const fresh = h(`div.sy-box${kind ? `.${kind}` : ''}`, name && who !== 'tu' ? h('div.sy-name', name) : null, who === 'tu' ? h('div.sy-name', 'pensi') : null, cv, h('div.sy-text', t1, t2), more, speedChip(who, text));
   if (box) box.remove();
   box = fresh;
   stack.append(box);

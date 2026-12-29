@@ -1,6 +1,6 @@
 // Does a voice ever speak over the next line? Plays the dawn (voiced from end to end) in Chrome with quick, uneven taps,
 // and listens to the Web Audio calls: what is playing at every moment, and which line is on the screen.
-//   node scripts/voice/skip.mjs [--url http://127.0.0.1:5183/] [--at f.dawn] [--place village.forest_gate] [--speed 2] [--seconds 90]
+//   node scripts/voice/skip.mjs [--url http://127.0.0.1:5183/] [--at f.dawn] [--place village.forest_gate] [--speed 2] [--chip] [--seconds 90]
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
 const puppeteer = createRequire(import.meta.url)('puppeteer-core');
@@ -40,11 +40,15 @@ for (let i = 0, calm = 0; i < 120 && calm < 4; i++) { // the lines of the start 
   calm = on ? 0 : calm + 1; if (on) await page.mouse.click(195, 770); await sleep(350);
 }
 await page.evaluate((at, place, speed) => { const S = window.__salem; if (speed) S.call('sound.voiceSpeed', speed); S.setStep(at); S.state.flags['trial.won'] = true; S.travel(place); }, opt('--at', 'f.dawn'), opt('--place', 'village.forest_gate'), +opt('--speed', 0));
-const end = Date.now() + 1000 * +opt('--seconds', 90), seen = new Set();
+const end = Date.now() + 1000 * +opt('--seconds', 90), seen = new Set(), chips = { n: 0, moved: 0, seen: new Set() };
 while (Date.now() < end) {
   const q = await page.evaluate(() => ({ step: window.__salem.state.step, c: [...document.querySelectorAll('.sy-choices button,.ss-opt:not([disabled])')].length, skip: !!document.querySelector('.sgm button'), blocked: window.__salem.blocked(), l: window.__line().slice(0, 70) })).catch(() => null);
   if (!q) { await sleep(300); continue; }
   if (q.l && !seen.has(q.l)) { seen.add(q.l); if (process.argv.includes('--lines')) console.log(q.step, q.l); }
+  if (process.argv.includes('--chip') && Math.random() < 0.4) { // the speed button: it must never count as the tap that goes on
+    const r = await page.evaluate(() => { const b = document.querySelector('.sy-box .spd,.ss-spd,.sgm-spd'); if (!b) return null; const q = b.getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2, l: window.__line() }; });
+    if (r) { await page.mouse.click(r.x, r.y); await sleep(50); const l = await page.evaluate(() => window.__line()); chips.n += 1; if (l !== r.l) chips.moved += 1; await page.evaluate(() => document.querySelector('.spd b')?.textContent).then((x) => chips.seen.add(x)); }
+  }
   if (q.c) await page.evaluate((n) => document.querySelectorAll('.sy-choices button,.ss-opt:not([disabled])')[n]?.click(), Math.floor(Math.random() * q.c));
   else await page.evaluate(() => { // any other screen (a card found, a level): its button; else a tap on the page
     const b = [...document.querySelectorAll('button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.bottom < innerHeight + 5 && r.top > 0 && !e.closest('.hud,.w-ui,.world-ui') && !/hud|w-act/.test(e.className) && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('button') === e; });
@@ -54,6 +58,6 @@ while (Date.now() < end) {
 }
 if (opt('--shot')) await page.screenshot({ path: opt('--shot') });
 const r = await page.evaluate(() => { const v = window.__v; return { clips: v.clips, cut: v.cut, both: v.both, late: v.late, step: window.__salem.state.step }; });
-console.log(JSON.stringify(r, null, 1), 'lines', seen.size);
+console.log(JSON.stringify(r, null, 1), 'lines', seen.size, 'speed button', chips.n, 'touches,', chips.moved, 'went on by mistake', [...chips.seen].join(' '));
 await browser.close();
-process.exit(r.both.length || r.late.length ? 1 : 0);
+process.exit(chips.moved || r.both.length || r.late.length ? 1 : 0);

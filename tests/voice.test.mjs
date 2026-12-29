@@ -71,3 +71,22 @@ test('the line Tartufo says in the settings to let her hear the speed is recorde
   const t = readFileSync(new URL('../src/ui/grimoire.js', import.meta.url), 'utf8').match(/SAMPLE = '([^']+)'/)[1];
   assert.equal(clipsFor('tartufo', t).length, 1);
 });
+
+test('a new speed in the middle of a line goes on from the same word', async () => {
+  const started = [], stopped = []; let v = 1;
+  const node = () => ({ connect() {}, gain: { value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {} } });
+  const buf = (n) => { const d = new Float32Array(n); return { duration: n / 44100, sampleRate: 44100, getChannelData: () => d }; };
+  const ctx = { currentTime: 0, createGain: node, destination: {}, createBuffer: (c, n) => buf(n), decodeAudioData: (b, ok) => ok(buf(441000)), createBufferSource: () => ({ connect() {}, start(t, off) { started.push([+t.toFixed(2), +off.toFixed(2), +this.buffer.duration.toFixed(2)]); }, stop() { stopped.push(1); } }) };
+  const voice = createVoice({ fetcher: async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(1) }), speed: () => v });
+  voice.attach(ctx);
+  const l = lines().list[0], wait = () => new Promise((r) => setTimeout(r, 15));
+  voice.respeed(); // nobody is speaking: nothing happens
+  voice.say(l.who, l.text); await wait();
+  assert.deepEqual(started, [[0.05, 0, 10]]);
+  ctx.currentTime = 4.05; v = 2; voice.respeed(); // 4 seconds in: 2 seconds into the double-speed one
+  assert.deepEqual(started[1], [4.1, 2, 5]); assert.equal(stopped.length, 1);
+  ctx.currentTime = 5.1; v = 1; voice.respeed(); // one more second at 2x: 6 seconds in
+  assert.deepEqual(started[2], [5.15, 6, 10]);
+  ctx.currentTime = 9.2; v = 1.5; voice.respeed(); // over: not said again
+  assert.equal(started.length, 3); voice.stop();
+});

@@ -31,6 +31,7 @@ export function clipsFor(who, text, { name = '', have = HAVE } = {}) {
 const KEEP = 8; // decoded lines kept in memory
 export function createVoice({ fetcher = (u) => globalThis.fetch?.(u), onTalk = () => {}, speed = () => 1 } = {}) {
   let ctx = null, out = null, run = 0, live = [], endT = 0, talking = false;
+  let now = null; // what is being spoken: { bufs, v, at: [when each clip starts], from: [where in the recording] }
   const cache = new Map();
   const talk = (v) => { if (talking !== v) { talking = v; onTalk(v); } };
   const load = (k) => {
@@ -51,28 +52,46 @@ export function createVoice({ fetcher = (u) => globalThis.fetch?.(u), onTalk = (
   const cut = (fade = 0.12) => {
     clearTimeout(endT);
     for (const { src, g } of live) try { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + fade); src.stop(t + fade + 0.02); } catch { /* already over */ }
-    live = [];
+    live = []; now = null;
+  };
+  // speaks bufs from the i-th on, starting pos seconds into its recording (at normal speed)
+  const play = (bufs, i, pos, me) => {
+    try {
+      const v = speedOf(speed()), row = bufs.map((b, k) => (k < i ? null : paced(b, v))); // made before the clock is read
+      talk(true);
+      let t = ctx.currentTime + 0.05;
+      const at = [], from = [];
+      row.forEach((b, k) => {
+        if (!b) return;
+        const src = ctx.createBufferSource(), g = ctx.createGain(), skip = k === i ? Math.min(pos / v, b.duration) : 0;
+        src.buffer = b; src.connect(g); g.connect(out); src.start(t, skip); live.push({ src, g });
+        at[k] = t; from[k] = k === i ? pos : 0;
+        t += b.duration - skip + 0.16 / v;
+      });
+      now = { bufs, v, at, from, me };
+      endT = setTimeout(() => { if (me === run) { talk(false); now = null; } }, (t - ctx.currentTime) * 1000 + 200);
+    } catch { talk(false); }
   };
   return {
     attach(c) { if (ctx || !c?.createGain) return; try { ctx = c; out = c.createGain(); out.gain.value = 1; out.connect(c.destination); } catch { ctx = null; } },
     stop() { run += 1; cut(); talk(false); },
+    // the speed has changed in the middle of a line: it goes on from the same word
+    respeed() {
+      if (!now || now.me !== run || speedOf(speed()) === now.v) return;
+      const { bufs, v, at, from, me } = now, t = ctx.currentTime;
+      for (let k = 0; k < bufs.length; k++) {
+        if (at[k] === undefined) continue;
+        const pos = from[k] + Math.max(0, t - at[k]) * v;
+        if (pos < bufs[k].duration - 0.05) { cut(0.04); play(bufs, k, pos, me); return; }
+      }
+    },
     say(who, text, name) {
       run += 1; cut();
       const me = run, ks = ctx ? clipsFor(who, text, { name }) : [];
       if (!ks.length) { talk(false); return; }
       Promise.all(ks.map(load)).then((bufs) => {
         if (me !== run || bufs.some((b) => !b)) { if (me === run) talk(false); return; } // she has gone on, or a file did not come
-        try {
-          talk(true);
-          const v = speedOf(speed()), row = bufs.map((b) => paced(b, v)); // made before the clock is read
-          let t = ctx.currentTime + 0.05;
-          for (const b of row) {
-            const src = ctx.createBufferSource(), g = ctx.createGain();
-            src.buffer = b; src.connect(g); g.connect(out); src.start(t); live.push({ src, g });
-            t += b.duration + 0.16 / v;
-          }
-          endT = setTimeout(() => { if (me === run) talk(false); }, (t - ctx.currentTime) * 1000 + 200);
-        } catch { talk(false); }
+        play(bufs, 0, 0, me);
       });
     },
   };

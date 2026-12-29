@@ -25,3 +25,5 @@ Skipping (29 December): a tap that goes on, a choice or «salta» stops the voic
 Speed (29 December): «Velocità delle voci» in the grimoire's settings, 1×, 1,25×, 1,5×, 2×; each touch plays a line of Tartufo at that speed.
 `src/sound/stretch.js` shortens the recording in the phone and keeps the pitch, so there are no more files. `python3 scripts/voice/speed.py` transcribes
 sped-up lines of everybody and measures the pitch: at 2× the words are understood as well as at 1× (within 3%), the pitch moves by 5% at most.
+«voce 1×» (`src/ui/speedchip.js`) shows beside every spoken line: on the corner of the dialogue box, at the top right of the Reader's table, at the top left of the
+cinema. It works in the middle of a line, which goes on from the same word. `skip.mjs --chip` touches it over and over and fails if a touch makes the line go on.

@@ -6,7 +6,7 @@ import { h, openOverlay } from '../core/dom.js';
 import { state, reset, saveNow } from '../core/state.js';
 import { call } from '../core/services.js';
 import { snd } from './sfx.js';
-import { SPEEDS, speedOf } from '../sound/voice.js';
+import { nextSpeed, speedLabel } from './speedchip.js';
 import { bookFrame, onEscape } from './book.js';
 import { RIB } from './paper.js';
 import { ioPages } from './io.js';
@@ -39,8 +39,8 @@ function settingsPanel(panel, done) {
   // how fast the voices speak: each touch is the next speed, and Tartufo says a line at that speed
   const pace = () => {
     const b = h('button.bk-tog.pace', { type: 'button' });
-    const draw = () => b.replaceChildren(h('span', {}, 'Velocità delle voci'), h('span.v', {}, `${String(speedOf(s.voiceSpeed)).replace('.', ',')}×`));
-    b.onclick = () => { const v = SPEEDS[(SPEEDS.indexOf(speedOf(s.voiceSpeed)) + 1) % SPEEDS.length]; call('sound.voiceSpeed', v); s.voiceSpeed = v; saveNow(); draw(); call('sound.say', 'tartufo', SAMPLE); };
+    const draw = () => b.replaceChildren(h('span', {}, 'Velocità delle voci'), h('span.v', {}, speedLabel(s.voiceSpeed)));
+    b.onclick = () => { const v = nextSpeed(s.voiceSpeed); call('sound.voiceSpeed', v); s.voiceSpeed = v; saveNow(); draw(); call('sound.say', 'tartufo', SAMPLE); };
     draw();
     return b;
   };

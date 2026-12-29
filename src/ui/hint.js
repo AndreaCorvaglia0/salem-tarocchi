@@ -10,7 +10,7 @@ import { state } from '../core/state.js';
 import * as HD from '../data/story/hints.js';
 
 const CSS = `
-.uh{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));z-index:95;transform:translate(-50%,10px);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 36px);box-sizing:border-box;padding:9px 14px 10px 10px;background:rgba(14,14,30,.94);color:#f4ecd4;border:2px solid #9fb8ff;border-radius:4px;box-shadow:0 0 0 2px #07070f,0 8px 22px rgba(0,0,0,.6);font:17px/1.3 ${FONT.pixel};opacity:0;transition:opacity .35s,transform .35s;pointer-events:none}
+.uh{position:fixed;pointer-events:none;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));z-index:95;transform:translate(-50%,10px);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 36px);box-sizing:border-box;padding:9px 14px 10px 10px;background:rgba(14,14,30,.94);color:#f4ecd4;border:2px solid #9fb8ff;border-radius:4px;box-shadow:0 0 0 2px #07070f,0 8px 22px rgba(0,0,0,.6);font:17px/1.3 ${FONT.pixel};opacity:0;transition:opacity .35s,transform .35s;pointer-events:none}
 .uh.on{opacity:1;transform:translate(-50%,0)}
 .uh-i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#9fb8ff;color:#0e0e1e;font:700 16px ${FONT.pixel}}
 .uh-tap{position:fixed;z-index:94;width:0;height:0;pointer-events:none}

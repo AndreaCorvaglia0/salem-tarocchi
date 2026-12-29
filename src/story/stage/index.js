@@ -17,6 +17,7 @@ import { createCards } from './cards.js';
 import { canvas } from './draw.js';
 import { rnd, clamp, ease } from './kit.js';
 import { gate, isTapKey } from '../pace.js';
+import { speedChip } from '../../ui/speedchip.js';
 
 const imgs = new Map();
 const loadImg = (id, onload) => {
@@ -127,6 +128,7 @@ const CSS = `
 .sgm-cap{position:absolute;left:0;right:0;bottom:max(7vh,46px);display:flex;justify-content:center;padding:0 24px;box-sizing:border-box;pointer-events:none}
 .sgm-cap p{margin:0;max-width:min(92vw,720px);font-size:clamp(22px,2.6vw,28px);line-height:1.42;text-align:center;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.9),0 0 2px #000;opacity:0;transform:translateY(6px);transition:opacity .8s,transform .8s}
 .sgm-cap p.on{opacity:1;transform:none}
+.sgm-spd{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;z-index:2}
 .sgm-skip{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;min-height:44px;min-width:44px;padding:0 16px;border:1px solid rgba(217,190,140,.35);border-radius:22px;background:rgba(10,4,2,.45);color:#e0d0ac;font:italic 18px ${FONT.serif};cursor:pointer;z-index:2}
 .sgm-hint{position:absolute;left:0;right:0;bottom:max(2.5vh,14px);text-align:center;font:italic 15px ${FONT.serif};color:rgba(230,210,170,.55);opacity:0;transition:opacity .8s;pointer-events:none}
 .sgm-hint.on{opacity:1}
@@ -145,7 +147,7 @@ export async function playTableau(name, lines, { skip: canSkip = true, via } = {
   const stage = createStage(holder, { tableau: TABLEAUX[name] ? name : 'arrival' });
   void via;
   requestAnimationFrame(() => root.classList.add('in'));
-  let skipped = false, g = null;
+  let skipped = false, g = null, chip = null;
   const tap = () => { if (skipped) { g?.cancel(); return; } g?.tap(); }; // the tap gate (story/pace.js)
   root.addEventListener('pointerdown', (e) => { if (e.target === skipBtn) return; e.preventDefault(); tap(); });
   skipBtn?.addEventListener('click', (e) => { e.stopPropagation(); skipped = true; tap(); });
@@ -161,6 +163,7 @@ export async function playTableau(name, lines, { skip: canSkip = true, via } = {
       if (skipped) break;
       cap.textContent = line; void cap.offsetWidth;
       call('sound.say', 'cinema', line);
+      chip?.remove(); chip = speedChip('cinema', line, { soft: true }); if (chip) { chip.classList.add('sgm-spd'); root.append(chip); }
       let t = 0;
       g = gate({
         start: (done) => { cap.style.transition = ''; cap.classList.add('on'); t = setTimeout(done, calm ? 0 : 850); },
