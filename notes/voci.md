@@ -19,3 +19,5 @@ is recorded sentence by sentence. Going on stops the voice; the music steps back
 A text changed? `node scripts/voice/gen.mjs` records only what is missing; `python3 scripts/voice/check.py` transcribes and compares.
 To do a take again: `node scripts/voice/gen.mjs --again <key>`. Directions: `scripts/voice/cast.mjs`.
 Checked: every take transcribed against its text; the whole ending played in the browser. Not checked by ear: acting, tone, how the voices sit together.
+
+Skipping (29 December): a tap that goes on, a choice or «salta» stops the voice at once; a file still on its way is dropped. `node scripts/voice/skip.mjs [--at f.last --place forest.campfire]` checks it in the browser.

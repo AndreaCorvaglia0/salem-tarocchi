@@ -27,16 +27,18 @@ function firstDoor(from, to) {
 export function guideRoute(map, x, y, ref, free = () => true) {
   const a = anchorOf(ref);
   if (!a) return null;
-  let goal;
+  let goal, door = null;
   if (a.map === map.id) goal = [a.x, a.y];
   else {
     const d = firstDoor(map.id, a.map);
     if (!d) return null;
     const da = map.anchors[d.anchor];
-    goal = [da.x, da.y];
+    goal = [da.x, da.y]; door = [d.x, d.y];
   }
   const ok = (tx, ty) => !map.isSolid(tx, ty) && map.at(tx, ty) !== '+' && free(tx, ty);
   const path = findPath(x, y, new Set([`${goal[0]},${goal[1]}`]), ok);
   if (!path) return { dest: goal, tiles: [] };
-  return { dest: goal, tiles: pathTiles(x, y, path) };
+  // the lights go into the door, not to the tile before it: at that tile she would see no light at all
+  const tiles = pathTiles(x, y, path);
+  return door ? { dest: door, tiles: [...tiles, door] } : { dest: goal, tiles };
 }

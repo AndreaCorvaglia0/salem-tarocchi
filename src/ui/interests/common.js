@@ -80,20 +80,6 @@ export function frame({ title, label, closeText, who = 'Ortica' }) {
   return { el, sub, stage, say, body, done, foot: x, result };
 }
 
-// A circular gesture around a centre: calls onTurn() at every full turn of the finger (either way).
-export function turns(target, onTurn) {
-  let last = null, acc = 0;
-  const angle = (e) => { const r = target.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)); };
-  target.addEventListener('pointerdown', (e) => { last = angle(e); try { target.setPointerCapture(e.pointerId); } catch { /* */ } });
-  target.addEventListener('pointermove', (e) => {
-    if (last == null) return;
-    const a = angle(e); let d = a - last; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
-    last = a; acc += d;
-    if (Math.abs(acc) >= 2 * Math.PI) { acc = 0; onTurn(); }
-  });
-  const up = () => { last = null; };
-  target.addEventListener('pointerup', up); target.addEventListener('pointercancel', up);
-  target.style.touchAction = 'none';
-}
+export { turns } from './turns.js';
 
 export const dots = (n, on) => h('div.it-dots', Array.from({ length: n }, (_, i) => h(`i${i < on ? '.on' : ''}`)));

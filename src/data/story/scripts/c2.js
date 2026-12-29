@@ -80,7 +80,7 @@ export const C2 = {
       ], { tag: tg('m09', 'p') }),
     ),
     ortica('Senti, ti chiedo un piacere, e te lo chiedo perché oggi ho la schiena a pezzi, non perché sei la più giovane. Porteresti questo barattolo al mugnaio? È l\'unguento per le sue ginocchia.'),
-    ortica('Il mulino è sul torrente, e non puoi sbagliare perché la ruota cigola. Ah, ieri è passata Ginepra e ha chiesto di te tre volte: la sera accende un fuoco al bivacco, in fondo al sentiero.'),
+    ortica('Il mulino è sul torrente, e non puoi sbagliare perché la ruota cigola. Ah, ieri è passata Ginepra e ha chiesto di te tre volte: la sera accende un fuoco al bivacco, appena dentro il cancello del bosco.'),
     choice(
       o('Ha chiesto di me? E che cosa voleva sapere?', { esplora: 1 }, [
         ortica('Se eri arrivata, se stavi bene e se avevi ancora quella faccia seria. Io ho risposto di sì a tutte e tre, anche se la terza non potevo saperla.'),

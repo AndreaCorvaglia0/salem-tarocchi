@@ -11,8 +11,6 @@ export const PROPS = {
       [N('Il deposito è una stanza di scaffali pieni di mazzi sequestrati, ognuno con il suo cartellino. Per adesso su nessuno c\'è scritto il tuo nome.')]),
     open('exam.recover'),
   ],
-  'arrest.wait': [cop('Tu, ferma dove sei. Adesso vieni verso la porta, piano, e tieni le mani dove possiamo vederle.')],
-  'coven.wait': [N('Le tre maestre ti guardano senza dire niente. Aspettano che tu ti sieda nel cerchio insieme a loro, davanti al calderone.')],
   'prop.bed': [
     IF({ power: 'cat' }, [
       cat('Prima di dormire gira una carta per domani, come fanno le streghe serie. Io intanto ti scaldo i piedi, ma soltanto perché fa comodo a me.'),

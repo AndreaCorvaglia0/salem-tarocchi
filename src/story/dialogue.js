@@ -132,7 +132,7 @@ export function choose(texts, metas) {
   const list = h('div.sy-choices');
   const btns = normalizeChoices(texts, metas).slice(0, 6);
   return new Promise((resolve) => {
-    const pick = (i) => { list.remove(); release = null; active -= 1; scheduleHide(); resolve(i); };
+    const pick = (i) => { call('sound.say', null); list.remove(); release = null; active -= 1; scheduleHide(); resolve(i); };
     btns.forEach(({ t, meta }, i) => list.append(meta
       ? h('button.sy-opt.sp', { type: 'button', 'aria-label': `${meta.tag || ''} ${t}`.trim(), onclick: () => pick(i) }, h('b', { 'aria-hidden': 'true' }, '★'), h('span.tx', h('span.tg', meta.tag || ''), h('span', t)))
       : h('button.sy-opt', { type: 'button', onclick: () => pick(i) }, h('b', String(i + 1)), h('span', t))));

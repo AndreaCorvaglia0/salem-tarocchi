@@ -56,6 +56,7 @@ export class WorldScene extends Phaser.Scene {
 
   create() {
     const d = this.start, map = getMap(d.map);
+    this.gen = (this.gen || 0) + 1; // the scene object is the same on every map: what began before a change of map must not end after it
     Object.assign(this, { map, busy: 0, leaving: false, reseason: false, steps: 0, calmUntil: this.time.now + 2500, stunReadyAt: 0, lastBark: -1e9, lastPatrolBark: -1e9, inDark: false, saveAt: 0 });
     this.controls = this.registry.get('controls');
     makeFx(this); makeCat(this); makePerson(this, 'ch-tu', LOOKS.tu);
@@ -124,11 +125,16 @@ export class WorldScene extends Phaser.Scene {
   refresh() {
     if (!this.sys.isActive()) return;
     this.things.refresh(); this.patrols.forEach((p) => p.refresh()); this.trinkets?.refresh(); this.finds?.refresh();
+    if (this.guide) this.guide.from = null; // someone came or went: the way is found again
     // a new chapter changes the season: the map is drawn again, she stays where she is
     if (seasonFor(this.map.id, state.chapter, this.xmas) !== this.season || lightFor(this.map.id, state.chapter) !== this.light) this.reseason = true;
     // her cottage changed stage (or a slot) while she is on its map: drawn again the same way
     if (this.map.blocks.some((b) => b.kind === 'cottage') && homeOpts(state).sig !== this.home.sig) this.reseason = true;
   }
+  // hold the world still while something plays -> the function that lets it go. If she has been taken to another map
+  // meanwhile (a talk that ends somewhere else) letting go does nothing: it used to bring the count to -1, and she could
+  // not move any more until the game was reopened (found on 29 December 2026 by the bot that walks)
+  hold() { const gen = this.gen; let on = true; this.busy++; return () => { if (on && this.gen === gen) this.busy--; on = false; }; }
   canAct() { return !blocked() && !this.busy && !this.leaving; }
 
   // ---- the grid ----
@@ -238,6 +244,8 @@ export class WorldScene extends Phaser.Scene {
   catHit(wx, wy) {
     const c = this.cat?.s;
     if (!state.powers.cat || !c?.visible) return false;
+    // when he shows the way and sits on it, a tap there means «vado di là»: he is not in the way of her finger
+    if (this.registry.get('lead') && this.guide?.path?.some(([x, y]) => x === this.cat.tx && y === this.cat.ty)) return false;
     return Math.abs(wx - c.x) < 9 && wy < c.y + 3 && wy > c.y - 16;
   }
   tapCat() {
@@ -294,11 +302,11 @@ export class WorldScene extends Phaser.Scene {
 
   // ---- using things ----
   async use(u) {
-    this.busy++;
+    const release = this.hold();
     this.inputs.cancel();
     try { if (u.type === 'door') { if (await this.things.tryDoor(u.d)) { sfx('door'); this.travel(u.d.to, false, u.d); } } else await this.things.use(u); }
     catch (e) { console.error('[world] use', e); }
-    finally { this.busy--; }
+    finally { release(); }
   }
   useDoor(d) { return this.use({ type: 'door', d, x: d.x, y: d.y }); }
 
@@ -347,7 +355,7 @@ export class WorldScene extends Phaser.Scene {
     if (seen) { seen.noticed = 0; seen.hint(0); this.spotted(seen); }
   }
   async spotted(q) {
-    this.busy++;
+    const release = this.hold();
     this.inputs.cancel();
     emit('patrol:seen', { kind: q.kind }); // glue/traits.js
     q.shout(); sfx('suspicion'); q.w.faceToward(this.player.tx, this.player.ty); this.player.faceToward(q.w.tx, q.w.ty);
@@ -361,7 +369,7 @@ export class WorldScene extends Phaser.Scene {
     } catch (e) { console.error('[world] exam', e); }
     q.calm();
     this.calmUntil = this.time.now + CALM_MS;
-    this.busy--;
+    release();
     if (r && r.passed === false) call('world.travel', 'depths.jail'); // through the service: the glue adds the wake-up
   }
   nearestPatrol(max = 7) {

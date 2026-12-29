@@ -76,12 +76,14 @@ export default {
     graveyard: [15, 6, 'Il cimitero'],
     spring: [28, 5, 'La fonte'],
     deep: [33, 10, 'Il bosco fitto'],
+    fire_malva: [13, 30, 'Malva'], fire_ortica: [17, 31, 'Ortica'], fire_edera: [12, 32, 'Edera'], // the last evening: round the fire
     grove: [5, 33, "L'erba alta"],
   },
   // the grimoire's map (format: village.js `map`)
   map: {
     entry: { label: 'il cancello', kind: 'gate' }, // the same gate as the village's «cancello del bosco»
     campfire: { label: 'il bivacco', kind: 'fire' },
+    fire_malva: { in: 'campfire' }, fire_ortica: { in: 'campfire' }, fire_edera: { in: 'campfire' },
     ortica_hut: { label: 'la capanna di Ortica', kind: 'ortica' },
     grove: { label: "l'erba alta", kind: 'grass' },
     den: { label: 'la tana', kind: 'den' },

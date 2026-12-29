@@ -168,6 +168,7 @@ export async function playTableau(name, lines, { skip: canSkip = true, via } = {
         onReady: () => hint.classList.add('on'),
       });
       await g.done;
+      call('sound.say', null); // a tap goes on, «salta» ends it: the voice goes with the line
       g = null; hint.classList.remove('on'); cap.style.transition = ''; cap.classList.remove('on');
       await sleep(420);
     }

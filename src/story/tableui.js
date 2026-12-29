@@ -125,6 +125,7 @@ export function tableUi({ root, ui, scene, reduced = false }) {
       let picked = false;
       const pick = async (i) => {
         if (picked) return; picked = true;
+        call('sound.say', null); // the question may still be speaking
         t.release = null;
         btns.forEach((b, j) => { b.disabled = true; b.classList.add(j === i ? 'yes' : 'no'); });
         await sleep(reduced ? 0 : 420);

@@ -108,3 +108,60 @@ test('he offers after ten minutes, once for each step; the recap only after some
   state.world.help.last = Date.now() - 5 * 3600000;
   assert.match(recap(state, nextStep()).why, /Ginepra/);
 });
+
+test('no scene of the main path hangs on one exact tile', async () => {
+  const { MAPS } = await import('../src/world/maps.js');
+  for (const st of MAIN.filter((s) => s.chapter >= 1)) {
+    setState(full(st));
+    const here = CAST.filter((c) => cond(c.when) && c.at?.split('.')[0] === st.at.split('.')[0] && (c.at === st.at || c.kind === 'npc'));
+    const use = here.filter((c) => c.at === st.at && c.kind !== 'zone'), zones = here.filter((c) => c.at === st.at && c.kind === 'zone');
+    assert.ok(use.length || zones.some((z) => z.go), `${st.id}: nobody to talk to, nothing to use, and only a hidden spot to step on`);
+    for (const z of zones.filter((x) => x.go)) {
+      const m = MAPS()[z.at.split('.')[0]], a = m.anchors[z.at]; let n = 0;
+      for (let dx = -z.r; dx <= z.r; dx++) for (let dy = -z.r; dy <= z.r; dy++) if (!m.isSolid(a.x + dx, a.y + dy)) n += 1;
+      assert.ok(n >= 3, `${st.id}: only ${n} tiles start it`);
+    }
+    // whoever stands there only for this step starts the scene: nobody just says "go and stand over there"
+    const only = here.filter((c) => c.kind === 'npc' && JSON.stringify(c.when ?? '').includes(`"${st.id}"`) && !/chapterMin|stepIn/.test(JSON.stringify(c.when ?? '')));
+    const main = new Set([...use, ...zones].filter((c) => JSON.stringify(c.when ?? '').includes(`"${st.id}"`)).map((c) => c.script));
+    for (const c of only) assert.ok(main.has(c.script), `${st.id}: ${c.id} plays ${c.script}, not the scene`);
+  }
+});
+
+test('stirring: a crooked circle, a square and a rub all count', async () => {
+  const { turns } = await import('../src/ui/interests/turns.js');
+  const run = (pts) => {
+    const on = {}, el = { style: {}, addEventListener: (k, f) => { on[k] = f; }, setPointerCapture() {}, getBoundingClientRect: () => ({ left: 0, top: 0, width: 200, height: 200 }) };
+    let n = 0; turns(el, () => { n += 1; });
+    on.pointerdown({ clientX: pts[0][0], clientY: pts[0][1], pointerId: 1 });
+    for (const [x, y] of pts.slice(1)) on.pointermove({ clientX: x, clientY: y });
+    return n;
+  };
+  const circle = (k, r = 70) => Array.from({ length: 25 }, (_, i) => [100 + r * Math.cos(i / 24 * 2 * Math.PI * k), 100 + r * 0.6 * Math.sin(i / 24 * 2 * Math.PI * k)]);
+  assert.equal(run(circle(0.95)), 1, 'almost a circle, and squashed');
+  assert.equal(run([[40, 40], [160, 40], [160, 160], [40, 160], [40, 60]]), 1, 'a square');
+  assert.ok(run([[40, 100], [160, 105], [45, 98], [160, 100]]) >= 1, 'back and forth');
+  assert.equal(run([[90, 90], [95, 92]]), 0, 'a touch is not a turn');
+});
+
+test('the world is held only through hold(): a change of map in the middle never leaves her frozen', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const dir = new URL('../src/world/scene/', import.meta.url);
+  for (const f of readdirSync(dir)) {
+    const n = (readFileSync(new URL(f, dir), 'utf8').match(/busy(\+\+|--)/g) || []).length;
+    assert.equal(n, f === 'World.js' ? 2 : 0, `${f}: use hold() and the function it gives back`);
+  }
+});
+
+test('nobody shuts a road: whoever stands in a passage can be walked past', async () => {
+  const { seals } = await import('../src/world/seals.js');
+  const { MAPS, anchorOf } = await import('../src/world/maps.js');
+  const v = MAPS().village, walk = (x, y) => !v.isSolid(x, y) || v.at(x, y) === '+';
+  // the child before the black door, 28 December 2026: he stood on the only way out of the shop
+  const d = anchorOf('village.shop_door');
+  assert.ok(seals(d.x, d.y, walk) || seals(d.x + 1, d.y, walk), 'the alley of the black door is one tile wide');
+  const sq = anchorOf('village.square');
+  assert.equal(seals(sq.x, sq.y, walk), false, 'in the open square people stay solid');
+  const { readFileSync } = await import('node:fs');
+  assert.match(readFileSync(new URL('../src/world/scene/things.js', import.meta.url), 'utf8'), /!this\.shuts\(n\)/);
+});

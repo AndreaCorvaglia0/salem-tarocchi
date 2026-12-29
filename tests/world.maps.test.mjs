@@ -128,11 +128,13 @@ test('the guide leads to the anchor, or to the first door on the way there', asy
   assert.deepEqual(r1.dest, [v.anchors['village.malva_door'].x, v.anchors['village.malva_door'].y]);
   assert.ok(r1.tiles.length > 0);
   const r2 = guideRoute(v, a.x, a.y, 'malva.hearth');
-  assert.deepEqual(r2.dest, [v.anchors['village.malva_door'].x, v.anchors['village.malva_door'].y]);
+  // into the door itself: the lights never stop on the tile before it
+  const door = (at) => { const k = v.doors.find((q) => q.anchor === at); return [k.x, k.y]; };
+  assert.deepEqual(r2.dest, door('village.malva_door')); assert.deepEqual(r2.tiles.at(-1), r2.dest);
   const r3 = guideRoute(v, a.x, a.y, 'forest.campfire');
-  assert.deepEqual(r3.dest, [v.anchors['village.forest_gate'].x, v.anchors['village.forest_gate'].y]);
+  assert.deepEqual(r3.dest, door('village.forest_gate'));
   const c = maps.cottage, d = c.anchors['cottage.door'];
-  assert.ok(guideRoute(c, d.x, d.y, 'depths.coven'), 'from a room to the depths');
+  assert.equal(guideRoute(c, d.x, d.y, 'depths.coven').tiles.length, 1, 'standing before the door of a room: the door is one light away');
 });
 
 // ---- obstacles, fog, Minors in the grass, and what each chapter's powers reach ----

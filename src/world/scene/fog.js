@@ -61,7 +61,7 @@ export class Fog {
   bounce() {
     const sc = this.scene, z = this.zone, [ex, ey] = this.entry;
     this.zone = null;
-    sc.busy++; sc.inputs.cancel();
+    const release = sc.hold(); sc.inputs.cancel();
     const cam = sc.cameras.main;
     cam.fadeOut(420, 200, 205, 220);
     cam.once('camerafadeoutcomplete', () => {
@@ -72,7 +72,7 @@ export class Fog {
       this.amount = 0.6;
       cam.centerOn(p.sprite.x, p.sprite.y);
       cam.fadeIn(520, 200, 205, 220);
-      sc.busy--;
+      release();
       emit('lost', { zone: z.id });
     });
   }

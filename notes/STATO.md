@@ -5,6 +5,12 @@ pagina, `git log --oneline -15`, `git status`, e riprende dal primo punto non ch
 
 Ordine deciso da Andrea il 18 novembre, 00:29: «fai tutto uno dietro l'altro senza fermarti», con checkpoint.
 
+## Ultimo passo (29 dicembre 2026)
+
+La parte finale giocata due volte per intero da un giocatore automatico che cammina, con chiusure a metà scena: `notes/aiuto.md`.
+Corretti: mondo congelato dopo una scena che cambia luogo, bambino che chiudeva il vicolo della porta nera, scene che partivano da una sola casella,
+direzione del fuoco di Ginepra. Voci fermate quando si salta: `notes/voci.md`. Non provato: telefono vero, voci all'orecchio.
+
 ## Coda
 
 | # | Lavoro | Stato | Dove guardare |

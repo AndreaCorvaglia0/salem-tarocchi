@@ -118,7 +118,7 @@ const AFTER = {
     visit,
     cat('Ben svegliata, finalmente. Mentre dormivi ho fatto un giro: giù al mercato, sotto il carretto del fieno, c\'è qualcosa che luccica. Io ci andrei prima che ci vada qualcun altro.'),
   ],
-  2: [cat('Ortica parlava di un bivacco in fondo al sentiero del bosco, dove Ginepra accende il fuoco la sera. Se da lontano senti ridere, sei sulla strada giusta.')],
+  2: [cat('Ortica parlava di un bivacco appena dentro il cancello del bosco, dove Ginepra accende il fuoco la sera. Se da lontano senti ridere, sei sulla strada giusta.')],
   3: [cat('Edera ha detto di tornare da lei quando avremo tutte le carte delle cantine. Le tre maestre si riuniscono là sotto, e stavolta aspettano te.')],
 };
 

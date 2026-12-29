@@ -1,6 +1,7 @@
 // Everything on a map the player can use: doors, hidden cards (a glint; Tartufo makes it obvious),
 // chests and sealed doors (a question opens them), iron gates, and the story's CAST (people to
 // talk to, zones that start a scene when you walk in, props to use). Re-read on bus events.
+import { seals } from '../seals.js';
 import { state, save } from '../../core/state.js';
 import { test, fill } from '../../core/cond.js';
 import { call, has } from '../../core/services.js';
@@ -65,7 +66,7 @@ export class Things {
     for (const c of this.chests) c.img.setTint(state.world.opened[c.id] ? 0x6a6470 : 0xffffff);
     for (const c of this.cards) if (!this.cardActive(c)) { c.img.setAlpha(0); c.halo.setAlpha(0); }
     // where the player appears, zones that play once still start (the scene calls entered()); the others wait for a real step in
-    if (first) { const p = this.scene.player; if (p) this.zonesIn = new Set(this.zonesAt(p.tx, p.ty).filter((z) => !z.once).map((z) => z.id)); }
+    if (first) { const p = this.scene.player; if (p) this.zonesIn = new Set(this.zonesAt(p.tx, p.ty).filter((z) => !z.once && !z.go).map((z) => z.id)); }
   }
 
   // A person on a door's anchor would block the door: they stand one step aside.
@@ -78,9 +79,19 @@ export class Things {
 
   // ---- the grid ----
   solidAt(x, y) {
-    for (const n of this.npcs.values()) if (n.w.tx === x && n.w.ty === y) return true;
+    for (const n of this.npcs.values()) if (n.w.tx === x && n.w.ty === y && !this.shuts(n)) return true;
     for (const g of this.gates) if (g.x === x && g.y === y && !this.gateOpen(g)) return true;
     return !!this.scene.obstacles?.solidAt(x, y);
+  }
+  // someone who would shut the only way through is not solid: she squeezes past (world/seals.js)
+  shuts(n) {
+    const { tx, ty } = n.w, k = `${tx},${ty}|${this.npcs.size}`;
+    if (n.shutsAt !== k) {
+      n.shutsAt = k;
+      const others = new Set([...this.npcs.values()].filter((o) => o !== n).map((o) => `${o.w.tx},${o.w.ty}`));
+      n.shuts = seals(tx, ty, (a, b) => (!this.map.isSolid(a, b) || this.map.at(a, b) === '+') && !others.has(`${a},${b}`));
+    }
+    return n.shuts;
   }
   gateAt(x, y) { return this.gates.find((g) => g.x === x && g.y === y && !this.gateOpen(g)) || null; }
   doorAt(x, y) { return this.map.doors.find((d) => d.x === x && d.y === y) || null; }
@@ -114,6 +125,8 @@ export class Things {
       const u = this.usableAt(p.tx + dx, p.ty + dy).find((v) => v.type === 'npc' || v.type === 'card' || v.type === 'prop' || v.type === 'minor');
       if (u) return u;
     }
+    const go = this.zonesAt(p.tx, p.ty).find((z) => z.go && !this.zonesIn.has(z.id));
+    if (go) return { type: 'zone', x: go.x, y: go.y, label: go.label || 'Vai avanti', verb: 'Vai', z: go };
     return this.scene.finds?.near(p) || this.scene.herbs?.near(p) || null; // things on the ground, then plants (scene/finds.js, scene/herbs.js)
   }
 
@@ -122,6 +135,7 @@ export class Things {
     const sc = this.scene;
     if (u.type !== 'door') sc.player.faceToward(u.x, u.y);
     if (u.type === 'card') { await call('card.found', u.c.card.id); u.c.img.setAlpha(0); u.c.halo.setAlpha(0); sc.cat?.release(); }
+    else if (u.type === 'zone') await this.entered(sc.player.tx, sc.player.ty);
     else if (u.type === 'npc') {
       const n = u.n; n.w.faceToward(sc.player.tx, sc.player.ty);
       state.world.talked[n.e.id] = (state.world.talked[n.e.id] || 0) + 1;
@@ -172,7 +186,10 @@ export class Things {
 
   // The player arrived on a tile: zones start their scene.
   async entered(x, y) {
-    const now = this.zonesAt(x, y), ids = new Set(now.map((z) => z.id));
+    // a scene of the main path (`go`) waits while a script is playing (it may be the very one), and does not count
+    // as entered: the next step, or the action button, starts it
+    const all = this.zonesAt(x, y), busy = all.some((z) => z.go) && has('story.busy') && (await call('story.busy'));
+    const now = busy ? all.filter((z) => !z.go) : all, ids = new Set(now.map((z) => z.id));
     const fresh = now.filter((z) => !this.zonesIn.has(z.id));
     this.zonesIn = ids;
     for (const z of fresh) {

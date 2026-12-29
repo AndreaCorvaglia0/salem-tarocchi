@@ -8,6 +8,10 @@
 // It visits the Reader once by itself (story.visit, forced) if the story has not called a visit by
 // the time two cards are untold, to see one; and takes shots of the hints, the trail, the HUD.
 //   node scripts/playthrough.mjs [--url http://127.0.0.1:5181/] [--only first|last]
+//   --from c2|c3|trial  starts at a ?debug skip point     --walk    goes to the places on foot, tapping the ground along
+//   the lights like a person, and stops a step or two short: it never lands on the exact tile (the scene round the
+//   cauldron started only from one tile, and the bot, which jumps to the anchor, had never noticed: December 2026)
+//   --reload  closes and reopens the game at every new step and in the middle of the scenes of the ending
 // Screenshots: /tmp/play/<run>-<moment>.png
 import puppeteer from 'puppeteer-core';
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
@@ -15,6 +19,7 @@ import { STEPS } from '../src/data/story/steps.js';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const FROM = opt('--from', null), WALK = args.includes('--walk'), RELOAD = args.includes('--reload');
 const BASE = opt('--url', 'http://127.0.0.1:5183/');
 const OUT = '/tmp/play';
 const STUCK_MS = 60000, STEP_MS = 6 * 60000, MAX_MS = 40 * 60000;
@@ -102,15 +107,15 @@ async function playRun(side, { stopStep = null } = {}) {
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()} ${m.location()?.url || ''}`); });
+  page.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.location()?.url || '')) errors.push(`console: ${m.text()} ${m.location()?.url || ''}`); });
   // a piece of music is dropped half-loaded every time the place changes: that is not an error
   page.on('requestfailed', (r) => { if (!/\.(mp3|wav)(\?|$)/.test(r.url())) errors.push(`request failed: ${r.url()}`); });
-  page.on('response', (r) => { if (r.status() >= 400) errors.push(`http ${r.status()}: ${r.url()}`); });
+  page.on('response', (r) => { if (r.status() >= 400 && !/favicon/.test(r.url())) errors.push(`http ${r.status()}: ${r.url()}`); });
   // clear the storage from a static file of the same origin, not from the game's page: leaving the game's page while
   // its IndexedDB is opening makes the next load's open() hang in headless Chrome (the title then says "Cerco la tua partita…" forever)
   await page.goto(`${BASE}cards/m00.webp`, { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => { localStorage.clear(); indexedDB.deleteDatabase('salem-tarocchi'); });
-  await page.goto(`${BASE}?debug`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${BASE}?debug${FROM ? `&skip=${FROM}` : ''}`, { waitUntil: 'domcontentloaded' });
 
   const t0 = Date.now();
   // the watchdog: if the loop itself does not come round for STUCK_MS (a hung evaluate, a hung tap),
@@ -163,6 +168,14 @@ async function playRun(side, { stopStep = null } = {}) {
     const BTN = ['title', 'choice', 'question', 'foot', 'shop', 'levelup', 'ask-name', 'ask-birth', 'pad', 'found-words'];
     if (BTN.includes(p.kind) && Date.now() - bsigAt < (p.kind === 'levelup' ? 2100 : 800)) { await sleep(100); continue; }
 
+    if (RELOAD && p.chapter >= 3) {
+      did.re = did.re || {}; const n = did.re[p.step] || 0; did.taps = did.reStep === p.step ? (did.taps || 0) + (p.kind === 'tap' && p.ready ? 1 : 0) : 0; did.reStep = p.step;
+      if ((n === 0 && p.kind === 'tap' && did.taps >= 3) || (n === 1 && did.taps >= 14)) {
+        did.re[p.step] = n + 1; did.taps = 0;
+        say('RELOAD in the middle of', p.step, JSON.stringify((p.text || '').slice(0, 50)));
+        await page.goto(`${BASE}?debug`, { waitUntil: 'domcontentloaded' }); await sleep(2500); sig = ''; stepTries = 0; continue;
+      }
+    }
     switch (p.kind) {
       case 'levelup': { const lvl = /Livello (\d)/.exec(p.text)?.[1]; if (lvl && !levels.includes(lvl)) { levels.push(lvl); did.tries = {}; stepTries = 0; /* a new power, or the rank a gate asked for: try the step again */ say('level', lvl, 'xp', p.xp, 'step', p.step); } await shot('levelup'); await tap(p.at); break; }
       case 'found-detail': await shot('found'); await tap(p.at); break;
@@ -265,7 +278,27 @@ async function playRun(side, { stopStep = null } = {}) {
     const st = await S();
     if (st.step !== lastStep) { lastStep = st.step; stepTries = 0; say('step', st.step, 'lv xp', st.xp, 'cards', Object.keys(st.cards).length, 'coins', st.coins); }
     await shot(`world-${st.step}`);
-    const travel = async (a) => { say('travel', a); await page.evaluate((x) => window.__salem.travel(x), a); await sleep(900); };
+    const jump = async (a) => { say('travel', a); await page.evaluate((x) => { window.__salem.travel(x); }, a); await sleep(900); };
+    const travel = async (a) => (WALK && a === AT[st.step] ? walk(a) : jump(a));
+    // on foot: a tap on the ground some tiles ahead along the lights, again and again, until something happens or
+    // the place is two tiles away; then the button that shows, whatever it says
+    const walk = async (a) => {
+      say('walk to', a);
+      let still = 0, last = '';
+      for (let i = 0; i < 90; i++) {
+        beat = Date.now();
+        if (await page.evaluate(() => window.__salem.blocked())) return;
+        const q = await page.evaluate(async () => { await window.__salem.call('guide.lead', true); await new Promise((r) => setTimeout(r, 90)); const s = window.__salem.scene(), n = s?.guide?.path?.length || 0; const p = await window.__salem.call('world.ahead', Math.min(5, Math.max(1, n))); return { n, p, map: s?.map?.id, x: s?.player?.tx, y: s?.player?.ty, act: document.querySelector('.w-act')?.textContent || '' }; }).catch(() => null);
+        if (!q) { await sleep(400); continue; }
+        const here = q.map === a.split('.')[0], k = `${q.map},${q.x},${q.y}`;
+        if (here && q.n <= 2) { say('there', k, q.act); return; }
+        still = k === last ? still + 1 : 0; last = k;
+        if (still > 12) { say('NO WAY ON FOOT to', a, 'from', k, 'path', q.n); did.noWay = (did.noWay || []).concat(`${a} from ${k}`); return jump(a); }
+        if (still > 3 && q.act && q.act !== '·') { await page.click('.w-act').catch(() => {}); await sleep(900); continue; }
+        if (q.p && q.p.x > 4 && q.p.x < 386 && q.p.y > 4 && q.p.y < 840) await tap(q.p); else await page.keyboard.press('Space');
+        await sleep(q.n <= 1 ? 500 : 750);
+      }
+    };
     const act = async () => {
       if (await page.evaluate(() => window.__salem.blocked())) return; // a scene already started (a zone)
       const b = await page.evaluate(() => { const e = document.querySelector('.w-act'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: e.textContent }; });
@@ -294,7 +327,7 @@ async function playRun(side, { stopStep = null } = {}) {
     if (st.world?.once?.['hint.grimoire'] && !st.world?.once?.['grimoire.opened'] && !did.beckon) { did.beckon = true; await sleep(400); await shot('hint-grimoire'); }
     // one visit of the Reader, if the story has not played one yet
     const untold = Object.keys(st.cards).filter((id) => /^m\d\d$/.test(id) && id !== 'm00' && st.cards[id].found && !st.told?.[id]);
-    if (!st.visits && untold.length >= 2 && !did.forcedVisit) { did.forcedVisit = true; say('forced visit', untold.join(',')); page.evaluate(() => window.__salem.call('story.visit', { force: true })); await sleep(500); return; }
+    if (!st.visits && untold.length >= 2 && !did.forcedVisit) { did.forcedVisit = true; say('forced visit', untold.join(',')); page.evaluate(() => window.__salem.call('story.visit', { force: true })).catch(() => {}); await sleep(500); return; }
     // the trail on demand (chapter 2+): tap the next-step line, the lights come for a few seconds
     if (st.chapter >= 2 && !did.trailAsk) { did.trailAsk = true; await page.click('.hud-slip'); await sleep(900); await shot('trail-asked'); await sleep(200); }
     // the grimoire "Io" with the handwritten words, once some trait is marked
@@ -330,6 +363,7 @@ async function playRun(side, { stopStep = null } = {}) {
     // the path: go where the step says; if it does not move after a few tries, find cards or read for clients
     const at = AT[st.step];
     stepTries++;
+    if (at && WALK && stepTries <= 12 && !(st.step === 'c3.coven' && stepTries > 2)) { await travel(at); await act(); await sleep(400); return; }
     if (at && stepTries <= 2) { await travel(at); await act(); await sleep(400); return; }
     const hidden = await page.evaluate(() => window.__salem.hidden());
     // a card she cannot reach yet (fog, brambles, roots need a later power) is tried a few times, then left
@@ -350,7 +384,7 @@ async function playRun(side, { stopStep = null } = {}) {
   const st = await S();
   const secs = Math.round((Date.now() - t0) / 1000);
   await sleep(800); await shot('the-end');
-  const summary = { run: tag, side, seconds: secs, xp: st.xp, levels, coins: st.coins, cards: Object.keys(st.cards).length, exams: st.stats.exams, passed: st.stats.examsPassed, failed: st.stats.examsFailed, jailed: st.stats.jailed, readings: st.stats.readings,
+  const summary = { run: tag, side, seconds: secs, noWay: did.noWay || [], xp: st.xp, levels, coins: st.coins, cards: Object.keys(st.cards).length, exams: st.stats.exams, passed: st.stats.examsPassed, failed: st.stats.examsFailed, jailed: st.stats.jailed, readings: st.stats.readings,
     forks: ['b1.spoke', 'b1.hid', 'b2.went', 'b2.stayed', 'b3.stealth', 'b3.open', 'trial.won', 'trial.lost'].filter((f) => st.flags[f]), trust: st.trust, errors: errors.length, diary: st.diary.slice(-6).map((d) => d.t) };
   clearInterval(dog);
   writeFileSync(`${OUT}/${tag}-log.txt`, log.join('\n'));
@@ -402,6 +436,6 @@ async function bootChecks() {
 
 const only = opt('--only');
 const out = [];
-if (!only || only === 'boot') await bootChecks();
+if ((!only && !FROM) || only === 'boot') await bootChecks();
 for (const side of ['first', 'last']) if (!only || only === side) out.push(await playRun(side));
 console.log(`OK: ${out.length} run(s) reached ending.seen`);

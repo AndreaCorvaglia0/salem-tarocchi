@@ -54,24 +54,24 @@ by the lead before each commit (a test fails when a service is called but never 
 | `src/data/interests` | 2 | 213 |
 | `src/data/reading` | 5 | 758 |
 | `src/data/reading/voices` | 81 | 6645 |
-| `src/data/story` | 12 | 2063 |
-| `src/data/story/scripts` | 15 | 3112 |
+| `src/data/story` | 12 | 2071 |
+| `src/data/story/scripts` | 15 | 3110 |
 | `src/data/trials` | 7 | 920 |
-| `src/data/world` | 17 | 1222 |
-| `src/glue` | 56 | 4259 |
+| `src/data/world` | 17 | 1224 |
+| `src/glue` | 56 | 4260 |
 | `src/reading` | 9 | 702 |
-| `src/sound` | 12 | 1085 |
-| `src/story` | 13 | 1274 |
-| `src/story/stage` | 14 | 1928 |
+| `src/sound` | 12 | 1087 |
+| `src/story` | 13 | 1275 |
+| `src/story/stage` | 14 | 1929 |
 | `src/systems` | 20 | 1631 |
 | `src/trials` | 3 | 471 |
 | `src/ui` | 42 | 4817 |
-| `src/ui/interests` | 5 | 592 |
+| `src/ui/interests` | 6 | 596 |
 | `src/ui/missions` | 5 | 555 |
 | `src/ui/rite` | 2 | 512 |
-| `src/world` | 19 | 1436 |
+| `src/world` | 20 | 1458 |
 | `src/world/art` | 20 | 3485 |
-| `src/world/scene` | 21 | 2218 |
+| `src/world/scene` | 21 | 2243 |
 
 ## Services
 
@@ -156,7 +156,7 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `sound.voice` | sound/index |  | — |
 | `sound.want` | sound/index |  | glue/rite |
 | `stones.pocket` | glue/interests.edera |  | ui/collect |
-| `story.busy` | story/index |  | glue/bonds, glue/books, glue/collect, glue/fly, glue/help, glue/home … (+4) |
+| `story.busy` | story/index |  | glue/bonds, glue/books, glue/collect, glue/fly, glue/help, glue/home … (+5) |
 | `story.chapterCard` | story/chapter |  | main |
 | `story.choose` | story/index |  | glue/clients, glue/elsewhere, glue/trials |
 | `story.run` | story/index | glue/interests, glue/opinions | glue/bonds, glue/books, glue/clients, glue/collect, glue/help, glue/interests … (+5) |

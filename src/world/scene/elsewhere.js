@@ -97,7 +97,7 @@ class CloudRule {
   }
   async fall(x, y) {
     const sc = this.scene, p = sc.player, sp = p.sprite;
-    sc.busy++; sc.inputs.cancel();
+    const release = sc.hold(); sc.inputs.cancel();
     live.cloud.holes.add(key(x, y)); this.holeAt(x, y);
     sfx('wrong');
     sc.cameras.main.shake(160, 0.004);
@@ -110,7 +110,7 @@ class CloudRule {
     const n = fell();
     emit('elsewhere:fall', { n, max: live.maxFalls });
     this.wary();
-    if (n >= live.maxFalls) { sc.busy--; this.gone = true; return; } // the visit ends (glue/elsewhere.js)
+    if (n >= live.maxFalls) { release(); this.gone = true; return; } // the visit ends (glue/elsewhere.js)
     await wait(sc, 250);
     const l = live.last && live.last.map === this.map.id ? live.last : this.map.anchors[this.map.start];
     Object.assign(p, { tx: l.x, ty: l.y }); p.place();
@@ -118,7 +118,7 @@ class CloudRule {
     const y0 = sp.y;
     sp.y -= 40;
     await new Promise((r) => sc.tweens.add({ targets: sp, y: y0, duration: 420, ease: 'Bounce.easeOut', onUpdate: () => p.sync(), onComplete: r }));
-    sc.busy--;
+    release();
     stepped(this.map.id, l.x, l.y);
   }
   // world.elsewhere('open', ...) has already changed live.cloud: show it
@@ -171,7 +171,7 @@ class PageRule {
   async do(cmd, a = {}) {
     if (cmd !== 'write' || a.map !== this.map.id) return;
     const sc = this.scene;
-    sc.busy++; sc.inputs.cancel();
+    const release = sc.hold(); sc.inputs.cancel();
     try {
       const t = a.fork && this.texts.get(a.fork);
       if (t && a.word) {
@@ -181,7 +181,7 @@ class PageRule {
         await wait(sc, 450);
       }
       for (const [x, y] of a.tiles || []) { this.put(x, y); if (Math.random() < 0.25) sfx('write'); await wait(sc, 70); }
-    } finally { sc.busy--; }
+    } finally { release(); }
   }
   // the page turns: a sheet sweeps over the screen from the right, the next page uncovers from the left
   sheet() {
