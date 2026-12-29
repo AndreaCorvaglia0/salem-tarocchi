@@ -1,6 +1,6 @@
 // Does a voice ever speak over the next line? Plays the dawn (voiced from end to end) in Chrome with quick, uneven taps,
 // and listens to the Web Audio calls: what is playing at every moment, and which line is on the screen.
-//   node scripts/voice/skip.mjs [--url http://127.0.0.1:5183/] [--at f.dawn] [--place village.forest_gate] [--seconds 90]
+//   node scripts/voice/skip.mjs [--url http://127.0.0.1:5183/] [--at f.dawn] [--place village.forest_gate] [--speed 2] [--seconds 90]
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
 const puppeteer = createRequire(import.meta.url)('puppeteer-core');
@@ -25,6 +25,8 @@ await page.evaluateOnNewDocument(() => {
   // the voice's clips are decoded from mp3 files: remember which buffers those are
   const mp3 = new WeakSet(), dec = BaseAudioContext.prototype.decodeAudioData;
   BaseAudioContext.prototype.decodeAudioData = function (b, ok, no) { return dec.call(this, b, (x) => { mp3.add(x); ok?.(x); }, no); };
+  const make = BaseAudioContext.prototype.createBuffer; // and the quicker copies made of them
+  BaseAudioContext.prototype.createBuffer = function (ch, n, r) { const b = make.call(this, ch, n, r); if (ch === 1 && window.__salem?.state?.settings?.voiceSpeed > 1) mp3.add(b); return b; };
   window.__voiceOnly = (n) => mp3.has(n.buffer);
   window.__line = () => [...document.querySelectorAll('.sy-layer.on .sy-text,.sgm-cap,.ss-cap')].map((e) => e.textContent).filter(Boolean).at(-1) || '';
   // every 60 ms: a clip that sounds while no words are on the screen, or words that are not its own, for over half a second
@@ -37,7 +39,7 @@ for (let i = 0, calm = 0; i < 120 && calm < 4; i++) { // the lines of the start 
   const on = await page.evaluate(() => { const c = document.querySelector('.sy-choices button'); if (c) c.click(); return window.__salem.blocked(); });
   calm = on ? 0 : calm + 1; if (on) await page.mouse.click(195, 770); await sleep(350);
 }
-await page.evaluate((at, place) => { const S = window.__salem; S.setStep(at); S.state.flags['trial.won'] = true; S.travel(place); }, opt('--at', 'f.dawn'), opt('--place', 'village.forest_gate'));
+await page.evaluate((at, place, speed) => { const S = window.__salem; if (speed) S.call('sound.voiceSpeed', speed); S.setStep(at); S.state.flags['trial.won'] = true; S.travel(place); }, opt('--at', 'f.dawn'), opt('--place', 'village.forest_gate'), +opt('--speed', 0));
 const end = Date.now() + 1000 * +opt('--seconds', 90), seen = new Set();
 while (Date.now() < end) {
   const q = await page.evaluate(() => ({ step: window.__salem.state.step, c: [...document.querySelectorAll('.sy-choices button,.ss-opt:not([disabled])')].length, skip: !!document.querySelector('.sgm button'), blocked: window.__salem.blocked(), l: window.__line().slice(0, 70) })).catch(() => null);

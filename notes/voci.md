@@ -21,3 +21,7 @@ To do a take again: `node scripts/voice/gen.mjs --again <key>`. Directions: `scr
 Checked: every take transcribed against its text; the whole ending played in the browser. Not checked by ear: acting, tone, how the voices sit together.
 
 Skipping (29 December): a tap that goes on, a choice or «salta» stops the voice at once; a file still on its way is dropped. `node scripts/voice/skip.mjs [--at f.last --place forest.campfire]` checks it in the browser.
+
+Speed (29 December): «Velocità delle voci» in the grimoire's settings, 1×, 1,25×, 1,5×, 2×; each touch plays a line of Tartufo at that speed.
+`src/sound/stretch.js` shortens the recording in the phone and keeps the pitch, so there are no more files. `python3 scripts/voice/speed.py` transcribes
+sped-up lines of everybody and measures the pitch: at 2× the words are understood as well as at 1× (within 3%), the pitch moves by 5% at most.

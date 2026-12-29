@@ -17,7 +17,7 @@ import { createTracks, cueFor } from './tracks.js';
 import { createBeds, bedFor } from './beds.js';
 import { createSamples } from './samples.js';
 import { RITE_MOODS } from './tracks.js';
-import { createVoice } from './voice.js';
+import { createVoice, speedOf } from './voice.js';
 
 const TICK = 0.25; // seconds between scheduler runs
 let ctx = null, engine = null, timer = null, armed = false, broken = false;
@@ -26,7 +26,7 @@ let ducked = false, running = false, talking = false; // talking: a voice is spe
 const allow = makeThrottle();
 const tracks = createTracks(); // the music is recorded piano (tracks.js); the engine keeps the effects
 const beds = createBeds(); // the ambience under it: real loops of wind, fire, rain, water (beds.js)
-const voice = createVoice({ onTalk: (v) => { talking = v; apply(); } }); // the recorded lines of the characters (voice.js)
+const voice = createVoice({ onTalk: (v) => { talking = v; apply(); }, speed: () => state.settings?.voiceSpeed }); // the recorded lines of the characters (voice.js)
 const samples = createSamples(); // the smoke rite's gong and ember notes (samples.js)
 const KNOWN = [...MOOD_NAMES, ...RITE_MOODS]; // the generated moods, and the rite's cues (recorded only)
 
@@ -126,6 +126,7 @@ provide('sound.want', () => Promise.resolve(want.name));
 provide('sound.sample', (url, opts) => { if (!sfxOn(state)) return { stop() {} }; resume(); return samples.play(url, opts); });
 // a line on screen: its recorded voice, if there is one and voices are on; the one before stops. voice(null): silence
 provide('sound.say', (who, text) => { if (!text || state.settings?.voice === false) voice.stop(); else { resume(); voice.say(who, text, state.player?.name); } return Promise.resolve(); });
+provide('sound.voiceSpeed', (v) => { state.settings.voiceSpeed = speedOf(v); save(); emit('settings', state.settings); return Promise.resolve(); });
 provide('sound.voice', (v) => { if (!v) voice.stop(); setSetting('voice', v); return Promise.resolve(); });
 provide('sound.preload', (urls) => { samples.preload(urls); return Promise.resolve(); });
 provide('sound.stop', () => { stop(); return Promise.resolve(); });

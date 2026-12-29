@@ -49,3 +49,25 @@ test('going on stops the voice, also while its file is still coming', async () =
   assert.equal(stopped.length, 1); assert.deepEqual(talk, [true, false]);
   v.stop();
 });
+
+test('faster voices: shorter, same pitch, same loudness; unknown speeds count as 1', async () => {
+  const { stretch } = await import('../src/sound/stretch.js');
+  const { SPEEDS, speedOf } = await import('../src/sound/voice.js');
+  const rate = 44100, x = Float32Array.from({ length: rate * 2 }, (_, i) => 0.5 * Math.sin((2 * Math.PI * 200 * i) / rate) * (0.6 + 0.4 * Math.sin((2 * Math.PI * 3 * i) / rate)));
+  const cross = (a) => { let n = 0; for (let i = 1; i < a.length; i++) if (a[i - 1] < 0 && a[i] >= 0) n++; return n / (a.length / rate); };
+  const rms = (a) => Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length);
+  assert.equal(stretch(x, rate, 1), x);
+  for (const v of SPEEDS.slice(1)) {
+    const y = stretch(x, rate, v);
+    assert.ok(Math.abs(y.length - x.length / v) < 2, `${v}: length`);
+    assert.ok(Math.abs(cross(y) - 200) < 6, `${v}: pitch ${cross(y)}`);
+    assert.ok(Math.abs(rms(y) / rms(x) - 1) < 0.08, `${v}: loudness`);
+  }
+  assert.equal(speedOf(undefined), 1); assert.equal(speedOf(true), 1); assert.equal(speedOf(9), 1); assert.equal(speedOf(1.5), 1.5);
+});
+
+test('the line Tartufo says in the settings to let her hear the speed is recorded', async () => {
+  const { readFileSync } = await import('node:fs');
+  const t = readFileSync(new URL('../src/ui/grimoire.js', import.meta.url), 'utf8').match(/SAMPLE = '([^']+)'/)[1];
+  assert.equal(clipsFor('tartufo', t).length, 1);
+});

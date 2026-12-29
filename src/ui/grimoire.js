@@ -6,6 +6,7 @@ import { h, openOverlay } from '../core/dom.js';
 import { state, reset, saveNow } from '../core/state.js';
 import { call } from '../core/services.js';
 import { snd } from './sfx.js';
+import { SPEEDS, speedOf } from '../sound/voice.js';
 import { bookFrame, onEscape } from './book.js';
 import { RIB } from './paper.js';
 import { ioPages } from './io.js';
@@ -23,6 +24,7 @@ const tabs = () => [['io', 'Io'], ['carte', 'Carte'], ['mappa', 'Mappa'], ['erbe
 const ALBUM = { erbe: 'herb', pietre: 'stone', sibilla: 'sibyl' }; // a dot on the ribbon while a page is «nuova»
 const BUILD = { io: ioPages, carte: cartePages, mappa: mappaPages, erbe: herbPages, pietre: stonePages, sibilla: sibylPages, libri: shelfPages };
 
+export const SAMPLE = 'Io viaggio in braccio a te, come sempre, e non con quella lì. Su questo non si discute.'; // recorded (tests/voice.test.mjs)
 function settingsPanel(panel, done) {
   const s = state.settings || (state.settings = { music: true, sfx: true });
   const tog = (key, label) => {
@@ -34,13 +36,21 @@ function settingsPanel(panel, done) {
     draw();
     return b;
   };
+  // how fast the voices speak: each touch is the next speed, and Tartufo says a line at that speed
+  const pace = () => {
+    const b = h('button.bk-tog.pace', { type: 'button' });
+    const draw = () => b.replaceChildren(h('span', {}, 'Velocità delle voci'), h('span.v', {}, `${String(speedOf(s.voiceSpeed)).replace('.', ',')}×`));
+    b.onclick = () => { const v = SPEEDS[(SPEEDS.indexOf(speedOf(s.voiceSpeed)) + 1) % SPEEDS.length]; call('sound.voiceSpeed', v); s.voiceSpeed = v; saveNow(); draw(); call('sound.say', 'tartufo', SAMPLE); };
+    draw();
+    return b;
+  };
   const again = h('button.bk-tog.warn', { type: 'button' }, h('span', {}, 'Ricomincia da capo'), h('span.v', {}, '›'));
   again.onclick = () => {
     panel.replaceChildren(h('p', {}, 'Si perde tutta la partita: carte, livelli, diario. Sicura?'),
       h('button.bk-tog.warn', { type: 'button', onclick: () => { reset(); done(); globalThis.location?.reload(); } }, h('span', {}, 'Sì, ricomincia'), h('span.v', {}, '')),
       h('button.bk-tog', { type: 'button', onclick: () => settingsPanel(panel, done) }, h('span', {}, 'No, tengo la partita'), h('span.v', {}, '')));
   };
-  panel.replaceChildren(tog('music', 'Musica'), tog('sfx', 'Suoni'), tog('voice', 'Voci'), again);
+  panel.replaceChildren(tog('music', 'Musica'), tog('sfx', 'Suoni'), tog('voice', 'Voci'), pace(), again);
 }
 
 export function openGrimoire({ tab = 'io', study = false } = {}) {

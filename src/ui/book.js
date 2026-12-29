@@ -30,7 +30,7 @@ export function bookCss() {
 .bk-set{position:absolute;top:calc(56px + env(safe-area-inset-top));left:12px;z-index:5;width:min(330px,calc(100vw - 24px));padding:14px;border-radius:12px;background:#17141c;border:1px solid #4a4256;box-shadow:0 12px 30px #000a;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;color:#f2ece0}
 .bk-set[hidden]{display:none}
 .bk-tog{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;background:none;border:1px solid #4a4256;color:#f2ece0;cursor:pointer;font:16px system-ui,sans-serif}
-.bk-tog .v{color:#a99fb5}.bk-tog[aria-pressed=true] .v{color:#e7c873;font-weight:600}
+.bk-tog .v{color:#a99fb5}.bk-tog[aria-pressed=true] .v,.bk-tog.pace .v{color:#e7c873;font-weight:600}
 .bk-tog.warn{color:#f0b3a8;border-color:#6b3a36}
 .bk-set p{margin:0;font-size:15px;color:#cfc4b4}
 @media (max-width:719px){

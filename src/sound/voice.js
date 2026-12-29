@@ -4,6 +4,10 @@
 // only when every sentence of it has its file, so the voice never leaves a hole in the middle.
 // How the files are made: scripts/voice/ (notes/voci.md).
 import { VOICES } from '../data/voices.js';
+import { stretch } from './stretch.js';
+
+export const SPEEDS = [1, 1.25, 1.5, 2]; // «Velocità delle voci» in the grimoire's settings
+export const speedOf = (v) => (SPEEDS.includes(+v) ? +v : 1);
 
 const clean = (t) => String(t ?? '').replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim();
 export const keyOf = (who, text) => { // FNV-1a, 32 bits, twice with different seeds: 12 hex digits
@@ -25,7 +29,7 @@ export function clipsFor(who, text, { name = '', have = HAVE } = {}) {
 }
 
 const KEEP = 8; // decoded lines kept in memory
-export function createVoice({ fetcher = (u) => globalThis.fetch?.(u), onTalk = () => {} } = {}) {
+export function createVoice({ fetcher = (u) => globalThis.fetch?.(u), onTalk = () => {}, speed = () => 1 } = {}) {
   let ctx = null, out = null, run = 0, live = [], endT = 0, talking = false;
   const cache = new Map();
   const talk = (v) => { if (talking !== v) { talking = v; onTalk(v); } };
@@ -36,6 +40,13 @@ export function createVoice({ fetcher = (u) => globalThis.fetch?.(u), onTalk = (
     cache.set(k, p);
     while (cache.size > KEEP) cache.delete(cache.keys().next().value);
     return p;
+  };
+  const fast = new WeakMap(); // the same line, quicker: made once for each speed
+  const paced = (b, v) => {
+    if (v === 1 || !b.getChannelData) return b;
+    let m = fast.get(b); if (!m) fast.set(b, m = {});
+    if (!m[v]) try { const y = stretch(b.getChannelData(0), b.sampleRate, v); m[v] = ctx.createBuffer(1, y.length, b.sampleRate); m[v].getChannelData(0).set(y); } catch { m[v] = b; }
+    return m[v];
   };
   const cut = (fade = 0.12) => {
     clearTimeout(endT);
@@ -53,11 +64,12 @@ export function createVoice({ fetcher = (u) => globalThis.fetch?.(u), onTalk = (
         if (me !== run || bufs.some((b) => !b)) { if (me === run) talk(false); return; } // she has gone on, or a file did not come
         try {
           talk(true);
+          const v = speedOf(speed()), row = bufs.map((b) => paced(b, v)); // made before the clock is read
           let t = ctx.currentTime + 0.05;
-          for (const b of bufs) {
+          for (const b of row) {
             const src = ctx.createBufferSource(), g = ctx.createGain();
             src.buffer = b; src.connect(g); g.connect(out); src.start(t); live.push({ src, g });
-            t += b.duration + 0.16;
+            t += b.duration + 0.16 / v;
           }
           endT = setTimeout(() => { if (me === run) talk(false); }, (t - ctx.currentTime) * 1000 + 200);
         } catch { talk(false); }
