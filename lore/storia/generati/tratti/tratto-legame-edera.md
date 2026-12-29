@@ -16,7 +16,7 @@ stabilisce:
   - { dove: "interests.edera.js#int.edera.3", n: 1 }
 mette_alla_prova:
   - { dove: "c3.js#c3.coven", condizione: "trust edera >= 2" }
-  - { dove: "end.js#c3.trial", condizione: "trust edera >= 2" }
+  - { dove: "end.js#c3.hearing", condizione: "trust edera >= 2" }
   - { dove: "end.js#f.last", condizione: "trust edera >= 2" }
   - { dove: "end.js#f.last", condizione: "trust malva >= 2 e trust ortica >= 2 e trust edera >= 2" }
   - { dove: "trials.js#trial.room.door", condizione: "trust edera >= 2" }

@@ -18,7 +18,7 @@ stabilisce:
   - { dove: "c2.js#c2.fire", n: 1, scelta: "[[c2-c2-fire-3]]" }
   - { dove: "c2.js#c2.plan", n: 1, scelta: "[[c2-c2-plan-1]]" }
   - { dove: "c3.js#c3.jail", n: 1, scelta: "[[c3-c3-jail-2]]" }
-  - { dove: "end.js#c3.trial", n: 1, scelta: "[[end-c3-trial-1]]" }
+  - { dove: "end.js#c3.hearing", n: 1, scelta: "[[end-c3-hearing-1]]" }
   - { dove: "end.js#f.dawn", n: 1, scelta: "[[end-f-dawn-2]]" }
   - { dove: "end.js#f.last", n: 1, scelta: "[[end-f-last-2]]" }
 mette_alla_prova:

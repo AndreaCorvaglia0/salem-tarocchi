@@ -165,3 +165,10 @@ test('nobody shuts a road: whoever stands in a passage can be walked past', asyn
   const { readFileSync } = await import('node:fs');
   assert.match(readFileSync(new URL('../src/world/scene/things.js', import.meta.url), 'utf8'), /!this\.shuts\(n\)/);
 });
+
+test('the trial is held once: closed after the verdict, the game goes on from there', async () => {
+  const { SCRIPTS } = await import('../src/data/story/index.js');
+  const all = JSON.stringify(SCRIPTS['c3.trial']);
+  assert.match(all, /trial\.won/); assert.match(all, /c3\.verdict/); assert.match(all, /c3\.hearing/);
+  assert.ok(!/"exam"/.test(JSON.stringify(SCRIPTS['c3.verdict'])), 'no second exam');
+});

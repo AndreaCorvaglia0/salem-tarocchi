@@ -41,8 +41,8 @@ stabilisce:
   - { dove: "c3.js#c3.jail", n: 1, scelta: "[[c3-c3-jail-2]]" }
   - { dove: "c3.js#c3.court", n: -1, scelta: "[[c3-c3-court-1]]" }
   - { dove: "c3.js#c3.court", n: 1, scelta: "[[c3-c3-court-1]]" }
-  - { dove: "end.js#c3.trial", n: -1, scelta: "[[end-c3-trial-1]]" }
-  - { dove: "end.js#c3.trial", n: 1, scelta: "[[end-c3-trial-1]]" }
+  - { dove: "end.js#c3.hearing", n: -1, scelta: "[[end-c3-hearing-1]]" }
+  - { dove: "end.js#c3.hearing", n: 1, scelta: "[[end-c3-hearing-1]]" }
   - { dove: "end.js#f.last", n: 1, scelta: "[[end-f-last-1]]" }
   - { dove: "end.js#f.last", n: -1, scelta: "[[end-f-last-2]]" }
   - { dove: "end.js#f.last", n: 1, scelta: "[[end-f-last-2]]" }

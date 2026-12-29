@@ -6,28 +6,7 @@ Ogni riga è una variante del finale: dove si vede, che cosa chiede, dove si gua
 
 | Variante | Dove | Condizione | Si guadagna |
 |---|---|---|---|
-| [[finale-c3-trial-1]] | end.js#c3.trial | stat jailed >= 2 | stat jailed >= 2: il codice dei sistemi (esami, celle, letture: src/systems, src/glue) |
-| [[finale-c3-trial-2]] | end.js#c3.trial | stat jailed >= 1 | stat jailed >= 1: il codice dei sistemi (esami, celle, letture: src/systems, src/glue) |
-| [[finale-c3-trial-3]] | end.js#c3.trial | flag b1.spoke | flag b1.spoke: c1b.js#c1.square [[c1b-c1-square-1]] |
-| [[finale-c3-trial-4]] | end.js#c3.trial | flag b2.went | flag b2.went: c2.js#c2.plan [[c2-c2-plan-1]] |
-| [[finale-c3-trial-5]] | end.js#c3.trial | trait tono <= -3 | trait tono <= -3: [[tratto-tono]] |
-| [[finale-c3-trial-6]] | end.js#c3.trial | trait tono >= 3 | trait tono >= 3: [[tratto-tono]] |
-| [[finale-c3-trial-7]] | end.js#c3.trial | trait parola >= 3 | trait parola >= 3: [[tratto-parola]] |
-| [[finale-c3-trial-8]] | end.js#c3.trial | trait parola <= -3 | trait parola <= -3: [[tratto-parola]] |
-| [[finale-c3-trial-9]] | end.js#c3.trial | flag coven.watch.malva | flag coven.watch.malva: c3.js#c3.coven [[c3-c3-coven-3]] |
-| [[finale-c3-trial-10]] | end.js#c3.trial | trust malva >= 2 | trust malva >= 2: [[tratto-legame-malva]] |
-| [[finale-c3-trial-11]] | end.js#c3.trial | trust ortica >= 2 | trust ortica >= 2: [[tratto-legame-ortica]] |
-| [[finale-c3-trial-12]] | end.js#c3.trial | flag coven.watch.edera | flag coven.watch.edera: c3.js#c3.coven [[c3-c3-coven-3]] |
-| [[finale-c3-trial-13]] | end.js#c3.trial | trust edera >= 2 | trust edera >= 2: [[tratto-legame-edera]] |
-| [[finale-c3-trial-14]] | end.js#c3.trial | flag coven.cat.in | flag coven.cat.in: c3.js#c3.coven [[c3-c3-coven-5]] |
-| [[finale-c3-trial-15]] | end.js#c3.trial | flag coven.cat.out | flag coven.cat.out: c3.js#c3.coven [[c3-c3-coven-5]] |
-| [[finale-c3-trial-16]] | end.js#c3.trial | flag court.cook | flag court.cook: c3.js#c3.court [[c3-c3-court-1]] |
-| [[finale-c3-trial-17]] | end.js#c3.trial | flag depot.bray | flag depot.bray: c2.js#c2.plan [[c2-c2-plan-3]] |
-| [[finale-c3-trial-18]] | end.js#c3.trial | flag b1.watched | flag b1.watched: c1b.js#c1.square [[c1b-c1-square-1]] |
-| [[finale-c3-trial-19]] | end.js#c3.trial | trait tono <= -3 | trait tono <= -3: [[tratto-tono]] |
-| [[finale-c3-trial-20]] | end.js#c3.trial | stat examsPassed >= 5 e stat examsFailed == 0 | stat examsPassed >= 5: il codice dei sistemi (esami, celle, letture: src/systems, src/glue); stat examsFailed == 0: il codice dei sistemi (esami, celle, letture: src/systems, src/glue) |
-| [[finale-c3-trial-21]] | end.js#c3.trial | flag exam.passed | flag exam.passed: c1b.js#c1.exam1; flag exam.passed: end.js#c3.trial |
-| [[finale-c3-trial-22]] | end.js#c3.trial | flag trial.won | flag trial.won: end.js#c3.trial |
+| [[finale-c3-trial-1]] | end.js#c3.trial | (flag trial.won o flag trial.lost) | flag trial.won: end.js#c3.hearing; flag trial.lost: end.js#c3.hearing |
 | [[finale-f-dawn-1]] | end.js#f.dawn | flag coven.ortica.brooms | flag coven.ortica.brooms: c3.js#c3.coven [[c3-c3-coven-4]] |
 | [[finale-f-dawn-2]] | end.js#f.dawn | flag lesson.fly | flag lesson.fly: lessons.js#fly.lesson |
 | [[finale-f-dawn-3]] | end.js#f.dawn | tartufo 3 | tartufo 3: [[tratto-tartufo]] |
@@ -37,7 +16,7 @@ Ogni riga è una variante del finale: dove si vede, che cosa chiede, dove si gua
 | [[finale-f-dawn-7]] | end.js#f.dawn | flag jail.ortica | flag jail.ortica: c3.js#c3.jail [[c3-c3-jail-2]] |
 | [[finale-f-dawn-8]] | end.js#f.dawn | flag jail.jailer | flag jail.jailer: c3.js#c3.jail [[c3-c3-jail-2]] |
 | [[finale-f-dawn-9]] | end.js#f.dawn | flag court.card | flag court.card: c3.js#c3.court [[c3-c3-court-1]] |
-| [[finale-f-dawn-10]] | end.js#f.dawn | flag trial.candles | flag trial.candles: end.js#c3.trial [[end-c3-trial-1]] |
+| [[finale-f-dawn-10]] | end.js#f.dawn | flag trial.candles | flag trial.candles: end.js#c3.hearing [[end-c3-hearing-1]] |
 | [[finale-f-dawn-11]] | end.js#f.dawn | flag fire.carriage | flag fire.carriage: c2.js#c2.fire [[c2-c2-fire-2]] |
 | [[finale-f-dawn-12]] | end.js#f.dawn | flag fire.promised | flag fire.promised: c2.js#c2.fire [[c2-c2-fire-3]] |
 | [[finale-f-dawn-13]] | end.js#f.dawn | flag venus.looked | flag venus.looked: c1b.js#c1.venus [[c1b-c1-venus-1]] |
@@ -51,7 +30,7 @@ Ogni riga è una variante del finale: dove si vede, che cosa chiede, dove si gua
 | [[finale-f-last-4]] | end.js#f.last | flag b1.spoke | flag b1.spoke: c1b.js#c1.square [[c1b-c1-square-1]] |
 | [[finale-f-last-5]] | end.js#f.last | flag b2.went | flag b2.went: c2.js#c2.plan [[c2-c2-plan-1]] |
 | [[finale-f-last-6]] | end.js#f.last | flag b3.stealth | flag b3.stealth: c3.js#c3.coven [[c3-c3-coven-2]] |
-| [[finale-f-last-7]] | end.js#f.last | flag trial.won | flag trial.won: end.js#c3.trial |
+| [[finale-f-last-7]] | end.js#f.last | flag trial.won | flag trial.won: end.js#c3.hearing |
 | [[finale-f-last-8]] | end.js#f.last | trust malva >= 2 | trust malva >= 2: [[tratto-legame-malva]] |
 | [[finale-f-last-9]] | end.js#f.last | affinity malva 2 | affinity malva 2: [[tratto-affinita-malva]] |
 | [[finale-f-last-10]] | end.js#f.last | steady parola | steady parola: [[tratto-parola]] |

@@ -55,7 +55,7 @@ by the lead before each commit (a test fails when a service is called but never 
 | `src/data/reading` | 5 | 758 |
 | `src/data/reading/voices` | 81 | 6645 |
 | `src/data/story` | 12 | 2071 |
-| `src/data/story/scripts` | 15 | 3110 |
+| `src/data/story/scripts` | 15 | 3116 |
 | `src/data/trials` | 7 | 920 |
 | `src/data/world` | 17 | 1224 |
 | `src/glue` | 56 | 4260 |

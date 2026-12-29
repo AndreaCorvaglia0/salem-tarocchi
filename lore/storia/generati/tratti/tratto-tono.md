@@ -44,9 +44,9 @@ stabilisce:
   - { dove: "c3.js#c3.coven", n: -1, scelta: "[[c3-c3-coven-4]]" }
   - { dove: "c3.js#c3.court", n: -1, scelta: "[[c3-c3-court-2]]" }
   - { dove: "c3.js#c3.court", n: 1, scelta: "[[c3-c3-court-2]]" }
-  - { dove: "end.js#c3.trial", n: -1, scelta: "[[end-c3-trial-1]]" }
-  - { dove: "end.js#c3.trial", n: 1, scelta: "[[end-c3-trial-2]]" }
-  - { dove: "end.js#c3.trial", n: -1, scelta: "[[end-c3-trial-2]]" }
+  - { dove: "end.js#c3.hearing", n: -1, scelta: "[[end-c3-hearing-1]]" }
+  - { dove: "end.js#c3.hearing", n: 1, scelta: "[[end-c3-hearing-2]]" }
+  - { dove: "end.js#c3.hearing", n: -1, scelta: "[[end-c3-hearing-2]]" }
   - { dove: "end.js#f.dawn", n: 1, scelta: "[[end-f-dawn-1]]" }
   - { dove: "end.js#f.dawn", n: -1, scelta: "[[end-f-dawn-1]]" }
   - { dove: "end.js#f.last", n: 1, scelta: "[[end-f-last-2]]" }
@@ -104,8 +104,8 @@ mette_alla_prova:
   - { dove: "c3.js#c3.edera", condizione: "trait tono <= -3" }
   - { dove: "c3.js#c3.coven", condizione: "trait tono >= 3" }
   - { dove: "c3.js#edera.chat", condizione: "trait tono >= 3" }
-  - { dove: "end.js#c3.trial", condizione: "trait tono <= -3" }
-  - { dove: "end.js#c3.trial", condizione: "trait tono >= 3" }
+  - { dove: "end.js#c3.hearing", condizione: "trait tono <= -3" }
+  - { dove: "end.js#c3.hearing", condizione: "trait tono >= 3" }
   - { dove: "end.js#f.dawn", condizione: "torn tono" }
   - { dove: "end.js#f.last", condizione: "steady tono e trait tono >= 3" }
   - { dove: "post.js#post.ginepra", condizione: "torn tono" }

@@ -98,8 +98,8 @@ mette_alla_prova:
   - { dove: "c1b.js#c1.gate", condizione: "trait parola >= 3" }
   - { dove: "c1b.js#c1.gate", condizione: "trait parola <= -3" }
   - { dove: "c3.js#c3.coven", condizione: "trait parola >= 3" }
-  - { dove: "end.js#c3.trial", condizione: "trait parola >= 3" }
-  - { dove: "end.js#c3.trial", condizione: "trait parola <= -3" }
+  - { dove: "end.js#c3.hearing", condizione: "trait parola >= 3" }
+  - { dove: "end.js#c3.hearing", condizione: "trait parola <= -3" }
   - { dove: "end.js#f.last", condizione: "steady parola" }
   - { dove: "end.js#f.last", condizione: "trait parola >= 3" }
   - { dove: "trials.js#trial.cellars.door", condizione: "trait parola <= -3" }

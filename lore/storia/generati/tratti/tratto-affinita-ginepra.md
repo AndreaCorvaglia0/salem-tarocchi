@@ -47,8 +47,8 @@ stabilisce:
   - { dove: "c3.js#c3.jail", n: -1, scelta: "[[c3-c3-jail-3]]" }
   - { dove: "c3.js#c3.court", n: 1, scelta: "[[c3-c3-court-1]]" }
   - { dove: "c3.js#c3.court", n: 1, scelta: "[[c3-c3-court-1]]" }
-  - { dove: "end.js#c3.trial", n: 1, scelta: "[[end-c3-trial-1]]" }
-  - { dove: "end.js#c3.trial", n: 1, scelta: "[[end-c3-trial-3]]" }
+  - { dove: "end.js#c3.hearing", n: 1, scelta: "[[end-c3-hearing-1]]" }
+  - { dove: "end.js#c3.hearing", n: 1, scelta: "[[end-c3-hearing-3]]" }
   - { dove: "end.js#f.dawn", n: 1, scelta: "[[end-f-dawn-2]]" }
   - { dove: "end.js#f.dawn", n: -1, scelta: "[[end-f-dawn-2]]" }
   - { dove: "interests.edera.js#int.edera.start", n: 1, scelta: "[[interests-edera-int-edera-start-1]]" }
@@ -143,9 +143,9 @@ stabilisce:
   - { dove: "c3.js#c3.coven", n: -1, scelta: "[[c3-c3-coven-4]]" }
   - { dove: "c3.js#c3.court", n: -1, scelta: "[[c3-c3-court-2]]" }
   - { dove: "c3.js#c3.court", n: 1, scelta: "[[c3-c3-court-2]]" }
-  - { dove: "end.js#c3.trial", n: -1, scelta: "[[end-c3-trial-1]]" }
-  - { dove: "end.js#c3.trial", n: 1, scelta: "[[end-c3-trial-2]]" }
-  - { dove: "end.js#c3.trial", n: -1, scelta: "[[end-c3-trial-2]]" }
+  - { dove: "end.js#c3.hearing", n: -1, scelta: "[[end-c3-hearing-1]]" }
+  - { dove: "end.js#c3.hearing", n: 1, scelta: "[[end-c3-hearing-2]]" }
+  - { dove: "end.js#c3.hearing", n: -1, scelta: "[[end-c3-hearing-2]]" }
   - { dove: "end.js#f.dawn", n: 1, scelta: "[[end-f-dawn-1]]" }
   - { dove: "end.js#f.dawn", n: -1, scelta: "[[end-f-dawn-1]]" }
   - { dove: "end.js#f.last", n: 1, scelta: "[[end-f-last-2]]" }
@@ -233,8 +233,8 @@ stabilisce:
   - { dove: "c3.js#c3.jail", n: 1, scelta: "[[c3-c3-jail-2]]" }
   - { dove: "c3.js#c3.court", n: -1, scelta: "[[c3-c3-court-1]]" }
   - { dove: "c3.js#c3.court", n: 1, scelta: "[[c3-c3-court-1]]" }
-  - { dove: "end.js#c3.trial", n: -1, scelta: "[[end-c3-trial-1]]" }
-  - { dove: "end.js#c3.trial", n: 1, scelta: "[[end-c3-trial-1]]" }
+  - { dove: "end.js#c3.hearing", n: -1, scelta: "[[end-c3-hearing-1]]" }
+  - { dove: "end.js#c3.hearing", n: 1, scelta: "[[end-c3-hearing-1]]" }
   - { dove: "end.js#f.last", n: 1, scelta: "[[end-f-last-1]]" }
   - { dove: "end.js#f.last", n: -1, scelta: "[[end-f-last-2]]" }
   - { dove: "end.js#f.last", n: 1, scelta: "[[end-f-last-2]]" }

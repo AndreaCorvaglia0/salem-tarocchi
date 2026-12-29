@@ -9,7 +9,9 @@ import { chapterCard } from '../h.js';
 const BOLD = { trait: ['rischio', '>=', 3] };
 
 export const END = {
-  'c3.trial': [
+  // the verdict stands: if the game is closed after it, the trial is not held again
+  'c3.trial': [IF({ any: [{ flag: 'trial.won' }, { flag: 'trial.lost' }] }, [goto('c3.verdict')], [goto('c3.hearing')])],
+  'c3.hearing': [
     bell,
     N('Ti fanno salire sul banco, accanto a Ginepra. Il Giudice sta più in alto di tutti, contro le finestre, e prima di parlare riordina i suoi fogli con molta cura.'),
     judge('Lei è la signorina {name}. È un nome grazioso, sa? Mia madre aveva una capretta che si chiamava quasi allo stesso modo, e le eravamo tutti molto affezionati.'),
@@ -87,6 +89,10 @@ export const END = {
       flag('trial.lost'),
       diary('Davanti al Giudice ho sbagliato troppe risposte. Le maestre hanno spento l\'aula, e siamo scappate al buio.'),
     ]),
+    goto('c3.verdict'),
+  ],
+
+  'c3.verdict': [
     N('Sul banco del Giudice, in mezzo ai fogli, c\'è una carta che non avevi ancora visto. Sopra c\'è un angelo che suona una tromba.'),
     IF({ flag: 'trial.won' },
       [judge('Quella era nel deposito, e credo che appartenga a lei. Dicono che queste carte vadano da chi le sa guardare. Io non ci credo, ma la prenda lo stesso.')],

@@ -5,7 +5,7 @@ nome: "f.dawn: E le candele! Gli hai chiesto delle candele, al G…"
 dove: "end.js#f.dawn"
 condizione: "flag trial.candles"
 si_guadagna:
-  - { serve: "flag trial.candles", dove: "end.js#c3.trial [[end-c3-trial-1]]" }
+  - { serve: "flag trial.candles", dove: "end.js#c3.hearing [[end-c3-hearing-1]]" }
 ---
 
 Una variante del finale in `f.dawn` (end.js).

@@ -5,7 +5,7 @@ nome: "f.last: Il Giudice, dopo avervi assolte, fa meno processi…"
 dove: "end.js#f.last"
 condizione: "flag trial.won"
 si_guadagna:
-  - { serve: "flag trial.won", dove: "end.js#c3.trial" }
+  - { serve: "flag trial.won", dove: "end.js#c3.hearing" }
 ---
 
 Una variante del finale in `f.last` (end.js).

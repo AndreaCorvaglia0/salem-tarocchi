@@ -12,7 +12,7 @@ stabilisce:
 mette_alla_prova:
   - { dove: "c1b.js#c1.gate", condizione: "trust malva >= 2" }
   - { dove: "c3.js#c3.coven", condizione: "trust malva >= 2" }
-  - { dove: "end.js#c3.trial", condizione: "trust malva >= 2" }
+  - { dove: "end.js#c3.hearing", condizione: "trust malva >= 2" }
   - { dove: "end.js#f.last", condizione: "trust malva >= 2" }
   - { dove: "end.js#f.last", condizione: "trust malva >= 2 e trust ortica >= 2 e trust edera >= 2" }
   - { dove: "trials.js#trial.vigil.door", condizione: "trust malva >= 2" }

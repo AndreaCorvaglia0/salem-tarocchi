@@ -113,9 +113,9 @@ Né da una condizione, né per nome dal codice (src fuori da src/data).
 | [[c3-c3-court-1]] | entrambe | [[ingresso-in-tribunale]] |
 | [[c3-c3-court-2]] | stabilisce | [[ingresso-in-tribunale]] |
 | [[c3-edera-chat-1]] | entrambe | [[edera-racconta-del-giudice]] |
-| [[end-c3-trial-1]] | entrambe | [[processo-davanti-al-giudice]] |
-| [[end-c3-trial-2]] | stabilisce | [[processo-davanti-al-giudice]] |
-| [[end-c3-trial-3]] | stabilisce | [[processo-davanti-al-giudice]] |
+| [[end-c3-hearing-1]] | entrambe |  |
+| [[end-c3-hearing-2]] | stabilisce |  |
+| [[end-c3-hearing-3]] | stabilisce |  |
 | [[end-f-dawn-1]] | stabilisce | [[volo-all-alba]] |
 | [[end-f-dawn-2]] | entrambe | [[volo-all-alba]] |
 | [[end-f-last-1]] | stabilisce | [[epilogo-al-bivacco]] |
