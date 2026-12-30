@@ -26,6 +26,8 @@
 //   the interests (added 18 Nov, notes/interessi/PROGETTO.md): { interest: ['ortica', 1] } (the step of that witch's
 //   interest at least: 1 after two missions, 2 after four, 3 after six)  { interestRested: 'ortica' } (no mission of her
 //   interest done today: one step a day)
+//   the divided deck (src/story/deck.js, after the ending): { deck: 'w1.2' } (she is at stop 2 of mission w1; 'start': the evening
+//   that opens it)
 //   birth:  { hasBirth: true } { hasYear: true } { element: 'Fuoco' } { modality: 'fisso' }
 //           { moon: 'piena' } { bornOn: 'giovedì' }   (moon and weekday need the year: false without it)
 //
@@ -40,6 +42,7 @@ import { affinityOf, bondOf, attitudeOf } from './witches.js';
 import { TRIALS } from '../data/trials/index.js';
 import { trialDone } from '../trials/run.js';
 import { todayKey } from './progress.js';
+import { deckAt } from '../story/deck.js';
 import { levelOf, titleOf, yourCard, hasCard, majorsFound, seasonOfBirth, traitWord, traitWords, lastSnapshot, lastVerdict } from './progress.js';
 
 const signOfState = (s) => SIGNS.find((x) => x.id === s.player?.sign) || null;
@@ -106,6 +109,7 @@ const TESTS = {
   studied: (v, s) => !!s.studied?.[v],
   interest: ([w, n], s) => interestSteps(w, s) >= n,
   interestRested: (w, s) => s.interests?.day?.[w] !== todayKey(),
+  deck: (v, s) => deckAt(s) === v,
   not: (v, s) => !test(v, s),
   any: (v, s) => v.some((c) => test(c, s)),
 };

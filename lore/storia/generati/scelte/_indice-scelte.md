@@ -18,7 +18,7 @@ Nessuno.
 ## Tratti messi alla prova ma mossi in meno di tre posti
 
 - [[tratto-popolarita]]: letto da 7 condizioni, mosso in 0 scene (solo dal codice)
-- [[tratto-tartufo]]: letto da 11 condizioni, mosso in 0 scene (solo dal codice)
+- [[tratto-tartufo]]: letto da 12 condizioni, mosso in 0 scene (solo dal codice)
 
 ## Flag impostati e mai letti
 
@@ -37,6 +37,8 @@ Né da una condizione, né per nome dal codice (src fuori da src/data).
 
 - `book.agrippa.read`
 - `book.artemidoro.read`
+- `deck.w2.3`
+- `deck.w3.3`
 - `garden.lesson.acqua`
 - `int.edera.1`
 - `int.edera.3`

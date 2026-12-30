@@ -22,10 +22,17 @@ export class Guide {
   update(time, px, py) {
     const p = this.scene.player;
     if (!this.target) { this.hide(); return []; }
-    const key = `${p.tx},${p.ty}`;
+    const things = this.scene.things, bars = this.scene.obstacles, key = `${p.tx},${p.ty}|${bars?.list.length || 0}`;
     if (key !== this.from) {
       this.from = key;
-      const r = guideRoute(this.map, p.tx, p.ty, this.target, (x, y) => !this.scene.things.solidAt(x, y));
+      let r = guideRoute(this.map, p.tx, p.ty, this.target, (x, y) => !things.solidAt(x, y));
+      // no free way: brambles, roots or a stone she knows how to open may be in it; the lights
+      // lead to the first of them, with the star on it, because it is there that she has something to do
+      if (r && !r.tiles.length && bars) {
+        r = guideRoute(this.map, p.tx, p.ty, this.target, (x, y) => !things.solidAt(x, y) || bars.canOpen(x, y));
+        const i = r.tiles.findIndex(([x, y]) => bars.canOpen(x, y));
+        if (i >= 0) r = { dest: r.tiles[i], tiles: r.tiles.slice(0, i + 1) };
+      }
       this.path = r ? r.tiles : []; this.dest = r ? r.dest : null;
     }
     if (!this.dest) { this.hide(); return []; }

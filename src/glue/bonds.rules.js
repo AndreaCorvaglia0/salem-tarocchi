@@ -15,6 +15,7 @@ export function movesStory(id, scripts, seen = new Set()) {
   const walk = (nodes) => Array.isArray(nodes) && nodes.some((n) => {
     if (!n || typeof n !== 'object') return false;
     if (n.do === 'step' || n.do === 'chapter') return true;
+    if (n.do === 'flag' && String(n.k).startsWith('deck.')) return true; // a stop of «Il mazzo diviso» (glue/deck.js)
     if (n.do === 'goto') return movesStory(n.script, scripts, seen);
     if (walk(n.then) || walk(n.else)) return true;
     if (Array.isArray(n.choice)) return n.choice.some((o) => walk(o?.then));

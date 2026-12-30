@@ -11,11 +11,15 @@
 //   --from c2|c3|trial  starts at a ?debug skip point     --walk    goes to the places on foot, tapping the ground along
 //   the lights like a person, and stops a step or two short: it never lands on the exact tile (the scene round the
 //   cauldron started only from one tile, and the bot, which jumps to the anchor, had never noticed: December 2026)
+//   --from post  the stories after the ending («Il mazzo diviso»), to the last one; --own none|all  the small cards she has;
+//   --at w4.3  from that stop
 //   --reload  closes and reopens the game at every new step and in the middle of the scenes of the ending
 // Screenshots: /tmp/play/<run>-<moment>.png
 import puppeteer from 'puppeteer-core';
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { STEPS } from '../src/data/story/steps.js';
+import { deckStop, deckAt } from '../src/story/deck.js';
+import { MISSIONS } from '../src/data/deck/missions.js';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -27,6 +31,9 @@ const chrome = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromi
 mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const AT = Object.fromEntries(STEPS.map((s) => [s.id, s.at]));
+const atOf = (s) => (s.step.startsWith('deck') ? deckStop({ ...s, step: 'deck' }).at : AT[s.step]); // the stories after the ending: their stop
+const OWN = opt('--own', null), STOP = opt('--at', null);
+const BEFORE = STOP ? ['deck.open', ...MISSIONS.filter((m) => m.suit !== 'm').flatMap((m) => m.stops.map((_, i) => `deck.${m.id}.${i + 1}`))].filter((f, i, a) => i < a.indexOf(`deck.${STOP}`)) : [];
 const AT_ROAD_STEP = STEPS.find((s) => s.at === 'village.arrival')?.id || 'p.road'; // the first step in the world (notes/world.md)
 
 // What is on top right now, read from the DOM (highest layer first). Runs in the page.
@@ -36,7 +43,7 @@ function probe() {
   const all = (sel, root = document) => [...root.querySelectorAll(sel)].filter(vis);
   const last = (sel) => all(sel).pop() || null;
   const S = window.__salem?.state;
-  const base = { step: S?.step, chapter: S?.chapter, xp: S?.xp, coins: S?.coins, map: S?.pos?.map, cards: S ? Object.keys(S.cards).length : 0, ended: !!S?.flags?.['ending.seen'] };
+  const base = { step: S?.step === 'deck' ? `deck.${Object.keys(S.flags).filter((k) => /^deck\./.test(k)).length}` : S?.step, chapter: S?.chapter, xp: S?.xp, coins: S?.coins, map: S?.pos?.map, cards: S ? Object.keys(S.cards).length : 0, ended: !!S?.flags?.['ending.seen'] };
   // the chapter card (story/chapter.js): black, the title and one line; a tap once the cue shows
   const cc = last('.cc');
   if (cc) return { ...base, kind: 'chapter', ready: !!cc.querySelector('.cc-c.in'), text: cc.querySelector('.cc-n')?.textContent || '', at: { x: 195, y: 420 } };
@@ -48,6 +55,14 @@ function probe() {
     if (done) return { ...base, kind: 'found-words', inputs: all('.fd-words input', fd).length, at: box(done) };
     if (fd.classList.contains('rings') && !fd.classList.contains('picked')) { const hit = fd.querySelector('.fd-hit'); const ring = all('.fd-ring', fd); return { ...base, kind: 'found-detail', at: ring.length ? box(ring[Math.floor(Math.random() * ring.length)]) : box(hit) }; }
     return { ...base, kind: 'wait', what: 'found' };
+  }
+  const tr = last('.tr');
+  if (tr) {
+    const b = all('.tr-foot .tr-btn', tr)[0], sig = tr.querySelector('.tr-col')?.innerText.slice(0, 160) || '';
+    if (b) return { ...base, kind: 'foot', cls: 'deck', label: b.textContent, at: box(b), text: sig };
+    const c = all('.dk-p:not([disabled]):not(.ok)', tr).filter((x) => !x.querySelector('i'));
+    if (c.length) return { ...base, kind: 'pick', cls: 'deck', text: `${sig}|${c.length}`, opts: c.map((x) => ({ ...box(x), t: x.getAttribute('aria-label') })) };
+    return { ...base, kind: 'wait', what: 'deck' };
   }
   const book = last('.bk');
   if (book) return { ...base, kind: 'book', tab: book.dataset.tab };
@@ -136,7 +151,7 @@ async function playRun(side, { stopStep = null } = {}) {
   const shots = new Set();
   const shot = async (name, force = false) => { if (shots.has(name) && !force) return; shots.add(name); await sleep(250); await page.screenshot({ path: `${OUT}/${tag}-${name}.png` }); };
   const tap = (p) => withTimeout(page.mouse.click(p.x, p.y), 10000, 'tap');
-  const S = () => page.evaluate(() => JSON.parse(JSON.stringify(window.__salem.state)));
+  const S = async () => { const s = await page.evaluate(() => JSON.parse(JSON.stringify(window.__salem.state))); if (s.step === 'deck') s.step = `deck.${Object.keys(s.flags).filter((k) => /^deck\./.test(k)).length}`; return s; };
   const log = [];
   const say = (...a) => { const l = `[${tag} ${((Date.now() - t0) / 1000).toFixed(0)}s] ${a.join(' ')}`; log.push(l); console.log(l); };
   const fail = async (why) => {
@@ -158,7 +173,17 @@ async function playRun(side, { stopStep = null } = {}) {
     try { p = await withTimeout(page.evaluate(probe), 15000, 'probe'); } catch (e) { await sleep(300); continue; }
     const now = `${p.kind}|${p.step}|${p.xp}|${p.cards}|${p.text || ''}|${p.cls || ''}|${p.map}|${p.label || ''}|${p.ready ? 1 : 0}`;
     if (now !== sig) { sig = now; sigAt = Date.now(); } else if (Date.now() - sigAt > STUCK_MS) await fail(`stuck on ${now}`);
-    if (p.ended && p.kind === 'world') break;
+    if (p.ended && p.kind === 'world' && FROM !== 'post') break;
+    if (FROM === 'post' && p.kind === 'world') {
+      if (BEFORE.length && !did.at) { did.at = true; await page.evaluate((fl) => { for (const f of fl) window.__salem.state.flags[f] = true; window.__salem.setStep('post.minors'); }, BEFORE); await sleep(800); continue; }
+      if (OWN && !did.own) { did.own = true; await page.evaluate((own) => { const c = window.__salem.state.cards; for (const k of Object.keys(c)) if (!/^m/.test(k)) delete c[k]; if (own === 'all') for (const s of 'wcsp') for (let i = 1; i <= 14; i++) { const id = `${s}${String(i).padStart(2, '0')}`; window.__salem.give(id); } }, OWN); await sleep(500); continue; }
+      const st = await S(), s = { ...st, step: st.step.startsWith('deck') ? 'deck' : st.step };
+      if (s.step === 'deck' && deckAt(s) === null) {
+        const left = MISSIONS.find((m) => !m.stops.every((_, i) => s.flags[`deck.${m.id}.${i + 1}`]));
+        if (!left) break; // all told
+        say('nothing new: pick', left.id, await page.evaluate((id) => window.__salem.call('deck.pick', id), left.id)); await sleep(400); continue;
+      }
+    }
     if (stopStep && p.step === stopStep && p.kind === 'world') { clearInterval(dog); return { page, browser, errors, shot }; }
     if (p.step !== stepSeen) { stepSeen = p.step; stepAt = Date.now(); } else if (Date.now() - stepAt > STEP_MS) await fail(`step ${p.step} did not move in ${STEP_MS / 60000} minutes`);
 
@@ -209,6 +234,7 @@ async function playRun(side, { stopStep = null } = {}) {
         // a lesson's practice question (data/story/scripts/lessons.js, Ortica or Edera asking what to expect
         // of a card): any answer, at random; everything else first/last, so both sides of every fork play
         const practice = p.where === 'dialogue' && /ti aspetti\?|che cosa diventa quando/i.test(p.text);
+        if (/^deck/.test(p.step)) { p.opts = p.opts.filter((x) => !/doppioni/.test(x.t)); if (/^deck\.\d+$/.test(p.step)) await shot(`${p.step}-choice`); }
         const o = practice ? p.opts[Math.floor(Math.random() * p.opts.length)] : side === 'first' ? p.opts[0] : p.opts[p.opts.length - 1];
         say('choose', JSON.stringify(o.t.slice(0, 50)));
         await tap(o); break;
@@ -240,6 +266,13 @@ async function playRun(side, { stopStep = null } = {}) {
       case 'chapter':
         if (!p.ready) { await sleep(200); break; }
         say('chapter card', JSON.stringify(p.text)); await shot(`chapter-${p.chapter}`); await tap(p.at); await sleep(600); break;
+      case 'pick': { await shot(`${p.step}-pick`); let o = p.opts[Math.floor(Math.random() * p.opts.length)];
+        if (!/^Carta /.test(p.opts[0].t)) { // the cards in order: one permutation after the other
+          did.perm = did.perm || { n: 0, q: [] };
+          if (!did.perm.q.length) { const l = p.opts.map((x) => x.t).sort(), out = []; let n = did.perm.n++; while (l.length) { const i = n % l.length; n = Math.floor(n / l.length); out.push(l.splice(i, 1)[0]); } did.perm.q = out; }
+          const t = did.perm.q.shift(); o = p.opts.find((x) => x.t === t) || o;
+        }
+        say('pick', o.t.slice(0, 40)); await tap(o); await sleep(700); await shot(`${p.step}-picked`); break; }
       case 'fan': await shot('fan-draw'); await tap(p.at); break;
       case 'top': await tap(p.at); break;
       case 'question': {
@@ -255,6 +288,7 @@ async function playRun(side, { stopStep = null } = {}) {
         await tap(o); break;
       }
       case 'foot':
+        if (p.cls === 'deck') { say('screen', JSON.stringify(p.text.replace(/\n+/g, ' / ').slice(0, 110))); await shot(`${p.step}-screen-${(did.scr = (did.scr || 0) + 1)}`); await tap(p.at); await sleep(300); break; }
         if (/sxread/.test(p.cls) && /Ecco le carte/.test(p.text) && p.step === 'f.last') await shot('final-cross');
         if (/sxe/.test(p.cls) && /Rispondo/.test(p.label)) { exams++; say('exam', exams, 'step', p.step); }
         if (/sxe/.test(p.cls) && /Ti portano via/.test(p.text)) { say('exam failed'); did.failedOnce = true; await shot('exam-failed'); did.hold = Date.now() + 4000; }
@@ -279,7 +313,7 @@ async function playRun(side, { stopStep = null } = {}) {
     if (st.step !== lastStep) { lastStep = st.step; stepTries = 0; say('step', st.step, 'lv xp', st.xp, 'cards', Object.keys(st.cards).length, 'coins', st.coins); }
     await shot(`world-${st.step}`);
     const jump = async (a) => { say('travel', a); await page.evaluate((x) => { window.__salem.travel(x); }, a); await sleep(900); };
-    const travel = async (a) => (WALK && a === AT[st.step] ? walk(a) : jump(a));
+    const travel = async (a) => (WALK && a === atOf(st) ? walk(a) : jump(a));
     // on foot: a tap on the ground some tiles ahead along the lights, again and again, until something happens or
     // the place is two tiles away; then the button that shows, whatever it says
     const walk = async (a) => {
@@ -288,11 +322,16 @@ async function playRun(side, { stopStep = null } = {}) {
       for (let i = 0; i < 90; i++) {
         beat = Date.now();
         if (await page.evaluate(() => window.__salem.blocked())) return;
-        const q = await page.evaluate(async () => { await window.__salem.call('guide.lead', true); await new Promise((r) => setTimeout(r, 90)); const s = window.__salem.scene(), n = s?.guide?.path?.length || 0; const p = await window.__salem.call('world.ahead', Math.min(5, Math.max(1, n))); return { n, p, map: s?.map?.id, x: s?.player?.tx, y: s?.player?.ty, act: document.querySelector('.w-act')?.textContent || '' }; }).catch(() => null);
+        const q = await page.evaluate(async () => { await window.__salem.call('guide.lead', true); await new Promise((r) => setTimeout(r, 90)); const s = window.__salem.scene(), n = s?.guide?.path?.length || 0; const p = await window.__salem.call('world.ahead', Math.min(5, Math.max(1, n))); return { n, p, map: s?.map?.id, x: s?.player?.tx, y: s?.player?.ty, act: document.querySelector('.w-act')?.textContent || '', at: s?.guide?.dest ? Math.max(Math.abs(s.guide.dest[0] - s.player.tx), Math.abs(s.guide.dest[1] - s.player.ty)) : 99 }; }).catch(() => null);
         if (!q) { await sleep(400); continue; }
         const here = q.map === a.split('.')[0], k = `${q.map},${q.x},${q.y}`;
-        if (here && q.n <= 2) { say('there', k, q.act); return; }
+        if (here && q.n <= 2 && q.at <= 2) {
+          // near, and no button yet: a person taps the thing itself
+          if ((!q.act || q.act === '·') && still < 5) { const g = await page.evaluate((n) => window.__salem.call('world.ahead', Math.max(1, n)), q.n).catch(() => null); if (g) { await tap(g); await sleep(700); continue; } }
+          say('there', k, q.act); return;
+        }
         still = k === last ? still + 1 : 0; last = k;
+        if (/Brucia|Scosta/.test(q.act)) { say('opens the way', q.act); await page.click('.w-act').catch(() => {}); await sleep(1500); continue; }
         if (still > 12) { say('NO WAY ON FOOT to', a, 'from', k, 'path', q.n); did.noWay = (did.noWay || []).concat(`${a} from ${k}`); return jump(a); }
         if (still > 3 && q.act && q.act !== '·') { await page.click('.w-act').catch(() => {}); await sleep(900); continue; }
         if (q.p && q.p.x > 4 && q.p.x < 386 && q.p.y > 4 && q.p.y < 840) await tap(q.p); else await page.keyboard.press('Space');
@@ -340,6 +379,7 @@ async function playRun(side, { stopStep = null } = {}) {
       for (const [i, n] of [[1, 'carte'], [2, 'mappa']]) { const r = await page.$$('.bk-rib'); await r[i].click(); await sleep(700); await shot(`grimoire-${n}`); }
       await page.keyboard.press('Escape'); await sleep(500); return;
     }
+    if (FROM === 'post') did.day = did.shop = did.ioWords = did.forcedVisit = true;
     if (st.chapter >= 1 && st.step !== 'c1.malva' && st.step !== 'c1.cottage' && !did.day) { did.day = true; await travel('cottage.bed'); await act(); return; }
     if (st.flags['shop.open'] && st.coins >= 10 && !did.shop && st.chapter >= 1 && !['c1.malva', 'c1.cottage'].includes(st.step)) { did.shop = true; await travel('shop.counter'); await act(); return; }
     // loiter where a patrol walks, once per chapter: a street Exam (and, in run A, a night in the cell)
@@ -361,7 +401,7 @@ async function playRun(side, { stopStep = null } = {}) {
     const conf = Object.entries(st.cards).filter(([, c]) => c.confiscated).length;
     if (conf && !did[`dep${st.stats.jailed}`]) { did[`dep${st.stats.jailed}`] = true; await travel('court.deposit'); await act(); return; }
     // the path: go where the step says; if it does not move after a few tries, find cards or read for clients
-    const at = AT[st.step];
+    const at = atOf(st);
     stepTries++;
     if (at && WALK && stepTries <= 12 && !(st.step === 'c3.coven' && stepTries > 2)) { await travel(at); await act(); await sleep(400); return; }
     if (at && stepTries <= 2) { await travel(at); await act(); await sleep(400); return; }

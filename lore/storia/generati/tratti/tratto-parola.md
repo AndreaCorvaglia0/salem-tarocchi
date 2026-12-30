@@ -73,6 +73,20 @@ stabilisce:
   - { dove: "visits.js#talk.m11", n: -1, scelta: "[[visits-talk-m11-1]]" }
   - { dove: "visits.js#talk.m19", n: 1, scelta: "[[visits-talk-m19-1]]" }
   - { dove: "visits.js#talk.m19", n: -1, scelta: "[[visits-talk-m19-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.start[6].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.start[10].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.4[10].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.4[10].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[7].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[10].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[10].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.4[2].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.4[2].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.4[2].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.5[4].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.5[4].choice[1]", n: 1 }
+  - { dove: "deck/eremita.js#EREMITA.deck.h1.1[4].choice[1]", n: -1 }
+  - { dove: "deck/eremita.js#EREMITA.deck.h1.2[2].choice[0]", n: -1 }
   - { dove: "trials/demo.js#default.steps[7].choice[1]", n: 1 }
   - { dove: "trials/hat.js#hat.steps[7].choice[0]", n: 1 }
   - { dove: "trials/hat.js#hat.steps[7].choice[1]", n: -1 }
@@ -152,6 +166,6 @@ mette_alla_prova:
 
 Un asse del ritratto (core/progress.js AXES): schietta (+) o accorta (-), da -6 a 6.
 
-Lo muovono 89 punti dei copioni e lo leggono 54 condizioni.
+Lo muovono 103 punti dei copioni e lo leggono 54 condizioni.
 
-Verso schietta: 49 punti; verso accorta: 40 punti. Lo muove anche il codice mentre gioca (glue/traits.js, glue/opinions.js, glue/trials.js), e lo leggono sempre, senza condizioni scritte, la carta che la rappresenta (yourCard), il seme e il ritratto finale (story/portrait.js).
+Verso schietta: 57 punti; verso accorta: 46 punti. Lo muove anche il codice mentre gioca (glue/traits.js, glue/opinions.js, glue/trials.js), e lo leggono sempre, senza condizioni scritte, la carta che la rappresenta (yourCard), il seme e il ritratto finale (story/portrait.js).

@@ -78,11 +78,15 @@ export default {
     deep: [33, 10, 'Il bosco fitto'],
     fire_malva: [13, 30, 'Malva'], fire_ortica: [17, 31, 'Ortica'], fire_edera: [12, 32, 'Edera'], // the last evening: round the fire
     grove: [5, 33, "L'erba alta"],
+    // the divided deck (data/deck): where Ginepra waits, one step from the places that have a use of their own
+    fire_quarto: [16, 34, 'Il quarto fratello'], stones: [6, 32, 'Il cerchio di sassi'], mill_wall: [26, 21, 'Il muro del mulino'], boundary_by: [33, 30, 'La pietra di confine'],
+    pond_by: [18, 14, 'Lo stagno'], den_by: [5, 10, 'La tana'], spring_by: [29, 5, 'La fonte'], grave_by: [15, 5, 'Il cimitero'],
   },
   // the grimoire's map (format: village.js `map`)
   map: {
     entry: { label: 'il cancello', kind: 'gate' }, // the same gate as the village's «cancello del bosco»
     campfire: { label: 'il bivacco', kind: 'fire' },
+    fire_quarto: { in: 'campfire' }, stones: { in: 'grove' }, mill_wall: { in: 'mill' }, boundary_by: { in: 'boundary' }, pond_by: { in: 'pond' }, den_by: { in: 'den' }, spring_by: { in: 'spring' }, grave_by: { in: 'graveyard' },
     fire_malva: { in: 'campfire' }, fire_ortica: { in: 'campfire' }, fire_edera: { in: 'campfire' },
     ortica_hut: { label: 'la capanna di Ortica', kind: 'ortica' },
     grove: { label: "l'erba alta", kind: 'grass' },

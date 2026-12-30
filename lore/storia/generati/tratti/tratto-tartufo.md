@@ -16,10 +16,11 @@ mette_alla_prova:
   - { dove: "post.js#enc.gravedigger", condizione: "tartufo 1" }
   - { dove: "trials.js#trial.well.door", condizione: "tartufo 2" }
   - { dove: "visits.js#openers", condizione: "notFlag rd.tartufo e tartufo 3" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.1[6].choice[2]", condizione: "tartufo 3" }
 ---
 
 Quanto Tartufo le si è affezionato (core/bonds.js): carezze, bocconcini, posti visti insieme (glue/bonds.js addTartufo).
 
-Lo muovono 0 punti dei copioni e lo leggono 11 condizioni.
+Lo muovono 0 punti dei copioni e lo leggono 12 condizioni.
 
 Nessun copione lo muove: lo muove soltanto il codice (glue/bonds.js, glue/opinions.js).

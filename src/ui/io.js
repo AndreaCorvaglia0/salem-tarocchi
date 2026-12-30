@@ -110,7 +110,8 @@ export function ioPages(ctx) {
     const st = nextStep();
     if (st.why) L.push(h('p.pencil', { style: { margin: '12px 0 0', fontSize: '19px', lineHeight: '24px' } }, st.why)); // where the story stands
     L.push(h('p.io-next', h('span.d', {}, 'Adesso'), h('span.ar', { 'aria-hidden': 'true' }, '→'), st.text));
-    if (!study && st.why && has('help.open')) L.push(h('ul.io-reads', h('li', h('button.gx-link', { type: 'button', onclick: () => { ctx.close?.(); setTimeout(() => call('help.open'), 450); } }, h('span.ar', { 'aria-hidden': 'true' }, '→'), h('span.t', {}, state.powers?.cat ? 'Non so come andare avanti: chiedo a Tartufo' : 'Non so come andare avanti')))));
+    if (!study && state.step === 'deck' && has('deck.page')) L.push(h('ul.io-reads', h('li', h('button.gx-link', { type: 'button', onclick: () => call('deck.page') }, h('span.ar', { 'aria-hidden': 'true' }, '→'), h('span.t', {}, 'Il mazzo diviso: quali carte mi mancano')))));
+    else if (!study && st.why && has('help.open')) L.push(h('ul.io-reads', h('li', h('button.gx-link', { type: 'button', onclick: () => { ctx.close?.(); setTimeout(() => call('help.open'), 450); } }, h('span.ar', { 'aria-hidden': 'true' }, '→'), h('span.t', {}, state.powers?.cat ? 'Non so come andare avanti: chiedo a Tartufo' : 'Non so come andare avanti')))));
   }
   // right page: the diary and the things
   const R = [h('h2', {}, 'Diario')];

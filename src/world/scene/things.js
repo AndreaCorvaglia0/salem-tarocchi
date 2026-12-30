@@ -102,7 +102,9 @@ export class Things {
     const out = [];
     // label: the words above the thing; verb: the action button
     const lostIn = (cx, cy) => this.map.fogAt(cx, cy) && !state.powers.stun; // in thick fog without the Air nothing shows
-    for (const c of this.activeCards()) if (c.x === x && c.y === y && !lostIn(x, y)) out.push({ type: 'card', x, y, label: 'Qualcosa luccica', verb: 'Guarda', c });
+    // a card in the place of a story about it is found in the story (glue/deck.js, the Hermit)
+    const told = this.cast.some((e) => e.kind === 'prop' && e.x === x && e.y === y && String(e.id).startsWith('deck.'));
+    if (!told) for (const c of this.activeCards()) if (c.x === x && c.y === y && !lostIn(x, y)) out.push({ type: 'card', x, y, label: 'Qualcosa luccica', verb: 'Guarda', c });
     for (const n of this.npcs.values()) if (n.w.tx === x && n.w.ty === y) out.push({ type: 'npc', x, y, label: n.e.label ? `${n.e.label}` : 'Parla', verb: 'Parla', n });
     out.push(...(this.scene.minors?.usableAt(x, y) || []), ...(this.scene.obstacles?.usableAt(x, y) || []));
     for (const c of this.chests) if (c.x === x && c.y === y && !state.world.opened[c.id] && !this.scene.obstacles?.guards(c.id)) out.push({ type: 'chest', x, y, label: c.seal ? 'Un baule sigillato' : 'Un baule', verb: 'Apri', c });
@@ -127,7 +129,15 @@ export class Things {
     }
     const go = this.zonesAt(p.tx, p.ty).find((z) => z.go && !this.zonesIn.has(z.id));
     if (go) return { type: 'zone', x: go.x, y: go.y, label: go.label || 'Vai avanti', verb: 'Vai', z: go };
-    return this.scene.finds?.near(p) || this.scene.herbs?.near(p) || null; // things on the ground, then plants (scene/finds.js, scene/herbs.js)
+    const near = this.scene.finds?.near(p) || this.scene.herbs?.near(p); // things on the ground, then plants (scene/finds.js, scene/herbs.js)
+    if (near) return near;
+    // a person at a corner is close enough to talk to, unless both ways round are walls
+    for (const [dx, dy] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+      if (this.map.isSolid(p.tx + dx, p.ty) && this.map.isSolid(p.tx, p.ty + dy)) continue;
+      const u = this.usableAt(p.tx + dx, p.ty + dy).find((v) => v.type === 'npc');
+      if (u) return u;
+    }
+    return null;
   }
 
   // ---- using things ----

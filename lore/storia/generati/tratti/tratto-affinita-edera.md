@@ -73,6 +73,20 @@ stabilisce:
   - { dove: "visits.js#talk.m11", n: 1, scelta: "[[visits-talk-m11-1]]" }
   - { dove: "visits.js#talk.m19", n: -1, scelta: "[[visits-talk-m19-1]]" }
   - { dove: "visits.js#talk.m19", n: 1, scelta: "[[visits-talk-m19-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.start[6].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.start[10].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.4[10].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.4[10].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[7].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[10].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[10].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.4[2].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.4[2].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.4[2].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.5[4].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.5[4].choice[1]", n: -1 }
+  - { dove: "deck/eremita.js#EREMITA.deck.h1.1[4].choice[1]", n: 1 }
+  - { dove: "deck/eremita.js#EREMITA.deck.h1.2[2].choice[0]", n: 1 }
   - { dove: "trials/demo.js#default.steps[7].choice[1]", n: -1 }
   - { dove: "trials/hat.js#hat.steps[7].choice[0]", n: -1 }
   - { dove: "trials/hat.js#hat.steps[7].choice[1]", n: 1 }
@@ -175,6 +189,15 @@ stabilisce:
   - { dove: "visits.js#talk.m12", n: -1, scelta: "[[visits-talk-m12-1]]" }
   - { dove: "visits.js#talk.m21", n: 1, scelta: "[[visits-talk-m21-1]]" }
   - { dove: "visits.js#talk.m21", n: -1, scelta: "[[visits-talk-m21-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.start[6].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.1[4].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.4[2].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.2[2].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.1[4].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.2[7].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.5[11].choice[1]", n: -1 }
+  - { dove: "deck/eremita.js#EREMITA.deck.h1.1[4].choice[0]", n: 1 }
+  - { dove: "deck/eremita.js#EREMITA.deck.h1.2[2].choice[1]", n: 1 }
   - { dove: "trials/demo.js#default.steps[7].choice[0]", n: 1 }
   - { dove: "trials/intro.js#LIBRARY_SCRIPTS.library.first[3].choice[0]", n: 1 }
   - { dove: "trials/intro.js#LIBRARY_SCRIPTS.library.first[8].choice[0]", n: 1 }
@@ -261,6 +284,16 @@ stabilisce:
   - { dove: "visits.js#talk.m17", n: 1, scelta: "[[visits-talk-m17-1]]" }
   - { dove: "visits.js#talk.m18", n: -1, scelta: "[[visits-talk-m18-1]]" }
   - { dove: "visits.js#talk.m18", n: 1, scelta: "[[visits-talk-m18-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.start[10].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.4[2].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.4[4].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.2[1].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.2[1].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[2].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[7].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[14].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[14].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.1[4].choice[1]", n: -1 }
   - { dove: "trials/side.js#dare.steps[9].choice[0]", n: -1 }
   - { dove: "trials/side.js#grave.steps[9].choice[1]", n: -1 }
   - { dove: "trials/side.js#room.steps[9].choice[0]", n: -1 }
@@ -296,6 +329,6 @@ mette_alla_prova:
 
 Quanto edera si riconosce in lei (core/witches.js AFFINITY): accorta, curiosa, testa, più la sua carta. Calcolata dai tratti, mai salvata.
 
-Lo muovono 284 punti dei copioni e lo leggono 3 condizioni.
+Lo muovono 317 punti dei copioni e lo leggono 3 condizioni.
 
 Qui `n` è il verso rispetto all'affinità: +1 avvicina, -1 allontana. La mostra il codice: ui/witches.js.

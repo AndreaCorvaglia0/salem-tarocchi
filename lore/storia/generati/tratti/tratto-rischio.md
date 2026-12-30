@@ -87,6 +87,16 @@ stabilisce:
   - { dove: "visits.js#talk.m15", n: -1, scelta: "[[visits-talk-m15-1]]" }
   - { dove: "visits.js#talk.m16", n: 1, scelta: "[[visits-talk-m16-1]]" }
   - { dove: "visits.js#talk.m16", n: -1, scelta: "[[visits-talk-m16-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.3[1].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.3[1].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.1[6].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.1[6].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.2[2].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.2[4].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.2[4].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.1[4].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.1[4].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.4[2].choice[0]", n: 1 }
   - { dove: "trials/intro.js#LIBRARY_SCRIPTS.library.first[8].choice[1]", n: 1 }
   - { dove: "trials/side.js#kettle.steps[7].choice[1]", n: 1 }
   - { dove: "trials/side.js#well.steps[7].choice[0]", n: 1 }
@@ -169,6 +179,6 @@ mette_alla_prova:
 
 Un asse del ritratto (core/progress.js AXES): audace (+) o prudente (-), da -6 a 6.
 
-Lo muovono 99 punti dei copioni e lo leggono 61 condizioni.
+Lo muovono 109 punti dei copioni e lo leggono 61 condizioni.
 
-Verso audace: 55 punti; verso prudente: 44 punti. Lo muove anche il codice mentre gioca (glue/traits.js, glue/opinions.js, glue/trials.js), e lo leggono sempre, senza condizioni scritte, la carta che la rappresenta (yourCard), il seme e il ritratto finale (story/portrait.js).
+Verso audace: 60 punti; verso prudente: 49 punti. Lo muove anche il codice mentre gioca (glue/traits.js, glue/opinions.js, glue/trials.js), e lo leggono sempre, senza condizioni scritte, la carta che la rappresenta (yourCard), il seme e il ritratto finale (story/portrait.js).

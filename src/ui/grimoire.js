@@ -53,6 +53,8 @@ function settingsPanel(panel, done) {
   panel.replaceChildren(tog('music', 'Musica'), tog('sfx', 'Suoni'), tog('voice', 'Voci'), pace(), again);
 }
 
+let shut = null; // closes the one that is open (service grimoire.close)
+export const closeGrimoire = () => { shut?.(); return Promise.resolve(); };
 export function openGrimoire({ tab = 'io', study = false } = {}) {
   collectCss();
   const TABS = tabs();
@@ -62,7 +64,7 @@ export function openGrimoire({ tab = 'io', study = false } = {}) {
   const btns = TABS.map(([id, name]) => h('button.bk-rib', { type: 'button', role: 'tab', style: `--rib:${RIB[id]}`, onclick: () => show(id) }, name));
   const dots = () => btns.forEach((x, i) => { const t = TABS[i][0], k = ALBUM[t]; x.classList.toggle('dot', t === 'libri' ? anyNewBook(state) : !!k && albumHasNew(state, k)); });
   ribs.append(...btns);
-  const finish = () => { popEsc(); globalThis.removeEventListener('keydown', key, true); closeOverlay(); resolveP?.(); };
+  const finish = () => { shut = null; popEsc(); globalThis.removeEventListener('keydown', key, true); closeOverlay(); resolveP?.(); };
   const b = bookFrame({ ribbons: ribs, onClose: finish, label: 'Il grimorio', mid: '', settings: (panel) => settingsPanel(panel, finish) });
   const ctx = { study, close: finish, rerender: () => show(cur), book: b };
   function show(t) {
@@ -83,7 +85,7 @@ export function openGrimoire({ tab = 'io', study = false } = {}) {
   };
   return new Promise((resolve) => {
     resolveP = resolve;
-    closeOverlay = openOverlay(b.el);
+    closeOverlay = openOverlay(b.el); shut = finish;
     emit('grimoire:open', { tab: cur, study }); // the hint and the beckoning book (ui/hint.js, hud.js)
     snd('page');
     popEsc = onEscape(() => { if (!b.el.closeSettings?.()) finish(); });

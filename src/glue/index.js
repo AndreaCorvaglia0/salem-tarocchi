@@ -16,6 +16,7 @@ import './traits.js'; // behaviour feeds the portrait (esplora, rischio)
 import './fly.js'; // the broom: fly.check, fly.to (the grimoire's map)
 import './hints.js'; // the interface hints and the trail of lights
 import './bonds.js'; // popularity, Tartufo's points and treats, the tracked side mission
+import './deck.js'; // «Il mazzo diviso»: the stories that teach the small cards, after the ending
 import './help.js'; // Tartufo's help when she is stuck, and «dove eravamo» when she comes back
 import './xmas.js'; // Christmas (1 Dec - 6 Jan): a line in free talks and in passing, once a day per person
 import './selfread.js'; // the diary of readings: client readings kept, readings for herself saved

@@ -87,6 +87,14 @@ stabilisce:
   - { dove: "visits.js#talk.m14", n: -1, scelta: "[[visits-talk-m14-1]]" }
   - { dove: "visits.js#talk.m20", n: 1, scelta: "[[visits-talk-m20-1]]" }
   - { dove: "visits.js#talk.m20", n: -1, scelta: "[[visits-talk-m20-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.1[4].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.1[6].choice[2]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.4[4].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[2].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.2[7].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.3[1].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.3[1].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.5[11].choice[0]", n: 1 }
   - { dove: "trials/main.js#fog.steps[5].choice[0]", n: 1 }
   - { dove: "trials/side.js#grave.steps[9].choice[0]", n: 1 }
   - { dove: "trials/side.js#kettle.steps[7].choice[0]", n: 1 }
@@ -160,6 +168,6 @@ mette_alla_prova:
 
 Un asse del ritratto (core/progress.js AXES): gentile (+) o pungente (-), da -6 a 6.
 
-Lo muovono 93 punti dei copioni e lo leggono 58 condizioni.
+Lo muovono 101 punti dei copioni e lo leggono 58 condizioni.
 
-Verso gentile: 53 punti; verso pungente: 40 punti. Lo muove anche il codice mentre gioca (glue/traits.js, glue/opinions.js, glue/trials.js), e lo leggono sempre, senza condizioni scritte, la carta che la rappresenta (yourCard), il seme e il ritratto finale (story/portrait.js).
+Verso gentile: 59 punti; verso pungente: 42 punti. Lo muove anche il codice mentre gioca (glue/traits.js, glue/opinions.js, glue/trials.js), e lo leggono sempre, senza condizioni scritte, la carta che la rappresenta (yourCard), il seme e il ritratto finale (story/portrait.js).

@@ -32,6 +32,7 @@ export class Obstacles {
   open(o) { return !!state.world.opened[o.id]; }
   // the tile is barred (an obstacle that sits on a chest leaves the chest's own solidity)
   solidAt(x, y) { return this.list.some((e) => !e.o.on && e.o.x === x && e.o.y === y && !this.open(e.o)); }
+  canOpen(x, y) { return this.list.some((e) => !e.o.on && e.o.x === x && e.o.y === y && !!state.powers[e.o.need]); }
   guards(chestId) { return this.list.some((e) => e.o.on === chestId && !this.open(e.o)); }
   usableAt(x, y) {
     const out = [];

@@ -18,6 +18,11 @@ export const SKIPS = {
     spreads: ['single', 'ppf', 'celtic'], lessons: ['deck', 'single', 'ppf', 'suits', 'celtic', 'astro'], trust: { malva: 2, ortica: 2, edera: 2, ginepra: 3 },
     flags: ['met.ginepra', 'ginepra.snatched', 'ginepra.returned', 'b1.spoke', 'malva.wood', 'client.c1.widow.done', 'seen.road',
       'client.c2.miller.done', 'fire.promised', 'b2.went', 'ginepra.taken', 'leaf.value.m11', 'leaf.fear.m13', 'client.c3.clerk.done', 'b3.open'] },
+  // the story is over: one big card missing (her sign's), a handful of the small ones found in the grass
+  post: { chapter: 4, step: 'post.minors', cards: [...ids(0, 8), ...ids(10, 21), 'w01', 'w02', 'w05', 'c03', 'c07', 's10', 'p07'], xp: 900, at: 'village.cottage_door', near: [0, 1], birth: { d: 5, m: 9, y: 1996 },
+    spreads: ['single', 'ppf', 'celtic'], lessons: ['deck', 'single', 'ppf', 'suits', 'celtic', 'astro'], trust: { malva: 2, ortica: 2, edera: 2, ginepra: 3 },
+    flags: ['met.ginepra', 'ginepra.snatched', 'ginepra.returned', 'b1.spoke', 'malva.wood', 'seen.road', 'fire.promised', 'b2.went', 'ginepra.taken', 'b3.stealth', 'trial.won', 'ending.seen',
+      'minor.first', 'minor.dup', 'ginepra.minor', 'ginepra.dup', 'post.met', 'fly.offered', 'lesson.fly', 'minors.1.offered', 'lesson.minors.1'] },
 };
 
 // Prepare the state of a skip point (pure on the state module; anchors come from the caller).
@@ -25,7 +30,7 @@ export function prepare(key, anchors = {}) {
   const k = SKIPS[key];
   if (!k) return false;
   setState({ started: true });
-  setPlayer({ name: 'Prova', birth: { d: 1, m: 10, y: 1995 } });
+  setPlayer({ name: 'Prova', birth: k.birth || { d: 1, m: 10, y: 1995 } });
   for (const id of k.cards) findCard(id, { silent: true });
   for (const id of k.cards) Object.assign(state.cards[id], { stars: 1, due: Date.now() + 86400000 });
   state.xp = 0; addXp(k.xp, 'debug');

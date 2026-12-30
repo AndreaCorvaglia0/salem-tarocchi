@@ -5,7 +5,14 @@ pagina, `git log --oneline -15`, `git status`, e riprende dal primo punto non ch
 
 Ordine deciso da Andrea il 18 novembre, 00:29: «fai tutto uno dietro l'altro senza fermarti», con checkpoint.
 
-## Ultimo passo (29 dicembre 2026)
+## Ultimo passo (30 dicembre 2026)
+
+**Il mazzo diviso** (`notes/mazzo.md`): dopo il finale le streghe insegnano le carte piccole con storie di circa dieci minuti. Fatti i Bastoni
+di Ginepra (quattro storie, 14 carte) e la storia dell'Eremita con Ortica. Da scrivere: Coppe (Ortica), Denari (Malva), Spade (Edera). Le voci dei testi
+nuovi: dal 17 gennaio 2027 (crediti finiti). Corretto lungo la strada: le luci si spegnevano quando la strada passava dai rovi (cimitero); una persona
+in diagonale non si poteva chiamare.
+
+## Il passo prima (29 dicembre 2026)
 
 La parte finale giocata due volte per intero da un giocatore automatico che cammina, con chiusure a metà scena: `notes/aiuto.md`.
 Corretti: mondo congelato dopo una scena che cambia luogo, bambino che chiudeva il vicolo della porta nera, scene che partivano da una sola casella,

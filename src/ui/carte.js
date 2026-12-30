@@ -1,5 +1,5 @@
-// The "Carte" ribbon: four quiet entries (lessons, review, a reading with my own deck, the Minors after
-// the ending), then the 22 slots: the Fool apart, three rows of seven. A found card shows its image
+// The "Carte" ribbon: a few quiet entries (after the ending the divided deck comes first; lessons, review, a reading
+// with my own deck), then the 22 slots: the Fool apart, three rows of seven. A found card shows its image
 // (veiled until its first star), three star marks and a red dot when it is due again; a missing one
 // shows a silhouette and, on tap, the rumour of where it hides; a confiscated one looks taken away.
 // Il Famiglio (Tartufo's own card, from the Advent bag of 8 December) sits apart, out of the deck, once
@@ -14,6 +14,8 @@ import { slot, slotCss } from './slots.js';
 import { majorSlots, lessonsShown } from './logic.js';
 import { openLessons } from './lessons.js';
 import { openMinors } from './minors.js';
+import { MISSIONS } from '../data/deck/missions.js';
+import { missionStatus, newCards, deckOpen } from '../story/deck.js';
 import { showCard } from './cardpage.js';
 import { dueIds } from '../core/progress.js';
 import { onEscape } from './book.js';
@@ -69,7 +71,10 @@ export function cartePages(ctx) {
     entry('Ripassare', due ? `· ${due} da ripassare` : '', () => away(ctx, 'review.open', {})),
     entry('Leggere con il mio mazzo vero', '', () => away(ctx, 'reading.free')),
   ];
-  if (state.flags?.['ending.seen']) ents.push(entry('Gli Arcani Minori', '', async () => { await openMinors(); ctx.rerender(); }));
+  if (state.flags?.['ending.seen']) {
+    const fresh = deckOpen(state) ? MISSIONS.filter((m) => ['new', 'on'].includes(missionStatus(m, state)) && newCards(m, state).length).length : 0;
+    ents.unshift(entry('Il mazzo diviso: le carte piccole', fresh ? `· ${fresh === 1 ? 'una storia' : `${fresh} storie`} con carte nuove` : '', async () => { await openMinors({ study: ctx.study }); ctx.rerender(); }));
+  }
   const L = [h('h2', {}, 'Le carte'), h('ul.cs-ent', ents)];
   L.push(h('div.cs-fool', mk(fool), h('p', {}, 'Il Matto, lo zero. Sono io.')));
   if (state.avvento?.opened?.[8]) L.push(famiglio());

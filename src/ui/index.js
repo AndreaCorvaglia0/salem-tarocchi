@@ -3,7 +3,7 @@
 import { provide } from '../core/services.js';
 import { openTitle } from './title.js';
 import { mountHud, toast } from './hud.js';
-import { openGrimoire } from './grimoire.js';
+import { openGrimoire, closeGrimoire } from './grimoire.js';
 import { foundCeremony } from './found.js';
 import { showCard } from './cardpage.js';
 import { openShop } from './shop.js';
@@ -13,6 +13,7 @@ provide('title.open', () => openTitle());
 provide('hud.mount', () => { mountHud(); return Promise.resolve(); });
 provide('hud.toast', (text, opts) => { toast(text, opts); return Promise.resolve(); });
 provide('grimoire.open', (opts) => openGrimoire(opts || {}));
+provide('grimoire.close', () => closeGrimoire());
 provide('card.found', (id) => foundCeremony(id));
 provide('card.show', (id) => showCard(id));
 provide('shop.open', () => openShop());

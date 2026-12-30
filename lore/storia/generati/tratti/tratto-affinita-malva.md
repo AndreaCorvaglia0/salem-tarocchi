@@ -87,6 +87,14 @@ stabilisce:
   - { dove: "visits.js#talk.m14", n: -1, scelta: "[[visits-talk-m14-1]]" }
   - { dove: "visits.js#talk.m20", n: 1, scelta: "[[visits-talk-m20-1]]" }
   - { dove: "visits.js#talk.m20", n: -1, scelta: "[[visits-talk-m20-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.1[4].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.1[6].choice[2]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.4[4].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[2].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.2[7].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.3[1].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.3[1].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.5[11].choice[0]", n: 1 }
   - { dove: "trials/main.js#fog.steps[5].choice[0]", n: 1 }
   - { dove: "trials/side.js#grave.steps[9].choice[0]", n: 1 }
   - { dove: "trials/side.js#kettle.steps[7].choice[0]", n: 1 }
@@ -180,6 +188,16 @@ stabilisce:
   - { dove: "visits.js#talk.m15", n: 1, scelta: "[[visits-talk-m15-1]]" }
   - { dove: "visits.js#talk.m16", n: -1, scelta: "[[visits-talk-m16-1]]" }
   - { dove: "visits.js#talk.m16", n: 1, scelta: "[[visits-talk-m16-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.3[1].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.3[1].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.1[6].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.1[6].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.2[2].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.2[4].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.2[4].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.1[4].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.1[4].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.4[2].choice[0]", n: -1 }
   - { dove: "trials/intro.js#LIBRARY_SCRIPTS.library.first[8].choice[1]", n: -1 }
   - { dove: "trials/side.js#kettle.steps[7].choice[1]", n: -1 }
   - { dove: "trials/side.js#well.steps[7].choice[0]", n: -1 }
@@ -276,6 +294,16 @@ stabilisce:
   - { dove: "visits.js#talk.m17", n: -1, scelta: "[[visits-talk-m17-1]]" }
   - { dove: "visits.js#talk.m18", n: 1, scelta: "[[visits-talk-m18-1]]" }
   - { dove: "visits.js#talk.m18", n: -1, scelta: "[[visits-talk-m18-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.start[10].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.4[2].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.4[4].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.2[1].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.2[1].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[2].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[7].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[14].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[14].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.1[4].choice[1]", n: 1 }
   - { dove: "trials/side.js#dare.steps[9].choice[0]", n: 1 }
   - { dove: "trials/side.js#grave.steps[9].choice[1]", n: 1 }
   - { dove: "trials/side.js#room.steps[9].choice[0]", n: 1 }
@@ -311,6 +339,6 @@ mette_alla_prova:
 
 Quanto malva si riconosce in lei (core/witches.js AFFINITY): gentile, prudente, cuore, più la sua carta. Calcolata dai tratti, mai salvata.
 
-Lo muovono 299 punti dei copioni e lo leggono 3 condizioni.
+Lo muovono 327 punti dei copioni e lo leggono 3 condizioni.
 
 Qui `n` è il verso rispetto all'affinità: +1 avvicina, -1 allontana. La mostra il codice: ui/witches.js.

@@ -26,6 +26,7 @@ import { bark } from './barks.js';
 import { Life } from './life.js';
 import { Guide } from './guide.js';
 import { Obstacles } from './obstacles.js';
+import { Shelter } from './shelter.js';
 import { Fog } from './fog.js';
 import { Minors } from './minors.js';
 import { Herbs } from './herbs.js';
@@ -65,6 +66,7 @@ export class WorldScene extends Phaser.Scene {
     this.built = buildMap(this, map, this.season, this.home);
     const [sx, sy] = this.freeNear(d.x, d.y);
     this.player = new Walker(this, 'ch-tu', sx, sy, d.dir || 'down');
+    this.shelter = new Shelter(this, map); // what the stories after the ending have built
     this.obstacles = new Obstacles(this, map); // before Things: it asks them what is solid
     this.things = new Things(this, map, this.built);
     this.away = !!map.elsewhere; // a world of Altrove (glue/elsewhere.js): its own rule, no Salem life

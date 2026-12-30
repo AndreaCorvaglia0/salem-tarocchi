@@ -84,6 +84,16 @@ stabilisce:
   - { dove: "visits.js#talk.m17", n: -1, scelta: "[[visits-talk-m17-1]]" }
   - { dove: "visits.js#talk.m18", n: 1, scelta: "[[visits-talk-m18-1]]" }
   - { dove: "visits.js#talk.m18", n: -1, scelta: "[[visits-talk-m18-1]]" }
+  - { dove: "deck/bastoni.js#BASTONI.deck.start[10].choice[1]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w1.4[2].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w2.4[4].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.2[1].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.2[1].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[2].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[7].choice[0]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[14].choice[0]", n: -1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w3.3[14].choice[1]", n: 1 }
+  - { dove: "deck/bastoni.js#BASTONI.deck.w4.1[4].choice[1]", n: 1 }
   - { dove: "trials/side.js#dare.steps[9].choice[0]", n: 1 }
   - { dove: "trials/side.js#grave.steps[9].choice[1]", n: 1 }
   - { dove: "trials/side.js#room.steps[9].choice[0]", n: 1 }
@@ -163,6 +173,6 @@ mette_alla_prova:
 
 Un asse del ritratto (core/progress.js AXES): cuore (+) o testa (-), da -6 a 6.
 
-Lo muovono 107 punti dei copioni e lo leggono 47 condizioni.
+Lo muovono 117 punti dei copioni e lo leggono 47 condizioni.
 
-Verso cuore: 54 punti; verso testa: 53 punti. Lo muove anche il codice mentre gioca (glue/traits.js, glue/opinions.js, glue/trials.js), e lo leggono sempre, senza condizioni scritte, la carta che la rappresenta (yourCard), il seme e il ritratto finale (story/portrait.js).
+Verso cuore: 61 punti; verso testa: 56 punti. Lo muove anche il codice mentre gioca (glue/traits.js, glue/opinions.js, glue/trials.js), e lo leggono sempre, senza condizioni scritte, la carta che la rappresenta (yourCard), il seme e il ritratto finale (story/portrait.js).

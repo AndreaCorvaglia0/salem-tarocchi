@@ -104,7 +104,7 @@ export default {
     cottage_door: [4, 8, 'La capanna'],
     orto: [7, 7, "L'orto"], // the four beds by the cottage door, once Ortica has given them (glue/garden.js)
     stall: [4, 18, 'Il banco del merciaio'],
-    market: [6, 19, 'Il mercato'],
+    market: [6, 19, 'Il mercato'], market_by: [7, 19, 'Il mercato'], market_cart: [8, 20, 'Il carro della legna'], // the last two: data/deck
     curtain: [12, 32, 'La tenda'],
     garden: [26, 38, "L'orto di Malva"],
     venusglass: [24, 32, 'Il davanzale'],
@@ -135,6 +135,7 @@ export default {
     court_door: { label: 'il tribunale', kind: 'court' },
     trapdoor: { label: 'la botola', kind: 'trap' },
     market: { label: 'il mercato', kind: 'stall' },
+    market_by: { in: 'market' }, market_cart: { in: 'market' },
     stall: { in: 'market' }, // the haberdasher's stall (a card under it)
     cart: { in: 'market' }, // the hay cart (a card under it)
     square: { label: 'la piazza', kind: 'well' },

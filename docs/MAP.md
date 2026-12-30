@@ -44,11 +44,12 @@ by the lead before each commit (a test fails when a service is called but never 
 | Folder | Files | Lines |
 |---|---:|---:|
 | `src/.` | 1 | 50 |
-| `src/core` | 12 | 1241 |
+| `src/core` | 12 | 1245 |
 | `src/data` | 18 | 1884 |
 | `src/data/books` | 6 | 279 |
 | `src/data/cards` | 4 | 748 |
 | `src/data/daily` | 4 | 1590 |
+| `src/data/deck` | 3 | 663 |
 | `src/data/elsewhere` | 3 | 179 |
 | `src/data/herbs` | 2 | 351 |
 | `src/data/interests` | 2 | 213 |
@@ -57,21 +58,21 @@ by the lead before each commit (a test fails when a service is called but never 
 | `src/data/story` | 12 | 2071 |
 | `src/data/story/scripts` | 15 | 3116 |
 | `src/data/trials` | 7 | 920 |
-| `src/data/world` | 17 | 1224 |
-| `src/glue` | 56 | 4260 |
+| `src/data/world` | 17 | 1229 |
+| `src/glue` | 57 | 4331 |
 | `src/reading` | 9 | 702 |
-| `src/sound` | 12 | 1087 |
-| `src/story` | 13 | 1275 |
-| `src/story/stage` | 14 | 1929 |
+| `src/sound` | 13 | 1147 |
+| `src/story` | 14 | 1343 |
+| `src/story/stage` | 14 | 1932 |
 | `src/systems` | 20 | 1631 |
 | `src/trials` | 3 | 471 |
-| `src/ui` | 42 | 4817 |
+| `src/ui` | 44 | 5052 |
 | `src/ui/interests` | 6 | 596 |
 | `src/ui/missions` | 5 | 555 |
 | `src/ui/rite` | 2 | 512 |
 | `src/world` | 20 | 1458 |
 | `src/world/art` | 20 | 3485 |
-| `src/world/scene` | 21 | 2243 |
+| `src/world/scene` | 22 | 2321 |
 
 ## Services
 
@@ -83,11 +84,18 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `books.fly` | glue/books |  | — |
 | `books.read` | glue/books |  | — |
 | `books.shelf` | glue/books |  | — |
-| `card.found` | ui/index | glue/hints | glue/elsewhere, glue/help, glue/trials, story/runner, ui/shop, ui/trade … (+2) |
+| `card.found` | ui/index | glue/hints | glue/deck, glue/elsewhere, glue/help, glue/trials, story/runner, ui/shop … (+3) |
 | `card.show` | ui/index |  | — |
 | `clients.next` | glue/clients | glue/interests | glue/interests |
 | `collect.show` | glue/collect |  | — |
 | `day.draw` | glue/day |  | — |
+| `deck.begin` | glue/deck |  | — |
+| `deck.card` | glue/deck |  | — |
+| `deck.end` | glue/deck |  | — |
+| `deck.order` | glue/deck |  | — |
+| `deck.page` | glue/deck |  | ui/io |
+| `deck.pick` | glue/deck |  | ui/minors |
+| `deck.play` | glue/deck |  | — |
 | `draw.pick` | systems/index | glue/wire | glue/day, story/runner, ui/selfread |
 | `elsewhere.go` | glue/elsewhere |  | story/runner |
 | `elsewhere.leave` | glue/elsewhere |  | — |
@@ -103,9 +111,10 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `garden.ready` | glue/garden |  | — |
 | `garden.thirsty` | glue/garden |  | — |
 | `garden.unlock` | glue/garden |  | — |
+| `grimoire.close` | ui/index |  | ui/minors |
 | `grimoire.open` | ui/index | glue/wire | main, ui/hud |
 | `guide.ask` | glue/hints |  | ui/hud |
-| `guide.lead` | glue/hints |  | glue/help |
+| `guide.lead` | glue/hints |  | glue/deck, glue/help |
 | `help.jolly` | glue/help |  | — |
 | `help.lead` | glue/help |  | — |
 | `help.open` | glue/help |  | glue/help, ui/io |
@@ -147,13 +156,14 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `sound.hold` | glue/mood |  | story/session, story/visit |
 | `sound.mood` | sound/index |  | glue/mood, glue/rite, story/session, story/visit, systems/theme, ui/rite/index … (+4) |
 | `sound.music` | sound/index |  | — |
-| `sound.play` | sound/index |  | glue/bonds, glue/books, glue/collect, glue/fly, glue/herbs, glue/rite … (+15) |
+| `sound.play` | sound/index |  | glue/bonds, glue/books, glue/collect, glue/fly, glue/herbs, glue/rite … (+16) |
 | `sound.preload` | sound/index |  | ui/rite/index |
 | `sound.sample` | sound/index |  | ui/rite/index |
-| `sound.say` | sound/index |  | story/dialogue, story/stage/index, story/tableui |
+| `sound.say` | sound/index |  | story/dialogue, story/stage/index, story/tableui, ui/grimoire, ui/speedchip |
 | `sound.sfx` | sound/index |  | — |
 | `sound.stop` | sound/index |  | story/chapter |
-| `sound.voice` | sound/index |  | — |
+| `sound.voice` | sound/index |  | ui/speedchip |
+| `sound.voiceSpeed` | sound/index |  | ui/grimoire, ui/speedchip |
 | `sound.want` | sound/index |  | glue/rite |
 | `stones.pocket` | glue/interests.edera |  | ui/collect |
 | `story.busy` | story/index |  | glue/bonds, glue/books, glue/collect, glue/fly, glue/help, glue/home … (+5) |
@@ -185,7 +195,7 @@ Provided by one file, sometimes wrapped by glue, called by name from anywhere.
 | `world.mission` | world/index |  | glue/bonds |
 | `world.refresh` | world/index |  | — |
 | `world.sensed` | world/index |  | — |
-| `world.start` | world/index | glue/bonds, glue/garden, glue/hints, glue/interests, glue/interests.edera, glue/lessons | main |
+| `world.start` | world/index | glue/bonds, glue/deck, glue/garden, glue/hints, glue/interests, glue/interests.edera … (+1) | main |
 | `world.stranger` | world/index |  | glue/street |
 | `world.travel` | world/index | glue/diary | glue/debug, glue/elsewhere, glue/fly, glue/help, glue/trials, story/runner … (+1) |
 | `world.where` | world/index |  | glue/debug, glue/elsewhere, glue/fly, glue/home, glue/lessons, glue/mood … (+3) |
@@ -215,7 +225,7 @@ Every service that is called is provided.
 | `elsewhere:fall` | world/scene/elsewhere | glue/elsewhere |
 | `exam` | glue/diary | glue/fly |
 | `extra:done` | core/extras | ui/hud |
-| `flag` | core/progress, glue/garden | glue/diary, glue/lessons, glue/wire, sound/index |
+| `flag` | core/progress, glue/garden | glue/deck, glue/diary, glue/lessons, glue/wire, sound/index |
 | `garden` | glue/garden | — |
 | `grimoire:open` | ui/grimoire | ui/hint, ui/hud |
 | `herb` | glue/herbs | — |
@@ -233,7 +243,7 @@ Every service that is called is provided.
 | `readings` | glue/selfread | — |
 | `seen` | world/scene/World | glue/bonds, glue/home, glue/traits |
 | `settings` | sound/index | sound/index |
-| `step` | core/progress | glue/traits, glue/wire, ui/hud |
+| `step` | core/progress, glue/deck | glue/deck, glue/traits, glue/wire, ui/hud |
 | `stun` | world/scene/World | glue/traits |
 | `talk` | world/scene/things | glue/bonds, glue/books, glue/collect, glue/traits, glue/xmas |
 | `tartufo:tap` | world/scene/World | glue/bonds, glue/help |
@@ -250,18 +260,18 @@ Every service that is called is provided.
 
 Touch these with care: many files depend on them.
 
-- `src/core/state.js` (86)
-- `src/core/dom.js` (80)
-- `src/core/services.js` (73)
-- `src/core/progress.js` (63)
-- `src/data/cards.base.js` (56)
-- `src/core/bus.js` (47)
-- `src/ui/paper.js` (37)
+- `src/core/state.js` (90)
+- `src/core/dom.js` (83)
+- `src/core/services.js` (77)
+- `src/core/progress.js` (64)
+- `src/data/cards.base.js` (57)
+- `src/core/bus.js` (49)
+- `src/ui/paper.js` (38)
 - `src/core/cond.js` (34)
-- `src/data/story/index.js` (30)
-- `src/data/story/h.js` (23)
-- `src/world/art/px.js` (22)
-- `src/core/fonts.js` (16)
-- `src/world/art/palette.js` (15)
-- `src/data/cards.js` (14)
+- `src/data/story/index.js` (31)
+- `src/data/story/h.js` (25)
+- `src/world/art/px.js` (23)
+- `src/core/fonts.js` (17)
+- `src/world/art/palette.js` (16)
+- `src/data/cards.js` (15)
 - `src/ui/sfx.js` (14)
