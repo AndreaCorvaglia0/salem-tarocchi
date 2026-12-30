@@ -22,4 +22,8 @@ export const DIRECT = [
   ['La tua storia la racconto a tutto', '[cheerfully] '], ['La tua storia la racconto lo stesso', '[cheerfully] '], ['E dimmi che continuerai', '[warmly] '],
   ['Ho scritto il tuo nome', '[softly] '], ['Che bella serata', '[dreamily] '], ['Per segnare dove sei', '[softly] '], ['Sei rimasta gentile', '[warmly] '],
   ['Io viaggio in braccio', '[deadpan] '], ['(Si sta così', '[deadpan] '], ['A proposito del pane', '[deadpan] '], ['Io non dico niente', '[softly] '], ['Hai annusato ogni', '[warmly] '], ['Tu sei sempre andata', '[deadpan] '],
+  // after the end
+  ['Lo sai che non sono finite', '[excited] '], ['Con te non mi tocca fare la coraggiosa', '[warmly] '], ['Con te non si capisce mai se stai', '[mischievously] '], ['Ogni angolo, senti questa', '[mischievously] '],
+  ['Lo vedi che in due', '[happy] '], ['In volo, contro di me', '[mischievously] '], ['Hai trovato la tua prima piccola', '[excited] '], ['E hai già un doppione', '[excited] '], ['Ho capito una cosa', '[excited] '],
+  ['Guarda chi si rivede', '[grumbling] '], ['Il Giudice in cella', '[softly] '], ['Posso chiederti una cosa di Malva', '[nervous] '],
 ];

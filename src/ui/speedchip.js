@@ -1,5 +1,6 @@
 // «voce 1,5×»: the small button beside a spoken line that makes the voices quicker, one touch at a time (SPEEDS), also
 // in the middle of the line. Used by the dialogue box, the Reader's table and the cinema; a line without a voice has none.
+// With the voices turned off it says so, «voce spenta», and a touch turns them on and says the line.
 // It keeps its touches to itself: the tap that goes on is never given by mistake.
 import { h, css } from '../core/dom.js';
 import { state } from '../core/state.js';
@@ -17,16 +18,19 @@ const CSS = `
 `;
 export const speedLabel = (v) => `${String(speedOf(v)).replace('.', ',')}×`;
 export const nextSpeed = (v) => SPEEDS[(SPEEDS.indexOf(speedOf(v)) + 1) % SPEEDS.length];
-export const spoken = (who, text) => state.settings?.voice !== false && clipsFor(who, text, { name: state.player?.name }).length > 0;
+export const spoken = (who, text) => clipsFor(who, text, { name: state.player?.name }).length > 0;
 
 // -> the button, or null when nobody speaks this line. soft: the round one, for the table and the cinema
 export function speedChip(who, text, { soft = false } = {}) {
   if (!spoken(who, text)) return null;
   css('speed-chip', CSS);
-  const v = h('b'), b = h(`button.spd${soft ? '.soft' : ''}`, { type: 'button' }, 'voce ', v);
-  const draw = () => { const l = speedLabel(state.settings?.voiceSpeed); v.textContent = l; b.setAttribute('aria-label', `Velocità della voce: ${l}. Tocca per cambiarla`); };
+  const v = h('b'), b = h(`button.spd${soft ? '.soft' : ''}`, { type: 'button' }, 'voce ', v), off = () => state.settings?.voice === false;
+  const draw = () => {
+    if (off()) { v.textContent = 'spenta'; b.setAttribute('aria-label', 'La voce è spenta. Tocca per accenderla'); return; }
+    const l = speedLabel(state.settings?.voiceSpeed); v.textContent = l; b.setAttribute('aria-label', `Velocità della voce: ${l}. Tocca per cambiarla`);
+  };
   for (const k of ['pointerdown', 'pointerup', 'touchstart', 'mousedown']) b.addEventListener(k, (e) => e.stopPropagation());
-  b.addEventListener('click', (e) => { e.stopPropagation(); call('sound.voiceSpeed', nextSpeed(state.settings?.voiceSpeed)); draw(); b.blur(); });
+  b.addEventListener('click', (e) => { e.stopPropagation(); if (off()) { call('sound.voice', true); call('sound.say', who, text); } else call('sound.voiceSpeed', nextSpeed(state.settings?.voiceSpeed)); draw(); b.blur(); });
   draw();
   return b;
 }

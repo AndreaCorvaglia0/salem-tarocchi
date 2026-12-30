@@ -1,7 +1,10 @@
 # The voices (28-29 December 2026)
 
-Every line from the dawn flight to the end is spoken: `f.dawn`, session 3, `f.last`, session 4 (313 files, about 37 minutes,
-18 MB in `public/voice/`). Before that point the game is silent as before. Model `eleven_v4`, Italian. The key is Andrea's and stays out of the repo.
+Every line from the dawn flight to the end is spoken: `f.dawn`, session 3, `f.last`, session 4 (313 files). Since 30 December also what follows
+the end (`AFTER` in `scripts/voice/script.mjs`): everything Ginepra says, the lessons on the small cards (2-5) and on the reversed ones, the free talks with Ortica and Edera,
+«che ne pensi di lei?». 659 files, about 95 minutes, 45 MB in `public/voice/`. Before the dawn the game is silent as before.
+Still silent after the end (about 490 credits were left, new ones on 17 January 2027): the side trials except Ginepra, the herb garden and Ortica's and Edera's interests, the other
+worlds, the gifts and Christmas lines of the others, the readings to clients, the Reader's visits outside the story, two lines of Edera with her name or sign. Model `eleven_v4`, Italian. The key is Andrea's and stays out of the repo.
 
 | Who | Voice | Why |
 |---|---|---|
@@ -27,3 +30,4 @@ Speed (29 December): «Velocità delle voci» in the grimoire's settings, 1×, 1
 sped-up lines of everybody and measures the pitch: at 2× the words are understood as well as at 1× (within 3%), the pitch moves by 5% at most.
 «voce 1×» (`src/ui/speedchip.js`) shows beside every spoken line: on the corner of the dialogue box, at the top right of the Reader's table, at the top left of the
 cinema. It works in the middle of a line, which goes on from the same word. `skip.mjs --chip` touches it over and over and fails if a touch makes the line go on.
+With the voices turned off the button says «voce spenta»: a touch turns them on and says the line.
